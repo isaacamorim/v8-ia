@@ -1,1 +1,31 @@
-/.env
+# .gitignore
+# Arquivos do Windows
+Thumbs.db
+*.db
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.python-version
+
+# Ambiente virtual
+venv/
+env/
+.venv/
+
+# Arquivos de sessão
+.flask_session/
+
+# Credenciais e tokens
+token.json
+credentials.json
+credentials/
+
+# Arquivos temporários/zip
+*.zip
+*.tmp
+
+# Arquivos de IDE
+.vscode/
+.idea/
