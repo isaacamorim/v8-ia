@@ -163,22 +163,111 @@
 
     <div class="main-content-wrapper">
         <main>
-            <!-- 1. Banner Principal Product Focused -->
-            <section class="banner-principal-product-focused card-section">
-                <div class="container">
-                    <div class="banner-text">
-                        <h1>Nova Empacotadeira eletrica</h1>
-                        <p class="placeholder-text">Descrição concisa e impactante do produto, ressaltando seus
-                            principais benefícios e diferenciais. Texto placeholder para o cliente preencher.</p>
-                        <a href="/maq/evanh/evanh1000e.html" class="btn btn-primary">Descubra Mais</a>
+            <!-- Carrossel de Banners -->
+            <div class="carrossel-container">
+                <div class="carrossel">
+                    <!-- Slide 1 -->
+                    <div class="slide">
+                        <section class="banner-principal-product-focused card-section" style="background-image: url('../Imgs/bainer 16x9-3.jpeg')">
+                            <div class="container">
+                                <div class="banner-text">
+                                    <h1>Nova Empacotadeira eletrica</h1>
+                                    <p class="placeholder-text">Descrição concisa e impactante do produto, ressaltando seus
+                                        principais benefícios e diferenciais. Texto placeholder para o cliente preencher.</p>
+                                    <a href="/maq/evanh/evanh1000e.html" class="btn btn-primary">Descubra Mais</a>
+                                </div>
+                                <div class="banner-image">
+                                    <img src="Imgs/maquinas-produtos/Empacotadeira/EMA12001.png"
+                                        alt="Produto em Destaque Placeholder">
+                                </div>
+                            </div>
+                        </section>
                     </div>
-                    <div class="banner-image">
-                        <img src="Imgs\maquinas-produtos\Empacotadeira\EMA12001.png"
-                            alt="Produto em Destaque Placeholder">
+            
+                    <!-- Slide 2 -->
+                    <div class="slide">
+                        <section class="banner-principal-product-focused card-section"
+                            style="background-image: 
+                            linear-gradient(rgba(0, 0, 0, 0.2), 
+                            rgba(0, 0, 0, 0.8)),
+                            url('../Imgs/solucao_tecnologica1.png')">
+                            <div class="container">
+                                <div class="banner-text">
+                                    <h1>Reposição na palma da sua mão</h1>
+                                    <p class="placeholder-text">Um sistema prático para sua linha de produção nunca parar.
+                                        Nosso novo sistema permite que você solicite reposições de forma ágil e prática,
+                                        garantindo que sua produção continue sem interrupções.</p>
+                                    <a href="/Reposicao/frontend/index.html" class="btn btn-primary">Descubra
+                                        Mais</a>
+                                </div>
+                                <div class="banner-image">
+                                    <img src="/Imgs/maquinas-produtos/Empacotadeira/EMA12001.png"
+                                        alt="Produto em Destaque Placeholder">
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+
+                    <!-- Slide 3 -->
+                    <div class="slide">
+                        <section class="banner-principal-product-focused card-section" 
+                            style="background-image: 
+                            linear-gradient(rgba(0, 0, 0, 0.7), 
+                            rgba(0, 0, 0, 0.5)),
+                            url('../Imgs/graos.jpg')">
+                            <div class="container">
+                                <div class="banner-text">
+                                    <h1>Soluções Integradas para Toda Linha de Grãos</h1>
+                                    <p class="placeholder-text">Da recepção à armazenagem, oferecemos equipamentos especializados 
+                                        para cada etapa do processamento de grãos. Nossa linha
+                                    completa inclui secadores, limpadores, classificadores e transportadores, garantindo eficiência 
+                                    e qualidade em toda sua operação. Tecnologia que entrega resultados do campo ao silo.</p>
+                                    <a href="/Reposicao/frontend/index.html" class="btn btn-primary">Conheça Nossas Soluções</a>
+                                </div>
+                                <div class="banner-image">
+                                    <img src="/Imgs/maquinas-produtos/Pre-Limpeza e Limpeza/PNH4001.png" alt="Produto em Destaque Placeholder">
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+
+                    <!-- Slide 4 -->
+                    <div class="slide">
+                        <section class="banner-principal-product-focused card-section" style="background-image: 
+                                                linear-gradient(rgba(0, 0, 0, 0.7), 
+                                                rgba(0, 0, 0, 0.5)),
+                                                url('../Imgs/feijao.jpg')">
+                            <div class="container">
+                                <div class="banner-text">
+                                    <h1>Do Beneficiamento ao Empacotamento: Cuidamos de Tudo</h1>
+                                    <p class="placeholder-text">Sistema completo que integra todo o processo pós-colheita. Das etapas de limpeza e seleção até o empacotamento final,
+                                    nossas soluções garantem padronização, qualidade e agilidade. Uma cadeia integrada que reduz perdas e maximiza sua
+                                    produtividade, assegurando que seu produto chegue ao mercado com excelência.</p>
+                                    <a href="/Reposicao/frontend/index.html" class="btn btn-primary">Conheça Nossas Soluções</a>
+                                </div>
+                                <div class="banner-image">
+                                    <img src="/Imgs/maquinas-produtos/Enfardadeira/ENF301.png" alt="Produto em Destaque Placeholder">
+                                </div>
+                            </div>
+                        </section>
                     </div>
                 </div>
-            </section>
-            <br><br>
+            
+                <!-- Navegação -->
+                <div class="carrossel-nav">
+                    <button class="carrossel-btn prev-btn">&#10094;</button>
+                    <button class="carrossel-btn next-btn">&#10095;</button>
+                </div>
+            
+                <!-- Indicadores -->
+                <div class="carrossel-indicators">
+                    <span class="indicator active" data-slide="0"></span>
+                    <span class="indicator" data-slide="1"></span>
+                    <span class="indicator" data-slide="2"></span>
+                    <span class="indicator" data-slide="3"></span>
+                </div>
+            </div>
+
             <!-- 2. Nova Seção "Sobre Nós" - Layout Colunas -->
             <section class="sobre-nos-colunas-layout card-section"
                 style="background-image: url('Imgs/fundo\ feijao\ desfocado.jpeg');">
@@ -353,7 +442,7 @@
                                 </a>
                             </div>
                             <div style="margin-top: 15px;">
-                                <a href="../../politica-privacidade.html"
+                                <a href="/politica_de_privacidade.html"
                                     style="color: #f0f0f0; text-decoration: none; font-size: 0.9em;">
                                     Política de Privacidade
                                 </a>
@@ -445,6 +534,144 @@
                 // CSS handles this transition now
             });
         });
+
+
+        document.addEventListener('DOMContentLoaded', function () {
+                const carrossel = document.querySelector('.carrossel');
+                const slides = document.querySelectorAll('.slide');
+                const prevBtn = document.querySelector('.prev-btn');
+                const nextBtn = document.querySelector('.next-btn');
+                const indicators = document.querySelectorAll('.indicator');
+
+                let currentSlide = 0;
+                const totalSlides = slides.length;
+                const animationDuration = 5000; // 5 segundos - mesmo tempo da animação CSS
+
+                // Função para reiniciar a animação do indicador
+                function restartIndicatorAnimation(indicator) {
+                    // Remove e readiciona a classe active para reiniciar a animação
+                    indicator.classList.remove('active');
+                    // Força um reflow
+                    void indicator.offsetWidth;
+                    indicator.classList.add('active');
+
+                    // Adiciona efeito de pulso
+                    indicator.classList.add('pulso');
+                    setTimeout(() => {
+                        indicator.classList.remove('pulso');
+                    }, 1000);
+                }
+
+                // Função para atualizar o carrossel
+                function updateCarrossel() {
+                    carrossel.style.transform = `translateX(-${currentSlide * 100}%)`;
+
+                    // Atualiza indicadores
+                    indicators.forEach((indicator, index) => {
+                        const wasActive = indicator.classList.contains('active');
+
+                        if (index === currentSlide && !wasActive) {
+                            // Se está ativando um novo indicador, reinicia a animação
+                            restartIndicatorAnimation(indicator);
+                        } else if (index !== currentSlide) {
+                            // Remove a classe active dos outros indicadores
+                            indicator.classList.remove('active', 'pulso');
+                        }
+                    });
+                }
+
+                // Função para avançar slide com controle de tempo
+                function goToNextSlide() {
+                    currentSlide = (currentSlide === totalSlides - 1) ? 0 : currentSlide + 1;
+                    updateCarrossel();
+                }
+
+                // Função para voltar slide
+                function goToPrevSlide() {
+                    currentSlide = (currentSlide === 0) ? totalSlides - 1 : currentSlide - 1;
+                    updateCarrossel();
+                }
+
+                // Eventos dos botões
+                prevBtn.addEventListener('click', function () {
+                    goToPrevSlide();
+                    resetAutoPlay();
+                });
+
+                nextBtn.addEventListener('click', function () {
+                    goToNextSlide();
+                    resetAutoPlay();
+                });
+
+                // Eventos dos indicadores
+                indicators.forEach(indicator => {
+                    indicator.addEventListener('click', function () {
+                        const slideIndex = parseInt(this.getAttribute('data-slide'));
+                        if (slideIndex !== currentSlide) {
+                            currentSlide = slideIndex;
+                            updateCarrossel();
+                            resetAutoPlay();
+                        }
+                    });
+                });
+
+                // Auto-play sincronizado com a animação
+                let autoPlay;
+
+                function startAutoPlay() {
+                    autoPlay = setInterval(goToNextSlide, animationDuration);
+                }
+
+                function resetAutoPlay() {
+                    clearInterval(autoPlay);
+                    startAutoPlay();
+                }
+
+                // Inicia o auto-play
+                startAutoPlay();
+
+                // Pausar auto-play ao interagir
+                carrossel.addEventListener('mouseenter', () => clearInterval(autoPlay));
+                carrossel.addEventListener('mouseleave', startAutoPlay);
+
+                // Suporte a teclado
+                document.addEventListener('keydown', function (e) {
+                    if (e.key === 'ArrowLeft') {
+                        goToPrevSlide();
+                        resetAutoPlay();
+                    } else if (e.key === 'ArrowRight') {
+                        goToNextSlide();
+                        resetAutoPlay();
+                    }
+                });
+
+                // Suporte a touch/swipe para mobile
+                let touchStartX = 0;
+                let touchEndX = 0;
+
+                carrossel.addEventListener('touchstart', function (e) {
+                    touchStartX = e.changedTouches[0].screenX;
+                });
+
+                carrossel.addEventListener('touchend', function (e) {
+                    touchEndX = e.changedTouches[0].screenX;
+                    handleSwipe();
+                });
+
+                function handleSwipe() {
+                    const swipeThreshold = 50;
+
+                    if (touchEndX < touchStartX - swipeThreshold) {
+                        // Swipe para esquerda - próximo slide
+                        goToNextSlide();
+                        resetAutoPlay();
+                    } else if (touchEndX > touchStartX + swipeThreshold) {
+                        // Swipe para direita - slide anterior
+                        goToPrevSlide();
+                        resetAutoPlay();
+                    }
+                }
+            });
 
     </script>
     <!-- Carregar script do menu CORRETAMENTE -->

@@ -122,12 +122,12 @@ def fazer_login():
 
         sql = text(
             """
-            SELECT JND_ENDID, JND_DESCRI, NUMDOC
+            SELECT JND_ENDID, JND_DESCRI, JND_NUMCGC
             FROM J_V_ENDERECO_COMPLEMENTO
             WHERE JND_NUMCGC = :cnpj
                 AND JMP_TIPEMP = 'B'
                 AND JNC_SENHA_HASH = J_CRIPT(P_PASSWORD => :senha)
-        """
+            """
         )
         res = (
             db.session.execute(sql, {"cnpj": cnpj_limpo, "senha": senha})
@@ -150,7 +150,7 @@ def fazer_login():
                     "success": True,
                     "mensagem": "Login realizado com sucesso",
                     "usuario": {
-                        "nome": res["numdoc"] or "Cliente",
+                        "nome": res["jnd_descri"] or "Cliente",
                         "cnpj": formatar_documento(documento),
                     },
                 }
@@ -234,7 +234,7 @@ def definir_senha():
                     "success": True,
                     "mensagem": "Senha definida e login realizado com sucesso",
                     "usuario": {
-                        "nome": formatar_documento(documento),
+                        "nome": "Cliente",
                         "cnpj": formatar_documento(documento),
                     },
                 }

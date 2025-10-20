@@ -828,7 +828,7 @@
             </div>
     
             <div class="nav-item">
-                <a href="../../login.html" class="nav-link" title="Login">
+                <a href="../../Reposicao/frontend/index.html" class="nav-link" title="Login">
                     <span class="nav-icon"><i class="fas fa-user"></i></span>
                     <span class="nav-text">Login</span>
                 </a>
@@ -1020,7 +1020,7 @@
                                 <div class="product-card" onclick="window.location.href='/maq/cknh/cknh.html'"
                                     tabindex="0" role="button">
                                     <div class="product-image">
-                                        <img src="Imgs/maquinas-produtos/Extras/check-peso.png" alt="Check Peso">
+                                        <img src="Imgs/maquinas-produtos/Empacotadeira/cknh/cknh.jpeg" alt="Check Peso">
                                     </div>
                                     <div class="product-info">
                                         <div class="product-bottom">
@@ -1120,7 +1120,7 @@
                                 </a>
                             </div>
                             <div style="margin-top: 15px;">
-                                <a href="../../politica-privacidade.html"
+                                <a href="../../politica_de_privacidade.html"
                                     style="color: #f0f0f0; text-decoration: none; font-size: 0.9em;">
                                     Política de Privacidade
                                 </a>
@@ -1203,28 +1203,102 @@
     </div>
 
     <script>
-        // Inicialização
         document.addEventListener('DOMContentLoaded', function () {
-            // Adicionar eventos de clique para navegação por categorias
-            document.querySelectorAll('.category-nav a').forEach(link => {
-                link.addEventListener('click', function (e) {
-                    e.preventDefault();
+                const categoryLinks = document.querySelectorAll('.category-nav a');
+                const categorySections = document.querySelectorAll('.category-section'); // Supondo que suas seções tenham essa classe
 
-                    // Remover classe active de todos os links
-                    document.querySelectorAll('.category-nav a').forEach(l => {
-                        l.classList.remove('active');
+                if (!categoryLinks.length || !categorySections.length) return;
+
+                // Função para encontrar a seção visível no viewport
+                function getVisibleSection() {
+                    let currentSection = null;
+                    let maxVisibility = 0;
+
+                    categorySections.forEach(section => {
+                        const rect = section.getBoundingClientRect();
+                        const visibility = Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0);
+
+                        // Se a seção está mais visível que a anterior, torna-se a atual
+                        if (visibility > maxVisibility && visibility > window.innerHeight * 0.3) {
+                            maxVisibility = visibility;
+                            currentSection = section;
+                        }
                     });
 
-                    // Adicionar classe active ao link clicado
-                    this.classList.add('active');
+                    return currentSection;
+                }
 
-                    // Rolar até a seção correspondente
-                    const targetId = this.getAttribute('href').substring(1);
-                    const targetElement = document.getElementById(targetId);
-                    if (targetElement) {
-                        targetElement.scrollIntoView({ behavior: 'smooth' });
+                // Função para atualizar o link ativo baseado na seção visível
+                function updateActiveCategory() {
+                    const visibleSection = getVisibleSection();
+
+                    if (visibleSection) {
+                        const activeId = visibleSection.id;
+
+                        // Remove active de todos os links
+                        categoryLinks.forEach(link => link.classList.remove('active'));
+
+                        // Adiciona active ao link correspondente
+                        const correspondingLink = document.querySelector(`.category-nav a[href="#${activeId}"]`);
+                        if (correspondingLink) {
+                            correspondingLink.classList.add('active');
+                        }
                     }
+                }
+
+                // Evento de clique nos links (seu código original melhorado)
+                categoryLinks.forEach(link => {
+                    link.addEventListener('click', function (e) {
+                        e.preventDefault();
+
+                        categoryLinks.forEach(link => link.classList.remove('active'));
+                        this.classList.add('active');
+
+                        const targetElement = document.querySelector(this.hash);
+                        if (targetElement) {
+                            targetElement.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'start'
+                            });
+                        }
+                    });
                 });
+
+                // Observer para detectar quando as seções entram/saem do viewport
+                const observerOptions = {
+                    root: null,
+                    rootMargin: '-20% 0px -70% 0px', // Ativa quando a seção está no centro da tela
+                    threshold: 0
+                };
+
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const activeId = entry.target.id;
+
+                            categoryLinks.forEach(link => link.classList.remove('active'));
+                            const correspondingLink = document.querySelector(`.category-nav a[href="#${activeId}"]`);
+                            if (correspondingLink) {
+                                correspondingLink.classList.add('active');
+                            }
+                        }
+                    });
+                }, observerOptions);
+
+                // Observa todas as seções de categoria
+                categorySections.forEach(section => {
+                    observer.observe(section);
+                });
+
+                // Também atualiza no scroll para mais responsividade
+                let scrollTimeout;
+                window.addEventListener('scroll', () => {
+                    clearTimeout(scrollTimeout);
+                    scrollTimeout = setTimeout(updateActiveCategory, 100);
+                });
+
+                // Atualiza inicialmente
+                updateActiveCategory();
             });
 
             // Inicializar carrosséis

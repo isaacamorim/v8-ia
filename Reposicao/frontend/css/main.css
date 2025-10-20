@@ -91,6 +91,7 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    margin-left: 80px;
 }
 
 .cart-icon {
@@ -114,6 +115,7 @@ header {
     padding: 1rem;
     max-width: 1200px;
     margin: 0 auto;
+    padding-left: 80px;
 }
 
 /* ===== SIDEBARS ===== */
@@ -329,6 +331,7 @@ header {
     grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
     gap: 1.5rem;
     padding: 1rem 2.1rem;
+    margin-left: 80px;
 }
 
 .product-card {
@@ -491,52 +494,176 @@ header {
     }
 }
 
-/* ===== OVERLAY DE VERIFICAÇÃO ===== */
+/* ===== OVERLAY DE VERIFICAÇÃO ATUALIZADO ===== */
 .verify-overlay {
     position: fixed;
     top: 0;
     left: 0;
     right: 0;
     bottom: 0;
-    background-color: rgba(0, 0, 0, 0.5);
+    background: linear-gradient(135deg, rgba(213, 32, 41, 0.9) 0%, rgba(180, 37, 44, 0.9) 100%);
     display: flex;
     align-items: center;
     justify-content: center;
+    margin-left: 80px;
     z-index: 1000;
+    backdrop-filter: blur(5px);
+}
+
+@media (min-width: 1300px) {
+    .verify-overlay {
+        margin-left: 80px;
+    }
 }
 
 .verify-box {
-    background-color: var(--light-text);
-    padding: 2rem;
-    border-radius: var(--radius-lg);
+    background: var(--light-text);
+    padding: 2.5rem;
+    border-radius: 20px;
     box-shadow: var(--shadow-lg);
-    width: 100%;
-    max-width: 400px;
+    width: 90%;
+    max-width: 420px;
     text-align: center;
+    position: relative;
+    animation: slideUp 0.4s ease-out;
+}
+
+.verify-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    border-radius: 20px 20px 0 0;
+}
+
+.verify-box h2 {
+    color: var(--text-color);
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.verify-box p {
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
 }
 
 .verify-box input {
     width: 100%;
-    padding: 0.8rem;
-    margin-top: 1rem;
-    border-radius: var(--radius-md);
-    border: 1px solid var(--border-color);
+    padding: 1rem;
+    margin: 0.5rem 0;
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    font-size: 1rem;
+    transition: var(--transition);
+    background: var(--gray-light);
 }
 
-.verify-box button {
-    margin-top: 1rem;
-    padding: 0.8rem;
+.verify-box input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    background: var(--light-text);
+    box-shadow: 0 0 0 3px rgba(213, 32, 41, 0.1);
+    transform: translateY(-2px);
+}
+
+.verify-box input::placeholder {
+    color: #a0a0a0;
+}
+
+.verify-box button[type="submit"] {
+    margin-top: 1.5rem;
+    padding: 1rem 2rem;
     width: 100%;
-    background-color: var(--primary-color);
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
     color: var(--light-text);
     border: none;
-    border-radius: var(--radius-md);
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: var(--transition);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.verify-box button[type="submit"]:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(213, 32, 41, 0.3);
+}
+
+.verify-box button[type="button"] {
+    margin-top: 1rem;
+    padding: 0.8rem 1.5rem;
+    width: auto;
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
     cursor: pointer;
     transition: var(--transition);
 }
 
-.verify-box button:hover {
-    background-color: var(--primary-hover);
+.verify-box button[type="button"]:hover {
+    background: var(--gray-light);
+    color: var(--text-color);
+}
+
+/* Animações */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Estados de loading */
+.verify-box.loading button[type="submit"] {
+    position: relative;
+    color: transparent;
+}
+
+.verify-box.loading button[type="submit"]::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    top: 50%;
+    left: 50%;
+    margin: -10px 0 0 -10px;
+    border: 2px solid transparent;
+    border-top: 2px solid var(--light-text);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Responsividade */
+@media (max-width: 480px) {
+    .verify-box {
+        padding: 2rem 1.5rem;
+        margin: 1rem;
+    }
+    
+    .verify-box h2 {
+        font-size: 1.3rem;
+    }
+    
+    .verify-box input {
+        padding: 0.8rem;
+    }
 }
 
 /* ===== COMPONENTES ADICIONAIS ===== */
@@ -740,4 +867,124 @@ button:hover,
 
 .btn-limpar:active {
     transform: scale(0.97);
+}
+
+.toast-msg {
+    position: fixed;
+    top: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #333;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-size: 14px;
+    opacity: 0;
+    transition: all 0.4s ease;
+    z-index: 1000;
+}
+
+.toast-msg.visivel {
+    top: 30px;
+    opacity: 1;
+}
+
+.toast-msg.sucesso {
+    background-color: #28a745;
+}
+
+.toast-msg.erro {
+    background-color: #dc3545;
+}
+
+.toast-msg.info {
+    background-color: #007bff;
+}
+
+.toast-msg.aviso {
+    background-color: #ffc107;
+    color: #333;
+}
+.pedido-sucesso {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.96);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+}
+
+.pedido-sucesso.visivel {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.pedido-conteudo {
+    text-align: center;
+    animation: zoomIn 0.4s ease;
+}
+
+.pedido-logo {
+    width: 100px;
+    margin-bottom: 10px;
+}
+
+.checkmark {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: inline-block;
+    position: relative;
+    background-color: #28a745;
+    animation: popIn 0.5s ease forwards;
+    margin: 10px auto;
+}
+
+.checkmark::after {
+    content: "";
+    position: absolute;
+    left: 22px;
+    top: 14px;
+    width: 20px;
+    height: 40px;
+    border-right: 5px solid #fff;
+    border-bottom: 5px solid #fff;
+    transform: rotate(45deg);
+}
+
+.pedido-conteudo p {
+    font-size: 18px;
+    color: #333;
+    margin-top: 10px;
+}
+
+@keyframes zoomIn {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes popIn {
+    from {
+        transform: scale(0);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
 }

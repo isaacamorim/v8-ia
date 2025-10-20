@@ -268,3 +268,40 @@ function trocarCliente(cnpj) {
     atualizarCarrinhoSidebar();
     carregarCarrinhoDoServidor();
 }
+
+document.getElementById("enviar-pedido").addEventListener("click", async () => {
+    const cnpj = localStorage.getItem("cnpj_logado");
+    const session_id = localStorage.getItem("session_id");
+
+    if (!cnpj || !session_id) {
+        mostrarAnimacaoSucesso();
+        return;
+    }
+
+    try {
+        const resposta = await fetch("http://127.0.0.1:5000/enviar-pedido", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ cnpj, session_id })
+        });
+
+        const data = await resposta.json();
+
+        if (resposta.ok && data.success) {
+            exibirMensagem("✅ Pedido enviado com sucesso! Em breve entraremos em contato.", "sucesso");
+
+            // Limpa o carrinho visualmente
+            localStorage.removeItem("carrinho");
+            carrinho = [];
+            atualizarCarrinhoSidebar();
+            await carregarCarrinhoDoServidor();
+
+
+        } else {
+            exibirMensagem("⚠️ " + (data.error || "Falha ao enviar pedido."), "erro");
+        }
+
+    } catch (erro) {
+        exibirMensagem("🚨 Erro de conexão com o servidor. Tente novamente.", "erro");
+    }
+});

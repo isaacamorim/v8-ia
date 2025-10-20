@@ -1,6 +1,6 @@
-# config.py
+# \backend\api\config.py
 import os
-
+import cx_Oracle
 
 class Config:
     DB_USER = os.getenv("DB_USER", "HORIZONTE")
@@ -28,3 +28,14 @@ class Config:
     SESSION_TYPE = "filesystem"
     SESSION_PERMANENT = False
     SESSION_FILE_DIR = "./.flask_session/"
+
+
+def get_db_connection():
+    """
+    Retorna uma conexão Oracle usando as configurações da classe Config.
+    """
+    dsn = f"{Config.DB_HOST}:{Config.DB_PORT}/{Config.DB_SERVICE}"
+    conn = cx_Oracle.connect(
+        user=Config.DB_USER, password=Config.DB_PASSWORD, dsn=dsn, encoding="UTF-8"
+    )
+    return conn

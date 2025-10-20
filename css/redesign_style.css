@@ -107,17 +107,18 @@ a:hover {
 /* Banner Principal */
 .banner-principal-product-focused {
     position: relative;
-    background-image: url("../Imgs/bainer 16x9-3.jpeg");
+    /*background-image: url("../Imgs/bainer 16x9-3.jpeg");*/
     background-size: cover;
     background-position: center center;
     background-repeat: no-repeat;
-    padding: 60px 0; /* Increased padding */
+    padding: 60px 0;
 }
 
 .banner-principal-product-focused .container {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    max-width: 1320px !important;
 }
 
 .banner-principal-product-focused .banner-text {
@@ -136,6 +137,7 @@ a:hover {
     font-size: 1.2em;
     margin-bottom: 30px;
     line-height: 1.7;
+    color: #fff;
 }
 
 .banner-principal-product-focused .banner-image {
@@ -145,6 +147,224 @@ a:hover {
 .banner-principal-product-focused .banner-image img {
     max-width: 100%;
     height: auto;
+}
+
+/* Estilos do carrossel */
+.carrossel-container {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    margin-left: 80px;
+}
+
+.carrossel {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+
+.slide {
+    flex: 0 0 100%;
+    display: flex;
+    align-items: center;
+}
+
+.banner-principal-product-focused {
+    width: 100%;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    background-color: #d52029;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.btn:hover {
+    background-color: #D52029;
+}
+
+.banner-image {
+    flex: 1;
+    min-width: 300px;
+    text-align: center;
+    padding: 20px;
+}
+
+/* Navegação do carrossel */
+.carrossel-nav {
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    transform: translateY(-50%);
+    z-index: 10;
+}
+
+.carrossel-btn {
+    background-color: rgba(255, 255, 255, 0.7);
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s;
+    margin: 0 10px;
+}
+
+.carrossel-btn:hover {
+    background-color: rgba(255, 255, 255, 0.9);
+}
+
+/* Indicadores */
+.carrossel-indicators {
+    display: flex;
+    justify-content: center;
+    margin-top: 15px;
+    margin-bottom: 30px;
+}
+
+.indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: #bbb;
+    margin: 0 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.indicator:hover {
+    transform: scale(1.2);
+    background-color: #999;
+}
+
+/* Estado ativo do indicador */
+.indicator.active {
+    width: 60px;
+    border-radius: 6px;
+    background-color: #bbb;
+    position: relative;
+    box-shadow: 0 0 10px rgba(213, 32, 41, 0.3);
+    animation: expandir 0.5s ease-out forwards;
+}
+
+.indicator.active::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg,
+            #ff6b6b 0%,
+            #d52029 50%,
+            #b31922 100%);
+    border-radius: 6px;
+    animation: preencher 5s linear forwards, brilho-gradiente 3s ease-in-out infinite;
+}
+
+.indicator.active::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(to bottom,
+            rgba(255, 255, 255, 0.2) 0%,
+            rgba(255, 255, 255, 0) 50%,
+            rgba(0, 0, 0, 0.1) 100%);
+    border-radius: 6px;
+    z-index: 2;
+    pointer-events: none;
+}
+
+@keyframes preencher {
+    0% {
+        width: 0;
+    }
+
+    100% {
+        width: 100%;
+    }
+}
+
+@keyframes expandir {
+    0% {
+        width: 12px;
+    }
+
+    100% {
+        width: 60px;
+    }
+}
+
+/* Efeito de brilho sutil no gradiente */
+@keyframes brilho-gradiente {
+
+    0%,
+    100% {
+        filter: brightness(1);
+    }
+
+    50% {
+        filter: brightness(1.1);
+    }
+}
+
+/* Efeito de pulso atualizado */
+@keyframes pulso {
+    0% {
+        box-shadow: 0 0 0 0 rgba(213, 32, 41, 0.7);
+    }
+
+    70% {
+        box-shadow: 0 0 0 10px rgba(213, 32, 41, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(213, 32, 41, 0);
+    }
+}
+
+.indicator.active.pulso {
+    animation: expandir 0.5s ease-out forwards, pulso 1s ease-out;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .banner-principal-product-focused .container {
+        flex-direction: column;
+    }
+
+    .banner-text,
+    .banner-image {
+        width: 100%;
+    }
+
+    .banner-principal-product-focused .banner-text {
+        max-width: 100%;
+    }
+
+    .banner-principal-product-focused .banner-image {
+        max-width: 100%;
+    }
+
+    .banner-principal-product-focused .banner-text h1 {
+        font-size: 2em;
+    }
 }
 
 /* Seção "Sobre Nós" - Layout Colunas */
@@ -232,6 +452,192 @@ a:hover {
     line-height: 1.7;
     margin-bottom: 0;
     text-align: left;
+}
+
+/* ===== Section: Quem Somos - Icon Alignment & Color Update (Refined) ===== */
+.sobre-nos-coluna-direita .paragrafo-item {
+    display: flex;
+    /* align-items: center; /* Option 1: Center vertically if title and icon are similar height */
+    align-items: flex-start;
+    /* Option 2: Align to the top, good if title is multi-line */
+    margin-bottom: 25px !important;
+    /* Increased spacing between items */
+}
+
+.sobre-nos-coluna-direita .paragrafo-icon {
+    font-size: 1.8em !important;
+    /* Ensure icon size is consistent */
+    color: #373637 !important;
+    /* Paleta: 373637 (dark grey/black for icon) */
+    margin-right: 15px !important;
+    min-width: 30px !important;
+    /* Ensure space for icon */
+    line-height: 1.3 !important;
+    /* Adjust to align with the title's first line */
+    /* margin-top: 2px; /* Optional: Fine-tune vertical alignment if needed */
+}
+
+.sobre-nos-coluna-direita .paragrafo-conteudo h3 {
+    font-size: 1.6em !important;
+    /* Ensure title size is consistent */
+    color: #373637 !important;
+    /* Paleta: 373637 (dark grey/black for title) */
+    margin-top: 0 !important;
+    /* Remove default top margin for better alignment */
+    margin-bottom: 8px !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+    /* Match icon's line-height or adjust for visual alignment */
+}
+
+.sobre-nos-coluna-direita .paragrafo-conteudo p {
+    font-size: 1em !important;
+    color: #373637 !important;
+    /* Paleta: 373637 for paragraph text */
+    line-height: 1.7 !important;
+    margin-bottom: 0 !important;
+    text-align: left !important;
+}
+
+/* Applying staggered animation to each item in the right column */
+.sobre-nos-coluna-direita .paragrafo-item {
+    opacity: 0;
+    /* Start hidden */
+    animation-fill-mode: forwards;
+    /* Keep state after animation */
+}
+
+/* Animate Icon first, then Title, then Paragraph for each item */
+.sobre-nos-coluna-direita .paragrafo-item .paragrafo-icon {
+    animation-name: slideInFromRightFadeIn;
+    animation-duration: 0.6s;
+    animation-timing-function: ease-out;
+    /* Delays will be set per item below */
+}
+
+.sobre-nos-coluna-direita .paragrafo-item .paragrafo-conteudo h3 {
+    animation-name: slideInFromRightFadeIn;
+    animation-duration: 0.6s;
+    animation-timing-function: ease-out;
+    /* Delays will be set per item below, after its icon */
+}
+
+.sobre-nos-coluna-direita .paragrafo-item .paragrafo-conteudo p {
+    animation-name: slideInFromRightFadeIn;
+    animation-duration: 0.6s;
+    animation-timing-function: ease-out;
+    /* Delays will be set per item below, after its title */
+}
+
+.sobre-nos-coluna-direita .paragrafo-item {
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    padding: 20px;
+    border-radius: 12px;
+    background: #ffffff00;
+    border: 1px solid #f0f0f000;
+    cursor: pointer;
+}
+
+.sobre-nos-coluna-direita .paragrafo-item:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    border-color: #d52029;
+    background: linear-gradient(135deg, #9696964f 0%, #85000000 100%);
+}
+
+/* Staggering the animation for each .paragrafo-item */
+/* Assuming the left side (H1 and Button) animations take about 1.3s to complete */
+/* (H1: 0.8s, Button: 0.6s with 0.5s delay) */
+
+/* First item */
+.sobre-nos-coluna-direita .paragrafo-item:nth-child(1) {
+    animation-name: fadeIn;
+    /* Overall item fade-in to manage opacity */
+    animation-duration: 0.1s;
+    /* Quick fade to make it visible for children animations */
+    animation-delay: 1.0s;
+    /* Start after button on left is mostly done */
+    animation-fill-mode: forwards;
+}
+
+.sobre-nos-coluna-direita .paragrafo-item:nth-child(1) .paragrafo-icon {
+    animation-delay: 1.0s;
+    /* Icon starts */
+}
+
+.sobre-nos-coluna-direita .paragrafo-item:nth-child(1) .paragrafo-conteudo h3 {
+    animation-delay: 1.2s;
+    /* Title starts after icon (1.0s + 0.2s stagger) */
+}
+
+.sobre-nos-coluna-direita .paragrafo-item:nth-child(1) .paragrafo-conteudo p {
+    animation-delay: 1.4s;
+    /* Paragraph starts after title (1.2s + 0.2s stagger) */
+}
+
+/* Second item */
+.sobre-nos-coluna-direita .paragrafo-item:nth-child(2) {
+    animation-name: fadeIn;
+    animation-duration: 0.1s;
+    animation-delay: 1.6s;
+    /* Stagger from previous item's last animation (1.4s + 0.2s) */
+    animation-fill-mode: forwards;
+}
+
+.sobre-nos-coluna-direita .paragrafo-item:nth-child(2) .paragrafo-icon {
+    animation-delay: 1.6s;
+}
+
+.sobre-nos-coluna-direita .paragrafo-item:nth-child(2) .paragrafo-conteudo h3 {
+    animation-delay: 1.8s;
+}
+
+.sobre-nos-coluna-direita .paragrafo-item:nth-child(2) .paragrafo-conteudo p {
+    animation-delay: 2.0s;
+}
+
+/* Third item */
+.sobre-nos-coluna-direita .paragrafo-item:nth-child(3) {
+    animation-name: fadeIn;
+    animation-duration: 0.1s;
+    animation-delay: 2.2s;
+    /* Stagger from previous item's last animation (2.0s + 0.2s) */
+    animation-fill-mode: forwards;
+}
+
+.sobre-nos-coluna-direita .paragrafo-item:nth-child(3) .paragrafo-icon {
+    animation-delay: 2.2s;
+}
+
+.sobre-nos-coluna-direita .paragrafo-item:nth-child(3) .paragrafo-conteudo h3 {
+    animation-delay: 2.4s;
+}
+
+.sobre-nos-coluna-direita .paragrafo-item:nth-child(3) .paragrafo-conteudo p {
+    animation-delay: 2.6s;
+}
+
+/* Ensure child elements are initially hidden if their parent .paragrafo-item is managing overall visibility */
+.sobre-nos-coluna-direita .paragrafo-item .paragrafo-icon,
+.sobre-nos-coluna-direita .paragrafo-item .paragrafo-conteudo h3,
+.sobre-nos-coluna-direita .paragrafo-item .paragrafo-conteudo p {
+    opacity: 0;
+    /* Start hidden, animation will make them visible */
+    animation-fill-mode: forwards;
+    /* Keep visible after animation */
+}
+
+/* ===== Section: Quem Somos ===== */
+.sobre-nos-coluna-direita .paragrafo-item {
+    align-items: center;
+    /* Vertically align icon and content */
+}
+
+.sobre-nos-coluna-direita .paragrafo-icon {
+    margin-top: 0;
+    /* Adjust if necessary for perfect alignment */
+    display: flex;
+    align-items: center;
 }
 
 /* Seção "Soluções Completas" - Novo Estilo de Cards */
@@ -408,7 +814,7 @@ a:hover {
     background-color: #d52029 !important;
     color: #ffffff !important;
     border: 1px solid #d52029 !important;
-    border-radius: 25px !important;
+    border-radius: 38px !important;
 }
 
 .conteudo-coluna-esquerda .btn-primary:hover {
@@ -416,16 +822,7 @@ a:hover {
     border-color: #b01820 !important;
 }
 
-/* ===== Section: Quem Somos ===== */
-.sobre-nos-coluna-direita .paragrafo-item {
-    align-items: center; /* Vertically align icon and content */
-}
 
-.sobre-nos-coluna-direita .paragrafo-icon {
-    margin-top: 0; /* Adjust if necessary for perfect alignment */
-    display: flex;
-    align-items: center;
-}
 
 /* ===== Section: Soluções Completas para o Beneficiamento de Grãos ===== */
 .destaque-produtos-novo-estilo .row.justify-content-center > .col-md-6.col-lg-5 {
@@ -577,39 +974,6 @@ a:hover {
 
 
 
-/* ===== Section: Quem Somos - Icon Alignment & Color Update (Refined) ===== */
-.sobre-nos-coluna-direita .paragrafo-item {
-    display: flex;
-    /* align-items: center; /* Option 1: Center vertically if title and icon are similar height */
-    align-items: flex-start; /* Option 2: Align to the top, good if title is multi-line */
-    margin-bottom: 25px !important; /* Increased spacing between items */
-}
-
-.sobre-nos-coluna-direita .paragrafo-icon {
-    font-size: 1.8em !important; /* Ensure icon size is consistent */
-    color: #373637 !important;    /* Paleta: 373637 (dark grey/black for icon) */
-    margin-right: 15px !important;
-    min-width: 30px !important; /* Ensure space for icon */
-    line-height: 1.3 !important; /* Adjust to align with the title's first line */
-    /* margin-top: 2px; /* Optional: Fine-tune vertical alignment if needed */
-}
-
-.sobre-nos-coluna-direita .paragrafo-conteudo h3 {
-    font-size: 1.6em !important; /* Ensure title size is consistent */
-    color: #373637 !important;    /* Paleta: 373637 (dark grey/black for title) */
-    margin-top: 0 !important; /* Remove default top margin for better alignment */
-    margin-bottom: 8px !important;
-    font-weight: 700 !important;
-    line-height: 1.3 !important; /* Match icon's line-height or adjust for visual alignment */
-}
-
-.sobre-nos-coluna-direita .paragrafo-conteudo p {
-    font-size: 1em !important;
-    color: #373637 !important; /* Paleta: 373637 for paragraph text */
-    line-height: 1.7 !important;
-    margin-bottom: 0 !important;
-    text-align: left !important;
-}
 
 
 
@@ -742,96 +1106,6 @@ hr {
     }
 }
 
-/* Applying staggered animation to each item in the right column */
-.sobre-nos-coluna-direita .paragrafo-item {
-    opacity: 0; /* Start hidden */
-    animation-fill-mode: forwards; /* Keep state after animation */
-}
-
-/* Animate Icon first, then Title, then Paragraph for each item */
-.sobre-nos-coluna-direita .paragrafo-item .paragrafo-icon {
-    animation-name: slideInFromRightFadeIn;
-    animation-duration: 0.6s;
-    animation-timing-function: ease-out;
-    /* Delays will be set per item below */
-}
-
-.sobre-nos-coluna-direita .paragrafo-item .paragrafo-conteudo h3 {
-    animation-name: slideInFromRightFadeIn;
-    animation-duration: 0.6s;
-    animation-timing-function: ease-out;
-    /* Delays will be set per item below, after its icon */
-}
-
-.sobre-nos-coluna-direita .paragrafo-item .paragrafo-conteudo p {
-    animation-name: slideInFromRightFadeIn;
-    animation-duration: 0.6s;
-    animation-timing-function: ease-out;
-    /* Delays will be set per item below, after its title */
-}
-
-/* Staggering the animation for each .paragrafo-item */
-/* Assuming the left side (H1 and Button) animations take about 1.3s to complete */
-/* (H1: 0.8s, Button: 0.6s with 0.5s delay) */
-
-/* First item */
-.sobre-nos-coluna-direita .paragrafo-item:nth-child(1) {
-    animation-name: fadeIn; /* Overall item fade-in to manage opacity */
-    animation-duration: 0.1s; /* Quick fade to make it visible for children animations */
-    animation-delay: 1.0s; /* Start after button on left is mostly done */
-    animation-fill-mode: forwards;
-}
-.sobre-nos-coluna-direita .paragrafo-item:nth-child(1) .paragrafo-icon {
-    animation-delay: 1.0s; /* Icon starts */
-}
-.sobre-nos-coluna-direita .paragrafo-item:nth-child(1) .paragrafo-conteudo h3 {
-    animation-delay: 1.2s; /* Title starts after icon (1.0s + 0.2s stagger) */
-}
-.sobre-nos-coluna-direita .paragrafo-item:nth-child(1) .paragrafo-conteudo p {
-    animation-delay: 1.4s; /* Paragraph starts after title (1.2s + 0.2s stagger) */
-}
-
-/* Second item */
-.sobre-nos-coluna-direita .paragrafo-item:nth-child(2) {
-    animation-name: fadeIn;
-    animation-duration: 0.1s;
-    animation-delay: 1.6s; /* Stagger from previous item's last animation (1.4s + 0.2s) */
-    animation-fill-mode: forwards;
-}
-.sobre-nos-coluna-direita .paragrafo-item:nth-child(2) .paragrafo-icon {
-    animation-delay: 1.6s;
-}
-.sobre-nos-coluna-direita .paragrafo-item:nth-child(2) .paragrafo-conteudo h3 {
-    animation-delay: 1.8s;
-}
-.sobre-nos-coluna-direita .paragrafo-item:nth-child(2) .paragrafo-conteudo p {
-    animation-delay: 2.0s;
-}
-
-/* Third item */
-.sobre-nos-coluna-direita .paragrafo-item:nth-child(3) {
-    animation-name: fadeIn;
-    animation-duration: 0.1s;
-    animation-delay: 2.2s; /* Stagger from previous item's last animation (2.0s + 0.2s) */
-    animation-fill-mode: forwards;
-}
-.sobre-nos-coluna-direita .paragrafo-item:nth-child(3) .paragrafo-icon {
-    animation-delay: 2.2s;
-}
-.sobre-nos-coluna-direita .paragrafo-item:nth-child(3) .paragrafo-conteudo h3 {
-    animation-delay: 2.4s;
-}
-.sobre-nos-coluna-direita .paragrafo-item:nth-child(3) .paragrafo-conteudo p {
-    animation-delay: 2.6s;
-}
-
-/* Ensure child elements are initially hidden if their parent .paragrafo-item is managing overall visibility */
-.sobre-nos-coluna-direita .paragrafo-item .paragrafo-icon,
-.sobre-nos-coluna-direita .paragrafo-item .paragrafo-conteudo h3,
-.sobre-nos-coluna-direita .paragrafo-item .paragrafo-conteudo p {
-    opacity: 0; /* Start hidden, animation will make them visible */
-    animation-fill-mode: forwards; /* Keep visible after animation */
-}
 
 
 /* ===== Animations & Style Update - Soluções Completas Cards ===== */
