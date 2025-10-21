@@ -245,7 +245,7 @@
                 const documento = docQuick.value.trim();
 
                 try {
-                    const res = await fetch(`http://http://191.252.217.250:5000/api/cnpj/verificar?documento=${encodeURIComponent(documento)}`);
+                    const res = await fetch(`http://191.252.217.250:5000/api/cnpj/verificar?documento=${encodeURIComponent(documento)}`);
                     const data = await res.json();
 
                     if (data.status === "existente_com_senha") {
