@@ -245,7 +245,7 @@
                 const documento = docQuick.value.trim();
 
                 try {
-                    const res = await fetch(`http://127.0.0.1:5000/api/cnpj/verificar?documento=${encodeURIComponent(documento)}`);
+                    const res = await fetch(`http://http://191.252.217.250:5000/api/cnpj/verificar?documento=${encodeURIComponent(documento)}`);
                     const data = await res.json();
 
                     if (data.status === "existente_com_senha") {
@@ -312,7 +312,7 @@
                 const rota = (modo === "login") ? "login" : "definir-senha";
 
                 try {
-                    const res = await fetch(`http://127.0.0.1:5000/api/cnpj/${rota}`, {
+                    const res = await fetch(`http://http://191.252.217.250:5000/api/cnpj/${rota}`, {
                         method: "POST",
                         headers: { "Content-Type": "application/json" },
                         body: JSON.stringify({ documento: cnpjGlobal, senha: novaSenha }),

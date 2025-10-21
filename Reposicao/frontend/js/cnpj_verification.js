@@ -19,7 +19,7 @@ formVerificacao.addEventListener("submit", async e => {
 
     try {
         const res = await fetch(
-            `http://127.0.0.1:5000/api/cnpj/verificar?documento=${encodeURIComponent(documento)}`
+            `http://http://191.252.217.250:5000/api/cnpj/verificar?documento=${encodeURIComponent(documento)}`
         );
         const data = await res.json();
 
@@ -59,7 +59,7 @@ formSenha.addEventListener("submit", async e => {
     const rota = requiresPassword ? "login" : "definir-senha";
     try {
         const res = await fetch(
-            `http://127.0.0.1:5000/api/cnpj/${rota}`,
+            `http://http://191.252.217.250:5000/api/cnpj/${rota}`,
             {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },

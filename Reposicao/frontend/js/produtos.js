@@ -5,7 +5,7 @@ async function carregarProdutos(filtros = {}) {
     grid.innerHTML = `<div class="loading"><i class="fas fa-spinner fa-pulse"></i> Carregando produtos...</div>`;
 
     try {
-        let url = "http://127.0.0.1:5000/api/produtos/reposicao";
+        let url = "http://http://191.252.217.250:5000/api/produtos/reposicao";
         const params = new URLSearchParams();
 
         if (filtros.palavras_chave?.length > 0) {

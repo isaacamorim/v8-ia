@@ -102,7 +102,7 @@ function atualizarBadgeCarrinho() {
 
 /* --- Alterar quantidade no servidor --- */
 function atualizarQuantidadeNoServidor(id, novaQtd, callback) {
-    fetch("http://127.0.0.1:5000/api/carrinho/quantidade", {
+    fetch("http://http://191.252.217.250:5000/api/carrinho/quantidade", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -179,7 +179,7 @@ function atualizarCarrinhoSidebar() {
 
 /* ---------------- API ---------------- */
 function salvarNoServidor(item, callback) {
-    fetch("http://127.0.0.1:5000/api/carrinho/adicionar", {
+    fetch("http://http://191.252.217.250:5000/api/carrinho/adicionar", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -197,7 +197,7 @@ function salvarNoServidor(item, callback) {
 
 
 function marcarComoExcluidoNoServidor(id) {
-    fetch("http://127.0.0.1:5000/api/carrinho/status", {
+    fetch("http://http://191.252.217.250:5000/api/carrinho/status", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -214,7 +214,7 @@ async function carregarCarrinhoDoServidor() {
     if (!cnpj) return;
 
     try {
-        const res = await fetch(`http://127.0.0.1:5000/api/carrinho/${cnpj}`);
+        const res = await fetch(`http://http://191.252.217.250:5000/api/carrinho/${cnpj}`);
         if (!res.ok) return;
 
         const dados = await res.json();
@@ -279,7 +279,7 @@ document.getElementById("enviar-pedido").addEventListener("click", async () => {
     }
 
     try {
-        const resposta = await fetch("http://127.0.0.1:5000/enviar-pedido", {
+        const resposta = await fetch("http://http://191.252.217.250:5000/enviar-pedido", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ cnpj, session_id })

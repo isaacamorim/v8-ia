@@ -1,7 +1,7 @@
 # backend/api/laser/controllers_v2.py
 
 from flask import Blueprint, request, jsonify, send_file
-import cx_Oracle
+import oracledb as cx_Oracle
 import os
 from datetime import datetime, timedelta
 

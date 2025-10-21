@@ -60,7 +60,7 @@ document.addEventListener("click", (e) => {
 /* -------- Buscar palavras-chave -------- */
 async function carregarPalavrasChaveDaAPI() {
     try {
-        const res = await fetch("http://127.0.0.1:5000/api/produtos/reposicao");
+        const res = await fetch("http://http://191.252.217.250:5000/api/produtos/reposicao");
         if (!res.ok) return;
 
         const produtos = await res.json();

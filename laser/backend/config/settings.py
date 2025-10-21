@@ -1,5 +1,5 @@
+# backend/config/settings.py
 import os
-
 
 class Config:
     DB_USER = os.getenv("DB_USER", "HORIZONTE")

@@ -39,7 +39,7 @@ def serve_images(filename):
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=True)
+    app.run(host="0.0.0.0", port=5050, debug=True)
 
 
 # "C:\Users\nh_9\AppData\Local\Programs\Python\Python313\python.exe" "\\10.42.92.192\Diversos\Isaac\compartilhado\Site\SITE HTML\v8 ia\laser\backend\app.py"

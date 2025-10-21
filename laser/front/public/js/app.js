@@ -72,26 +72,45 @@ const selectedOF = {
     soc_codtur: "1"
 };
 
-async function startApontamento() {
-    const res = await fetch(`${API_BASE}/laser/apontamento/start`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-            of_id: selectedOF.of_id,
-            empresa_id: selectedOF.empresa_id,
-            operator_code: currentOperator.codigo,
-            operac: selectedOF.soc_codseq,
-            codtur: selectedOF.soc_codtur
-        })
-    });
-    const json = await res.json();
-    if (json.success) {
-        currentApontamentoId = json.apontamento_id;
-        alert("Apontamento iniciado com sucesso.");
-        document.getElementById("pauseApontamentoBtn").disabled = false;
-        document.getElementById("manualFinishApontamentoBtn").disabled = false;
-    } else {
-        alert("Erro ao iniciar apontamento: " + json.error);
+async function startApontamento(ofId, empresaId, operatorCode, operac, codtur) {
+    try {
+        console.log("Iniciando apontamento com dados:", { ofId, empresaId, operatorCode, operac, codtur });
+
+        const res = await fetch(`${API_BASE}/laser/apontamento/start`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                of_id: ofId,
+                empresa_id: empresaId,
+                operator_code: operatorCode,
+                operac: operac,
+                codtur: codtur
+            })
+        });
+
+        const json = await res.json();
+        console.log("Resposta do start:", json);
+
+        if (json.success) {
+            currentApontamentoId = json.apontamento_id;
+            alert("Apontamento iniciado com sucesso.");
+            document.getElementById("pauseApontamentoBtn").disabled = false;
+            document.getElementById("manualFinishApontamentoBtn").disabled = false;
+            renderPendingApontamentosTable();
+
+            // ✅ ATUALIZA APONTAMENTOS EXISTENTES
+            loadExistingApontamentos(ofId);
+
+            return json;
+        } else {
+            alert("Erro ao iniciar apontamento: " + json.error);
+            renderPendingApontamentosTable();
+            return null;
+        }
+    } catch (error) {
+        console.error("Erro no startApontamento:", error);
+        alert("Erro ao iniciar apontamento: " + error.message);
+        return null;
     }
 }
 
@@ -107,10 +126,17 @@ async function pauseApontamento() {
     const json = await res.json();
     if (json.success) {
         alert("Apontamento pausado.");
+        renderPendingApontamentosTable();
+        // ✅ ATUALIZA APONTAMENTOS EXISTENTES
+        if (selectedOF && selectedOF.of_id) {
+            loadExistingApontamentos(selectedOF.of_id);
+        }
     } else {
         alert("Erro ao pausar: " + json.error);
+        renderPendingApontamentosTable();
     }
 }
+
 
 async function finishApontamento() {
     const qtd = prompt("Digite a quantidade boa:");
@@ -128,26 +154,34 @@ async function finishApontamento() {
     const json = await res.json();
     if (json.success) {
         alert("Apontamento finalizado.");
+        renderPendingApontamentosTable();
+        // ✅ ATUALIZA APONTAMENTOS EXISTENTES
+        if (selectedOF && selectedOF.of_id) {
+            loadExistingApontamentos(selectedOF.of_id);
+        }
+        // Limpa o apontamento atual
+        currentApontamentoId = null;
+        document.getElementById("pauseApontamentoBtn").disabled = true;
+        document.getElementById("manualFinishApontamentoBtn").disabled = true;
     } else {
         alert("Erro ao finalizar: " + json.error);
+        renderPendingApontamentosTable();
     }
 }
 
+
 async function confirmBatch() {
     try {
-        // Verificar se há apontamentos pendentes
         if (pendingApontamentos.length === 0) {
             showToast("info", "Nenhum apontamento pendente para confirmar.");
             return;
         }
 
-        // Verificar se há um apontamento ativo
-        if (!currentApontamentoId || currentApontamentoState !== "started") {
+        if (!currentApontamentoId) {
             showToast("error", "Nenhum apontamento ativo para associar estas confirmações.");
             return;
         }
 
-        // Preparar os dados para envio
         const items = pendingApontamentos.map(item => ({
             pdf_filename: item.pdfFileName,
             start_time: item.startTime,
@@ -157,13 +191,12 @@ async function confirmBatch() {
             qtd_apontar: item.qtdApontar
         }));
 
-        // Mostrar estado de carregamento
         const originalText = confirmAllPendingBtn.innerHTML;
         confirmAllPendingBtn.disabled = true;
         confirmAllPendingBtn.innerHTML = "Confirmando... <span class=\"loading\"></span>";
 
-        // Enviar para o backend
-        const res = await fetch(`${API_BASE}/api/laser/apontamento/confirm_batch`, {
+        // ✅ CORREÇÃO: Use a URL correta sem /api duplicado
+        const res = await fetch(`${API_BASE}/laser/apontamento/confirm_batch`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
@@ -178,15 +211,16 @@ async function confirmBatch() {
             throw new Error(json.error || "Erro ao confirmar os apontamentos");
         }
 
-        // Sucesso!
         showToast("success", "Todos os PDFs confirmados com sucesso!");
 
-        // Limpar lista de pendentes
         pendingApontamentos = [];
         renderPendingApontamentosTable();
 
-        // Finalizar o apontamento
-        currentApontamentoState = "idle";
+        // ✅ ATUALIZA APONTAMENTOS EXISTENTES
+        if (selectedOF && selectedOF.of_id) {
+            loadExistingApontamentos(selectedOF.of_id);
+        }
+
         currentApontamentoId = null;
         updateApontamentoControlButtons();
 
@@ -194,14 +228,13 @@ async function confirmBatch() {
         console.error("Erro ao confirmar lote:", err);
         showToast("error", `Erro: ${err.message}`);
     } finally {
-        // Restaurar estado do botão
         confirmAllPendingBtn.disabled = false;
         confirmAllPendingBtn.innerHTML = "Confirmar Todos os Apontamentos Pendentes";
     }
 }
 
 
-const API_BASE = 'http://10.42.92.86:5000/api';
+const API_BASE = 'http://10.42.92.200:5050/api';
 
 // Carrega sequenciamento para o operador
 async function loadSequencing() {
@@ -241,34 +274,56 @@ async function loadSequencing() {
 
 // Renderiza a tabela de jobs
 function renderJobs(jobs) {
-    jobBody.innerHTML = '';
+    function renderJobs(jobs) {
+        // Armazena a lista de jobs globalmente para uso posterior
+        window.jobsList = jobs;
 
-    for (const job of jobs) {
-        const fileName = job.stepPath.split('/').pop();
-        const row = document.createElement('tr');
+        jobBody.innerHTML = '';
 
-        row.innerHTML = `
+        for (const job of jobs) {
+            const fileName = job.stepPath.split('/').pop();
+            const row = document.createElement('tr');
+
+            row.innerHTML = `
         <td>${job.of}</td>
         <td>${job.sequencia}</td>
         <td>${job.produto}</td>
         <td>${job.quantidade}</td>
         <td>
         ${job.stepPath
-                ? `<a href="${job.stepPath}" target="_blank">${fileName}</a>`
-                : '<span style="color:#a00">—</span>'}
+                    ? `<a href="${job.stepPath}" target="_blank">${fileName}</a>`
+                    : '<span style="color:#a00">—</span>'}
         </td>
         <td>
         ${job.stepPath
-                ? `<button class="btn" onclick="abrirJob('${job.jobId}')">▶ Iniciar</button>`
-                : `<button class="btn" disabled style="opacity:.5;cursor:default">Indisponível</button>`}
+                    ? `<button class="btn" onclick="abrirJob('${job.jobId}')">▶ Iniciar</button>`
+                    : `<button class="btn" disabled style="opacity:.5;cursor:default">Indisponível</button>`}
         </td>
     `;
 
-        jobBody.appendChild(row);
+            jobBody.appendChild(row);
+        }
+
+        jobTable.style.display = jobs.length ? 'table' : 'none';
     }
 
-    jobTable.style.display = jobs.length ? 'table' : 'none';
-}
+    // Função auxiliar para debug - verifique se está sendo chamada
+    function debugStartApontamento() {
+        console.log("=== DEBUG START APONTAMENTO ===");
+        console.log("currentApontamentoId:", currentApontamentoId);
+        console.log("operatorInput value:", operatorInput.value);
+        console.log("jobsList:", window.jobsList);
+        console.log("===============================");
+    }
+
+    // Adicione este evento para debug (opcional)
+    document.addEventListener("DOMContentLoaded", () => {
+        const debugBtn = document.getElementById("debugBtn");
+        if (debugBtn) {
+            debugBtn.addEventListener("click", debugStartApontamento);
+        }
+    });
+
 
 // Atualização automática a cada 30s
 function iniciarAtualizacaoAutomatica() {
@@ -279,11 +334,20 @@ function iniciarAtualizacaoAutomatica() {
 // Abre (ou copia + abre) o arquivo .STEP
 async function abrirJob(jobId) {
     try {
-        // 1. Verifica se já existe localmente
+        // 1. Buscar informações completas do job
+        const jobInfo = await getJobInfo(jobId);
+        if (!jobInfo) {
+            alert("Não foi possível obter informações do job");
+            return;
+        }
+
+        console.log("Job info:", jobInfo);
+
+        // 2. Verifica se já existe localmente
         const resp = await fetch(`/api/laser/verificar-arquivo/${jobId}`);
         const { existe, caminho } = await resp.json();
 
-        // 2. Se não existir, copia do servidor
+        // 3. Se não existir, copia do servidor
         if (!existe) {
             if (!confirm('Arquivo .STEP não encontrado. Deseja copiar do servidor?')) {
                 return;
@@ -294,12 +358,33 @@ async function abrirJob(jobId) {
             }
         }
 
-        // 3. Abre no visualizador local
-        window.open(`file://${caminho}`, '_blank');
+        // 4. Iniciar apontamento ANTES de abrir o arquivo
+        const operatorCode = operatorInput.value.trim();
+        if (!operatorCode) {
+            alert("Por favor, informe o código do operador primeiro");
+            return;
+        }
+
+        // Inicia o apontamento com os dados do job
+        const startResult = await startApontamento(
+            jobInfo.of,           // OF ID
+            "01",                 // empresa_id (padrão)
+            operatorCode,         // código do operador
+            jobInfo.sequencia,    // operação
+            "1"                   // turno (padrão)
+        );
+
+        // 5. Se o apontamento foi iniciado com sucesso, abre o arquivo
+        if (startResult && startResult.success) {
+            window.open(`file://${caminho}`, '_blank');
+        }
+
     } catch (err) {
+        console.error("Erro ao abrir job:", err);
         alert(`Erro: ${err.message}`);
     }
 }
+
 
 // Completa o apontamento enviando o PDF
 async function completeJob() {
@@ -345,7 +430,8 @@ async function completeJob() {
 async function loadExistingApontamentos(ofId) {
     console.log("Carregando apontamentos para OF:", ofId);
     try {
-        const response = await fetch(`${API_BASE_URL}/api/laser/apontamento/list/${encodeURIComponent(ofId)}`);
+        // ✅ CORREÇÃO: Use a URL correta sem /api duplicado
+        const response = await fetch(`${API_BASE}/laser/apontamento/list/${encodeURIComponent(ofId)}`);
         console.log("Resposta da API:", response);
         const data = await response.json();
         console.log("Dados recebidos:", data);
@@ -361,7 +447,6 @@ async function loadExistingApontamentos(ofId) {
         showToast("error", "Erro ao carregar apontamentos existentes");
     }
 }
-
 function renderExistingApontamentos(apontamentos) {
     const tbody = document.getElementById("existingApontamentosBody");
     const table = document.getElementById("existingApontamentosTable");
@@ -416,3 +501,30 @@ function mostrarNotificacoes() {
 }
 
 console.log("✅ app.js carregado com sucesso!");
+
+
+
+// Adicione esta função para buscar informações do job
+async function getJobInfo(jobId) {
+    try {
+        // Se você já tem a lista de jobs, busca nela
+        if (window.jobsList && window.jobsList.length > 0) {
+            const job = window.jobsList.find(j => j.jobId === jobId);
+            if (job) return job;
+        }
+
+        // Se não encontrou, busca na API
+        const response = await fetch(`${API_BASE}/laser/job-info/${jobId}`);
+        const data = await response.json();
+
+        if (data.success) {
+            return data.job;
+        } else {
+            console.error("Erro ao buscar job info:", data.error);
+            return null;
+        }
+    } catch (error) {
+        console.error("Erro na requisição do job:", error);
+        return null;
+    }
+}
