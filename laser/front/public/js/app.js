@@ -274,7 +274,6 @@ async function loadSequencing() {
 
 // Renderiza a tabela de jobs
 function renderJobs(jobs) {
-    function renderJobs(jobs) {
         // Armazena a lista de jobs globalmente para uso posterior
         window.jobsList = jobs;
 

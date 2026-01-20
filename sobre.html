@@ -177,10 +177,12 @@
 			cursor: pointer;
 			font-size: 16px;
 			font-weight: 600;
+			border-radius: 45px;
 			color: var(--text-dark);
 			transition: var(--transition);
 			position: relative;
 			border-bottom: 3px solid transparent;
+			margin: 3px;
 		}
 
 		.nav-tab:hover {
@@ -196,7 +198,7 @@
 
 		.nav-tab::after {
 			content: '';
-			position: absolute;
+			/*position: absolute; */
 			bottom: 0;
 			left: 50%;
 			width: 0;
@@ -208,6 +210,47 @@
 
 		.nav-tab.active::after {
 			width: 100%;
+		}
+
+		/* Melhorias para navegação com tabs */
+		.nav-tabs {
+			background: var(--text-light);
+			padding: 0;
+			margin: 0;
+			box-shadow: var(--shadow);
+			position: sticky;
+			top: 0;
+			z-index: 100;
+			transition: var(--transition);
+		}
+
+		/* Garantir que o conteúdo não fique escondido atrás do nav-tabs */
+		.content-section {
+			scroll-margin-top: 80px; /* Altura aproximada do nav-tabs */
+		}
+
+		/* Adicionar um pouco de padding no topo da primeira seção */
+		#empresa.active {
+			padding-top: 20px;
+		}
+
+		@media (max-width: 768px) {
+			.nav-tabs-container {
+				flex-wrap: nowrap;
+				overflow-x: auto;
+				padding: 0 10px;
+			}
+			
+			.nav-tab {
+				min-width: 160px;
+				white-space: nowrap;
+				font-size: 14px;
+				padding: 15px;
+			}
+			
+			.content-section {
+				scroll-margin-top: 70px;
+			}
 		}
 
 		/* Content Sections */
@@ -508,6 +551,247 @@
 			box-shadow: var(--shadow);
 			object-fit: cover;
 		}
+
+		/* Container da linha do tempo */
+        .timeline-container {
+			position: relative;
+			padding: 80px 0;
+			z-index: 0;
+		}
+
+		/* Linha central */
+		.timeline-line {
+			position: absolute;
+			left: 50%;
+			transform: translateX(-50%);
+			width: 4px;
+			height: 100%;
+			background: rgba(223, 41, 41, 0.25);
+			border-radius: 2px;
+			z-index: 1; /* atrás dos blocos */
+		}
+
+		/* Linha de progresso */
+		.timeline-progress {
+			position: absolute;
+			left: 50%;
+			transform: translateX(-50%);
+			width: 4px;
+			height: 0%;
+			background: linear-gradient(180deg, var(--primary-color), var(--secondary-color));
+			border-radius: 2px;
+			transition: height 0.6s ease-out;
+			z-index: 2; /* ainda atrás do conteúdo */
+		}
+
+		/* Cada item da história */
+		.historia-item {
+			position: relative;
+			display: flex;
+			justify-content: center;
+			margin-bottom: 120px;
+			opacity: 0;
+			transform: translateY(50px);
+			transition: all 0.8s ease;
+			z-index: 3; /* acima da linha */
+		}
+
+		.historia-item.visible {
+			opacity: 1;
+			transform: translateY(0);
+		}
+
+		.historia-item.active-point::before {
+			background: var(--secondary-color);
+			box-shadow: 0 0 25px rgba(223, 41, 41, 0.8);
+			transform: translate(-50%, -50%) scale(1.5);
+		}
+
+        /* Pontos da linha */
+		.historia-item::before {
+			content: '';
+			position: absolute;
+			left: 50%;
+			top: 50%;
+			transform: translate(-50%, -50%);
+			width: 20px;
+			height: 20px;
+			background: #fff;
+			border: 4px solid var(--primary-color);
+			border-radius: 50%;
+			z-index: 4;
+			transition: all 0.4s ease;
+		}
+
+		.historia-item.visible::before {
+			background: var(--primary-color);
+			transform: translate(-50%, -50%) scale(1.3);
+			box-shadow: 0 0 20px rgba(223, 41, 41, 0.5);
+		}
+
+		/* Conteúdo */
+		.historia-content {
+			display: flex;
+			gap: 60px;
+			align-items: center;
+			max-width: 1000px;
+			width: 100%;
+			z-index: 5;
+			background: transparent;
+		}
+
+		.historia-item.reverse .historia-content {
+			flex-direction: row-reverse;
+		}
+
+		/* Texto e imagem */
+		.historia-text {
+			flex: 1;
+			min-width: 280px;
+			background: #fff;
+			padding: 30px;
+			border-radius: var(--border-radius);
+			box-shadow: var(--shadow);
+		}
+
+		.historia-text h3 {
+			color: var(--primary-color);
+			margin-bottom: 15px;
+		}
+
+        .historia-text p {
+            color: var(--text-dark);
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        .historia-image {
+			flex: 1;
+			min-width: 280px;
+			margin: 60px;
+		}
+
+		.historia-image img {
+			width: 100%;
+			height: auto;
+			border-radius: var(--border-radius);
+			box-shadow: var(--shadow);
+			object-fit: cover;
+			transition: transform 0.3s ease;
+		}
+
+		.historia-item.visible .historia-image img {
+			transform: scale(1.02);
+		}
+
+        /* Stats Section */
+        .stats-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 60px 40px;
+            margin-top: 80px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+		.timeline-progress {
+			transition: height 0.6s ease-out; /* estava 0.3s */
+		}
+
+		.historia-item {
+			opacity: 0;
+			transform: translateY(60px);
+			transition: opacity 0.8s ease, transform 0.8s ease;
+		}
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .timeline-line,
+            .timeline-progress {
+                left: 30px;
+                transform: none;
+            }
+
+            .historia-item::before {
+                left: 30px;
+                transform: translate(0, -50%);
+            }
+
+            .historia-item.visible::before {
+                transform: translate(0, -50%) scale(1.3);
+            }
+
+            .historia-content {
+                flex-direction: column !important;
+                margin-left: 60px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+		/* ===== Responsivo ===== */
+		@media (max-width: 992px) {
+			.timeline-line, .timeline-progress {
+				left: 30px;
+				transform: none;
+			}
+
+			.historia-item {
+				flex-direction: column;
+				align-items: flex-start;
+				margin-left: 40px;
+			}
+
+			.historia-item::before {
+				left: 30px;
+				transform: translate(0, -50%);
+			}
+
+			.historia-content {
+				flex-direction: column !important;
+				gap: 30px;
+				margin-left: 60px;
+			}
+
+			.historia-text, .historia-image {
+				width: 100%;
+				text-align: left;
+			}
+
+			.historia-text {
+				padding: 20px;
+			}
+		}
 		
 		/* Responsivo */
 		@media (max-width: 768px) {
@@ -668,63 +952,70 @@
 				</section>
 
 				<!-- Nossa História -->
-				<section id="historia" class="content-section">
+				<section id="historia" class="timeline-section, content-section">
 					<h2 class="section-title">Nossa História</h2>
 					<p class="section-subtitle">Décadas de experiência e crescimento</p>
 				
-					<!-- 1º bloco -->
-					<div class="historia-item">
-						<div class="historia-content">
-							<div class="historia-text">
-								<h3 class="historia-year">1981 - Os Primeiros Passos</h3>
-								<p>
-									A trajetória da Novo Horizonte começou em 1981, na cidade de Limeira – SP, em uma pequena casa com
-									menos de 30 m²,
-									onde os irmãos João e Silvio Drago decidiram fundar uma empresa fornecedora de suprimentos para
-									máquinas de beneficiamento de grãos.
-								</p>
+					<div class="timeline-container" id="timelineContainer">
+						<!-- Linha central com progresso -->
+						<div class="timeline-line">
+							<div class="timeline-progress" id="timelineProgress"></div>
+						</div>
+				
+						<!-- Item 1981 -->
+						<div class="historia-item">
+							<div class="historia-content">
+								<div class="historia-text">
+									<h3>1981 - Os Primeiros Passos</h3>
+									<p>
+										A trajetória da Novo Horizonte começou em 1981, na cidade de Limeira – SP, em uma pequena casa
+										com menos de 30 m², onde os irmãos João e Silvio Drago decidiram fundar uma empresa fornecedora
+										de suprimentos para máquinas de beneficiamento de grãos.
+									</p>
+								</div>
+								<div class="historia-image">
+									<img src="\Imgs\sobre-maq\old1.jpg" alt="Fundadores">
+								</div>
 							</div>
-							<div class="historia-image">
-								<img src="Imgs/sobre-maq/old1.jpg" alt="Fundadores João e Silvio Drago">
+						</div>
+				
+						<!-- Item 1990 -->
+						<div class="historia-item reverse">
+							<div class="historia-content">
+								<div class="historia-text">
+									<h3>Década de Crescimento</h3>
+									<p>
+										Com base na honestidade, qualidade e compromisso com o cliente, a empresa rapidamente conquistou
+										a confiança do mercado, fazendo com que o crescimento fosse uma consequência natural.
+									</p>
+								</div>
+								<div class="historia-image">
+									<img src="/Imgs/industria/img vista aérea (antiga).png"
+										alt="Fábrica em expansão">
+								</div>
+							</div>
+						</div>
+				
+						<!-- Item 2024 -->
+						<div class="historia-item">
+							<div class="historia-content">
+								<div class="historia-text">
+									<h3>Hoje - Liderança Nacional</h3>
+									<p>
+										Hoje, com mais de 40 anos de história, a Novo Horizonte é líder nacional em máquinas para
+										beneficiamento de feijão. Conta com um parque industrial de 7.500 m², mais de 70 colaboradores e
+										uma forte presença na América Latina.
+									</p>
+								</div>
+								<div class="historia-image">
+									<img src="/Imgs/industria/Novo Horizonte 2015.jpg"
+										alt="Parque industrial atual">
+								</div>
 							</div>
 						</div>
 					</div>
 				
-					<!-- 2º bloco -->
-					<div class="historia-item reverse">
-						<div class="historia-content">
-							<div class="historia-text">
-								<h3 class="historia-year">Década de Crescimento</h3>
-								<p>
-									Com base na honestidade, qualidade e compromisso com o cliente, a empresa rapidamente conquistou a
-									confiança do mercado,
-									fazendo com que o crescimento fosse uma consequência natural.
-								</p>
-							</div>
-							<div class="historia-image">
-								<img src="Imgs/industria/img vista aérea (antiga).png" alt="Fábrica em expansão">
-							</div>
-						</div>
-					</div>
-
-				
-					<!-- 3º bloco -->
-					<div class="historia-item">
-						<div class="historia-content">
-							<div class="historia-text">
-								<h3 class="historia-year">Hoje - Liderança Nacional</h3>
-								<p>
-									Hoje, com mais de 40 anos de história, a Novo Horizonte é líder nacional em máquinas para
-									beneficiamento de feijão.
-									Conta com um parque industrial de 7.500 m², mais de 70 colaboradores e uma forte presença na América
-									Latina.
-								</p>
-							</div>
-							<div class="historia-image">
-								<img src="Imgs/industria/Novo Horizonte 2015.jpg" alt="Parque industrial atual">
-							</div>
-						</div>
-					</div>
+					<!-- Stats -->
 					<div class="stats-section">
 						<div class="stats-container">
 							<div class="stat-item">
@@ -745,11 +1036,7 @@
 							</div>
 						</div>
 					</div>
-					</section>
 				</section>
-				
-				
-					
 
 				<!-- Missão & Visão -->
 				<section id="missao" class="content-section">
@@ -956,26 +1243,36 @@
 		</div>
 
 	<script>
-		// Função para mostrar seções
-		function showSection(sectionId) {
-			// Esconder todas as seções
-			const sections = document.querySelectorAll('.content-section');
-			sections.forEach(section => {
-				section.classList.remove('active');
-			});
+		// Função para mostrar seções com scroll para o topo
+			function showSection(sectionId) {
+				// Esconder todas as seções
+				const sections = document.querySelectorAll('.content-section');
+				sections.forEach(section => {
+					section.classList.remove('active');
+				});
 
-			// Remover classe active de todas as tabs
-			const tabs = document.querySelectorAll('.nav-tab');
-			tabs.forEach(tab => {
-				tab.classList.remove('active');
-			});
+				// Remover classe active de todas as tabs
+				const tabs = document.querySelectorAll('.nav-tab');
+				tabs.forEach(tab => {
+					tab.classList.remove('active');
+				});
 
-			// Mostrar seção selecionada
-			document.getElementById(sectionId).classList.add('active');
+				// Mostrar seção selecionada
+				const activeSection = document.getElementById(sectionId);
+				activeSection.classList.add('active');
 
-			// Adicionar classe active na tab clicada
-			event.target.classList.add('active');
-		}
+				// Adicionar classe active na tab clicada
+				event.target.classList.add('active');
+
+				// Scroll suave para o topo da seção
+				setTimeout(() => {
+					const sectionTop = activeSection.offsetTop - 100; // Ajuste para considerar o header fixo
+					window.scrollTo({
+						top: sectionTop,
+						behavior: 'smooth'
+					});
+				}, 100);
+			}
 
 		// Funções do sidebar (assumindo que existem no arquivo sidebar.css/js)
 		function toggleSidebar() {
@@ -996,7 +1293,70 @@
 			const submenu = element.nextElementSibling;
 			submenu.classList.toggle('active');
 		}
-	</script>
+
+		function updateTimeline() {
+				const timelineContainer = document.getElementById('timelineContainer');
+				const timelineProgress = document.getElementById('timelineProgress');
+				const items = document.querySelectorAll('.historia-item');
+
+				if (!timelineContainer || !timelineProgress) return;
+
+				// Calcular progresso da linha
+				const containerRect = timelineContainer.getBoundingClientRect();
+				const containerTop = containerRect.top;
+				const containerHeight = containerRect.height;
+				const windowHeight = window.innerHeight;
+
+				// A linha começa a preencher quando o container entra na tela
+				let progress = 0;
+
+				if (containerTop < windowHeight && containerTop > -containerHeight) {
+					// Calcular o progresso baseado na posição do scroll
+					const scrolled = windowHeight - containerTop;
+					progress = (scrolled / (containerHeight + windowHeight)) * 100;
+					progress = Math.max(0, Math.min(100, progress));
+				} else if (containerTop <= -containerHeight) {
+					progress = 100;
+				}
+
+				timelineProgress.style.height = progress + '%';
+
+				// Animar os itens quando entrarem na viewport
+				items.forEach((item, index) => {
+					const itemRect = item.getBoundingClientRect();
+					const triggerPoint = windowHeight * 0.75;
+
+					if (itemRect.top < triggerPoint) {
+						setTimeout(() => {
+							item.classList.add('visible');
+						}, index * 200); // Delay progressivo
+					}
+				});
+			}
+
+			// Executar no scroll
+			window.addEventListener('scroll', updateTimeline);
+
+			// Executar no carregamento
+			window.addEventListener('load', updateTimeline);
+
+			// Executar ao redimensionar
+			window.addEventListener('resize', updateTimeline);
+
+			// Executar inicialmente
+			updateTimeline();
+
+		items.forEach((item, index) => {
+				const itemRect = item.getBoundingClientRect();
+				const triggerPoint = window.innerHeight * 0.5;
+				if (itemRect.top < triggerPoint && itemRect.bottom > triggerPoint) {
+					item.classList.add('active-point');
+				} else {
+					item.classList.remove('active-point');
+				}
+			});
+
+		</script>
 	<!-- Carregar script do menu -->
 	<script src="../../menu/sidebar.js"></script>
 </body>

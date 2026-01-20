@@ -141,6 +141,7 @@ def submit_apontamento():
         "quantidade_realizada",
         "soc_codseq",
         "soc_empresa",
+        "sof_errointegra",
     ]
     for field in required_fields:
         if field not in data or data[field] is None:
@@ -366,13 +367,16 @@ def list_apontamentos(of_id):
     try:
         sql = """
             SELECT 
+                SOF_APONTAOFID,
                 SOF_CODIOF,
                 SOF_OPERAD,
                 TO_CHAR(SOF_DTINIC, 'DD/MM/YYYY HH24:MI:SS') AS SOF_DTINIC,
                 TO_CHAR(SOF_DTAFIM, 'DD/MM/YYYY HH24:MI:SS') AS SOF_DTAFIM,
-                SOF_QNTBOA
+                SOF_QNTBOA,
+                SOF_ERROINTEGRA
             FROM S_APONTAMENTO_OF 
             WHERE SOF_CODIOF = :of_id
+                AND SOF_DATA_EXCLUSAO IS NULL
             ORDER BY SOF_DTINIC DESC
         """
         cursor.execute(sql, {"of_id": of_id})
@@ -382,11 +386,13 @@ def list_apontamentos(of_id):
         for row in results:
             apontamentos.append(
                 {
-                    "SOF_CODIOF": row[0],
-                    "SOF_OPERAD": row[1],
-                    "SOF_DTINIC": row[2],
-                    "SOF_DTAFIM": row[3],
-                    "SOF_QNTBOA": row[4],
+                    "SOF_APONTAOFID": row[0],
+                    "SOF_CODIOF": row[1],
+                    "SOF_OPERAD": row[2],
+                    "SOF_DTINIC": row[3],
+                    "SOF_DTAFIM": row[4],
+                    "SOF_QNTBOA": row[5],
+                    "SOF_ERROINTEGRA": row[6],
                 }
             )
 

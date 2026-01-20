@@ -2679,56 +2679,51 @@ body {
             // --- Configuração do PDF.js ---
             pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.10.377/pdf.worker.min.js";
 
-            // --- Função de Início de Apontamento (CORRIGIDA) ---
-            function handleStartApontamento(e) {
-                console.log("Botão Iniciar clicado"); // Debug
+            // --- Função de Início de Apontamento (ATUALIZADA) ---
+                async function handleStartApontamento(e) {
+                    console.log("Botão Iniciar clicado");
 
-                const ofIdFromDataset = e.target.dataset.ofId;
-                const empresaIdFromDataset = e.target.dataset.empresaId;
+                    const ofIdFromDataset = e.target.dataset.ofId;
+                    const empresaIdFromDataset = e.target.dataset.empresaId;
 
-                // Validação inicial dos parâmetros
-                if (!ofIdFromDataset || !empresaIdFromDataset) {
-                    showToast("error", "Dados da OF não encontrados. Tente recarregar a página.");
-                    console.error("Dataset incompleto:", { ofIdFromDataset, empresaIdFromDataset });
-                    return;
+                    // Validação inicial dos parâmetros
+                    if (!ofIdFromDataset || !empresaIdFromDataset) {
+                        showToast("error", "Dados da OF não encontrados. Tente recarregar a página.");
+                        return;
+                    }
+
+                    // Busca a OF nos dados carregados
+                    currentSelectedOfData = allJobsData.find(job =>
+                        String(job.SOC_CODIOF) === String(ofIdFromDataset) &&
+                        String(job.SOC_EMPRESA) === String(empresaIdFromDataset)
+                    );
+
+                    if (!currentSelectedOfData) {
+                        showToast("error", `OF ${ofIdFromDataset} não encontrada.`);
+                        return;
+                    }
+
+                    console.log("OF encontrada:", currentSelectedOfData);
+
+                    // VERIFICA SE JÁ EXISTE APONTAMENTO ATIVO
+                    const activeApontamento = await checkActiveApontamento(ofIdFromDataset);
+
+                    if (activeApontamento) {
+                        // Se existe apontamento ativo, configura o estado atual
+                        currentApontamentoId = activeApontamento.SOF_APONTAOFID;
+                        currentApontamentoState = "started";
+
+                        showToast("info", `Continuando apontamento ativo (ID: ${currentApontamentoId})`);
+                    } else {
+                        // Se não existe, reseta para estado inicial
+                        resetApontamentoState();
+                    }
+
+                    // Atualiza a interface
+                    updateOfDisplay();
+                    loadExistingApontamentos(ofIdFromDataset);
+                    switchToApontamentoView();
                 }
-
-                // Busca a OF nos dados carregados (comparação como strings para consistência)
-                currentSelectedOfData = allJobsData.find(job =>
-                    String(job.SOC_CODIOF) === String(ofIdFromDataset) &&
-                    String(job.SOC_EMPRESA) === String(empresaIdFromDataset)
-                );
-
-                // Validação se a OF foi encontrada
-                if (!currentSelectedOfData) {
-                    showToast("error", `OF ${ofIdFromDataset} (Empresa: ${empresaIdFromDataset}) não encontrada. Verifique se os dados foram carregados corretamente.`);
-                    console.error("OF não encontrada:", {
-                        procurado: { ofId: ofIdFromDataset, empresaId: empresaIdFromDataset },
-                        disponivel: allJobsData.map(j => ({ ofId: j.SOC_CODIOF, empresaId: j.SOC_EMPRESA }))
-                    });
-                    return;
-                }
-
-                console.log("OF encontrada:", currentSelectedOfData); // Debug
-
-                // Atualiza a interface com as informações da OF selecionada
-                updateOfDisplay();
-
-                // Adicione esta linha ANTES de chamar loadExistingApontamentos no handleStartApontamento:
-                console.log("Carregando apontamentos existentes para OF:", ofIdFromDataset);
-
-                // E depois chame a função:
-                loadExistingApontamentos(ofIdFromDataset);
-
-                // Reseta o estado do apontamento
-                resetApontamentoState();
-
-                // Carrega apontamentos existentes para esta OF
-                loadExistingApontamentos(ofIdFromDataset);
-
-                // Alterna para a tela de apontamento
-                switchToApontamentoView();
-            }
 
     // --- FUNÇÃO CORRIGIDA loadExistingApontamentos ---
     async function loadExistingApontamentos(ofId) {
@@ -2906,38 +2901,58 @@ body {
                 setInterval(updateCurrentTime, 1000);
             }
 
-            // Nova função para atualizar o status do apontamento
-            // --- Funções de Controle de Estado dos Botões ---
-            function updateApontamentoControlButtons() {
-                const isStarted = currentApontamentoState === "started";
-                const isApontamentoActive = apontamentoSection && apontamentoSection.style.display === "block";
+            // --- Funções de Controle de Estado dos Botões (ATUALIZADA) ---
+                function updateApontamentoControlButtons() {
+                    const btnStart = document.getElementById("startApontamentoBtn");
+                    const btnPause = document.getElementById("pauseApontamentoBtn");
+                    const btnFinish = document.getElementById("manualFinishApontamentoBtn");
 
-                console.log("Atualizando botões:", { isStarted, isApontamentoActive });
+                    if (!btnStart || !btnPause || !btnFinish) {
+                        console.error("Botões de controle não encontrados!");
+                        return;
+                    }
 
-                // Atualizar botões de controle
-                if (startApontamentoBtn) {
-                    startApontamentoBtn.disabled = isStarted || !isApontamentoActive;
+                    // Reset de todos os botões
+                    btnStart.disabled = false;
+                    btnStart.style.opacity = "1";
+                    btnPause.disabled = true;
+                    btnPause.style.opacity = "0.5";
+                    btnFinish.disabled = true;
+                    btnFinish.style.opacity = "0.5";
+
+                    // Lógica baseada no estado atual
+                    if (currentApontamentoState === "started" && currentApontamentoId) {
+                        console.log("Apontamento ATIVO - Habilitando Pausar e Finalizar");
+                        btnStart.disabled = true;
+                        btnStart.style.opacity = "0.5";
+                        btnPause.disabled = false;
+                        btnPause.style.opacity = "1";
+                        btnFinish.disabled = false;
+                        btnFinish.style.opacity = "1";
+                    }
+                    // Se não há apontamento ativo, mantém apenas o botão Iniciar habilitado
                 }
 
-                if (pauseApontamentoBtn) {
-                    pauseApontamentoBtn.disabled = !isStarted || !isApontamentoActive;
-                }
+            // --- Função alternativa temporária ---
+                async function checkActiveApontamento(ofId) {
+                    try {
+                        // Usa a rota de listar e filtra localmente
+                        const response = await fetch(`${API_BASE_URL}/api/laser/apontamento/list/${encodeURIComponent(ofId)}`);
+                        const data = await response.json();
 
-                if (manualFinishApontamentoBtn) {
-                    manualFinishApontamentoBtn.disabled = !isStarted || !isApontamentoActive;
+                        if (data.success && data.apontamentos) {
+                            // Encontra apontamentos ativos (SOF_DTAFIM vazio/nulo)
+                            const active = data.apontamentos.find(ap =>
+                                !ap.SOF_DTAFIM || ap.SOF_DTAFIM === '' || ap.SOF_DTAFIM === null
+                            );
+                            return active || null;
+                        }
+                        return null;
+                    } catch (error) {
+                        console.error("Erro ao verificar apontamento ativo:", error);
+                        return null;
+                    }
                 }
-
-                if (processPdfBtn) {
-                    processPdfBtn.disabled = !(currentApontamentoState === 'idle' || currentApontamentoState === 'started') || !isApontamentoActive;
-                }
-
-                if (confirmAllPendingBtn) {
-                    confirmAllPendingBtn.disabled = !(currentApontamentoState === "started" && pendingApontamentos.length > 0 && isApontamentoActive);
-                }
-
-                // ATUALIZAR STATUS VISUAL
-                updateApontamentoStatus();
-            }
 
             // Função para atualizar o horário atual
             function updateCurrentTime() {
@@ -2974,7 +2989,7 @@ body {
 
                 // Resetar status visual
                 currentApontamentoState = "idle";
-                updateApontamentoStatus();
+                currentApontamentoId = null;
             }
 
             function switchToApontamentoView() {
