@@ -2,9 +2,9 @@
 from flask import Blueprint, jsonify, request, abort
 from flask_login import current_user
 from database.oracle_conn import get_db_connection
+from .laser.controllers_v2 import laser_v2_bp
 
 api = Blueprint("api", __name__, url_prefix="/api")
-
 
 @api.before_request
 def check_permissions():
@@ -125,3 +125,4 @@ def get_jobs():
 
     except Exception as e:
         return jsonify({"success": False, "error": str(e)}), 500
+    

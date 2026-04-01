@@ -28,33 +28,37 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
-async function iniciarApontamentoTeste() {
-    const dadosTeste = {
-        of_id: "OFTESTE123",
-        empresa_id: "01",
-        operator_code: "999",     // código fictício de operador
-        operac: "OP01",           // código da operação
-        codtur: "1"               // código do turno
-    };
-
+async function iniciarApontamento(ofId) {
     try {
-        const resp = await fetch("http://localhost:5000/api/laser/apontamento/start", {
+        const res = await fetch(`${API_BASE}/laser/apontamento/start`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(dadosTeste)
+            body: JSON.stringify({
+                of_id: ofId,
+                empresa_id: empresaId,
+                operator_code: operatorCode,
+                operac: operac,
+                codtur: codtur
+            })
         });
 
-        const json = await resp.json();
-        console.log("Resultado:", json);
+        const json = await res.json();
 
-        if (json.success) {
-            alert("✅ Apontamento inserido com sucesso! ID: " + json.apontamento_id);
-        } else {
-            alert("❌ Erro: " + json.error);
+        if (!res.ok) {
+            // 👉 Caso específico: já existe apontamento aberto
+            if (res.status === 409 && json.code === "APONTAMENTO_ABERTO") {
+                mostrarApontamentoAberto(json.apontamento_aberto);
+                return;
+            }
+
+            throw new Error(json.error || json.message);
         }
+
+        alert("✅ Apontamento iniciado com sucesso!");
+        carregarSequenciamento();
+
     } catch (err) {
-        console.error(err);
-        alert("Erro ao chamar API: " + err.message);
+        alert("Erro ao iniciar apontamento: " + err.message);
     }
 }
 
@@ -71,6 +75,25 @@ const selectedOF = {
     soc_codseq: "SEQ1",
     soc_codtur: "1"
 };
+
+function mostrarApontamentoAberto(ap) {
+    const msg = `
+⚠️ ATENÇÃO
+
+Você já possui um apontamento em andamento.
+
+OF: ${ap.of_id}
+Início: ${formatarData(ap.inicio)}
+
+O que deseja fazer?
+`;
+
+    const escolha = confirm(msg + "\n\nOK = Ir para OF aberta\nCancelar = Voltar");
+
+    if (escolha) {
+        abrirDetalhesOF(ap.of_id);
+    }
+}
 
 async function startApontamento(ofId, empresaId, operatorCode, operac, codtur) {
     try {
@@ -168,71 +191,6 @@ async function finishApontamento() {
         renderPendingApontamentosTable();
     }
 }
-
-
-async function confirmBatch() {
-    try {
-        if (pendingApontamentos.length === 0) {
-            showToast("info", "Nenhum apontamento pendente para confirmar.");
-            return;
-        }
-
-        if (!currentApontamentoId) {
-            showToast("error", "Nenhum apontamento ativo para associar estas confirmações.");
-            return;
-        }
-
-        const items = pendingApontamentos.map(item => ({
-            pdf_filename: item.pdfFileName,
-            start_time: item.startTime,
-            total_time: item.totalTime,
-            part_name: item.partName,
-            qtd_pdf: item.qtdPdf,
-            qtd_apontar: item.qtdApontar
-        }));
-
-        const originalText = confirmAllPendingBtn.innerHTML;
-        confirmAllPendingBtn.disabled = true;
-        confirmAllPendingBtn.innerHTML = "Confirmando... <span class=\"loading\"></span>";
-
-        // ✅ CORREÇÃO: Use a URL correta sem /api duplicado
-        const res = await fetch(`${API_BASE}/laser/apontamento/confirm_batch`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                apontamento_id: currentApontamentoId,
-                items
-            })
-        });
-
-        const json = await res.json();
-
-        if (!res.ok || !json.success) {
-            throw new Error(json.error || "Erro ao confirmar os apontamentos");
-        }
-
-        showToast("success", "Todos os PDFs confirmados com sucesso!");
-
-        pendingApontamentos = [];
-        renderPendingApontamentosTable();
-
-        // ✅ ATUALIZA APONTAMENTOS EXISTENTES
-        if (selectedOF && selectedOF.of_id) {
-            loadExistingApontamentos(selectedOF.of_id);
-        }
-
-        currentApontamentoId = null;
-        updateApontamentoControlButtons();
-
-    } catch (err) {
-        console.error("Erro ao confirmar lote:", err);
-        showToast("error", `Erro: ${err.message}`);
-    } finally {
-        confirmAllPendingBtn.disabled = false;
-        confirmAllPendingBtn.innerHTML = "Confirmar Todos os Apontamentos Pendentes";
-    }
-}
-
 
 const API_BASE = 'http://10.42.92.200:5050/api';
 
@@ -365,13 +323,29 @@ async function abrirJob(jobId) {
         }
 
         // Inicia o apontamento com os dados do job
-        const startResult = await startApontamento(
-            jobInfo.of,           // OF ID
-            "01",                 // empresa_id (padrão)
-            operatorCode,         // código do operador
-            jobInfo.sequencia,    // operação
-            "1"                   // turno (padrão)
-        );
+        const startResult = await startApontamento(...);
+
+        if (!startResult.success && startResult.error === "APONTAMENTO_ABERTO") {
+            const ap = startResult.apontamento;
+
+            const msg = `
+                Já existe um apontamento em andamento.
+
+                OF: ${ap.of}
+                Início: ${ap.inicio}
+
+                Deseja finalizar o apontamento atual?
+                `;
+
+            if (confirm(msg)) {
+                await finalizarApontamento(ap.id);
+                // tenta iniciar novamente
+                await startApontamento(...);
+            }
+
+            return;
+        }
+
 
         // 5. Se o apontamento foi iniciado com sucesso, abre o arquivo
         if (startResult && startResult.success) {
@@ -382,47 +356,6 @@ async function abrirJob(jobId) {
         console.error("Erro ao abrir job:", err);
         alert(`Erro: ${err.message}`);
     }
-}
-
-
-// Completa o apontamento enviando o PDF
-async function completeJob() {
-    if (!selectedJob) {
-        alert('Selecione primeiro um job (Iniciar).');
-        return;
-    }
-
-    // Abre seletor de arquivo PDF
-    const input = document.createElement('input');
-    input.type = 'file';
-    input.accept = '.pdf';
-
-    input.onchange = async () => {
-        const file = input.files[0];
-        if (!file) return;
-
-        try {
-            const form = new FormData();
-            form.append('pdf', file);
-
-            const resp = await fetch(`/api/laser/complete?jobId=${selectedJob}`, {
-                method: 'POST',
-                body: form
-            });
-            const json = await resp.json();
-
-            if (!json.success) {
-                throw new Error(json.error || 'Erro desconhecido');
-            }
-
-            alert('Apontamento concluído com sucesso!');
-            loadSequencing();
-        } catch (err) {
-            alert(`Erro ao concluir apontamento: ${err.message}`);
-        }
-    };
-
-    input.click();
 }
 
 // --- Funções para Carregar Apontamentos Existentes ---
@@ -475,10 +408,12 @@ function renderExistingApontamentos(apontamentos) {
         }
 
         row.innerHTML = `
+            <td style="padding: 8px; border: 1px solid #ddd;">${apontamento.SOF_APONTAOFID || "-"}</td>
             <td style="padding: 8px; border: 1px solid #ddd;">${apontamento.SOF_OPERAD || "-"}</td>
             <td style="padding: 8px; border: 1px solid #ddd;">${apontamento.SOF_DTINIC || "-"}</td>
             <td style="padding: 8px; border: 1px solid #ddd;">${apontamento.SOF_DTAFIM || "-"}</td>
             <td style="padding: 8px; border: 1px solid #ddd;">${apontamento.SOF_QNTBOA || "0"}</td>
+            <td style="padding: 8px; border: 1px solid #ddd;">${apontamento.SOF_ERROINTEGRA || "✅"}</td>
             <td style="padding: 8px; border: 1px solid #ddd; color: ${statusColor}; font-weight: bold;">${status}</td>
         `;
     });

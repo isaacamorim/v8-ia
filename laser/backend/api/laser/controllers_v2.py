@@ -4,6 +4,7 @@ from flask import Blueprint, request, jsonify, send_file
 import oracledb as cx_Oracle
 import os
 from datetime import datetime, timedelta
+from database.oracle_conn import get_db_connection
 
 # Ajuste para importar a configuração do banco de dados do local correto
 import sys
@@ -134,6 +135,7 @@ def submit_apontamento():
 
     # Adicionado 'soc_empresa' aos campos obrigatórios
     required_fields = [
+        "sof_apontamentoid",
         "of_numero",
         "operador_codigo",
         "data_inicio",
@@ -155,13 +157,15 @@ def submit_apontamento():
                 400,
             )
 
+    sof_apontamentoid = data.get("sof_apontamentoid")
     of_numero = data.get("of_numero")
     operador_codigo = data.get("operador_codigo")
     data_inicio_str = data.get("data_inicio")
     tempo_total_pdf_str = data.get("tempo_total_pdf")
     quantidade_realizada = data.get("quantidade_realizada")
     soc_codseq = data.get("soc_codseq")
-    soc_empresa = data.get("soc_empresa")  # Novo campo empresa
+    soc_empresa = data.get("soc_empresa") 
+    sof_errointegra = data.get("sof_errointegra")
 
     try:
         dt_inicio = datetime.strptime(data_inicio_str, "%Y-%m-%d %H:%M:%S")
@@ -250,52 +254,84 @@ def submit_apontamento():
 
 
 # --- INICIAR APONTAMENTO ---
+from flask import Blueprint, request, jsonify
+from database.oracle_conn import get_db_connection
+
 @laser_v2_bp.route("/apontamento/start", methods=["POST"])
 def start_apontamento():
     data = request.get_json()
-    required_fields = ["of_id", "empresa_id", "operator_code"]
-    for field in required_fields:
+
+    if not data:
+        return jsonify({"success": False, "error": "JSON inválido"}), 400
+
+    required = ["of_id", "empresa_id", "operator_code"]
+    for field in required:
         if field not in data:
-            return (
-                jsonify(
-                    {"success": False, "error": f"Campo obrigatório ausente: {field}"}
-                ),
-                400,
-            )
+            return jsonify({"success": False, "error": f"Campo ausente: {field}"}), 400
 
     conn = get_db_connection()
     cursor = conn.cursor()
 
     try:
-        # Garantir que SOF_CODTUR seja sempre 1, mesmo se não vier do frontend
-        # Garantir que SOF_OPERAC tenha um valor padrão (1) se não for fornecido
-        sql = """
-            INSERT INTO S_APONTAMENTO_OF 
-            (SOF_CODIOF, SOF_OPERAD, SOF_DTINIC, SOF_STATUS, SOF_EMPRESA, SOF_OPERAC, SOF_CODTUR, SOF_DATCAD)
-            VALUES 
-            (:of_id, :operator_code, SYSDATE, 'A', :empresa_id, :operac, 1, SYSDATE)
-            RETURNING SOF_APONTAOFID INTO :new_id
-        """
+        # 🔒 BLOQUEIO: já existe apontamento aberto
+        cursor.execute(
+            """
+            SELECT SOF_APONTAOFID, SOF_CODIOF, SOF_DTINIC, SOF_OPERAC
+            FROM S_APONTAMENTO_OF
+            WHERE SOF_OPERAD = :operator
+              AND SOF_EMPRESA = :empresa
+              AND SOF_DTAFIM IS NULL
+              AND SOF_DATA_EXCLUSAO IS NULL
+            """,
+            {
+                "operator": data["operator_code"],
+                "empresa": data["empresa_id"],
+            },
+        )
+
+        row = cursor.fetchone()
+        if row:
+            return jsonify({
+                "success": False,
+                "code": "APONTAMENTO_ABERTO",
+                "message": "Já existe um apontamento em andamento para este operador.",
+                "apontamento_aberto": {
+                    "apontamento_id": row[0],
+                    "of_id": row[1],
+                    "inicio": row[2],      # se tiver SOF_DTINIC
+                    "operacao": row[3]     # se fizer sentido
+                }
+            }), 409
+
         new_id = cursor.var(int)
         cursor.execute(
-            sql,
+            """
+            INSERT INTO S_APONTAMENTO_OF
+            (SOF_CODIOF, SOF_OPERAD, SOF_DTINIC, SOF_STATUS,
+             SOF_EMPRESA, SOF_OPERAC, SOF_CODTUR, SOF_DATCAD)
+            VALUES
+            (:of_id, :operator, SYSDATE, 'A',
+             :empresa, :operac, 1, SYSDATE)
+            RETURNING SOF_APONTAOFID INTO :new_id
+            """,
             {
                 "of_id": data["of_id"],
-                "operator_code": data["operator_code"],
-                "empresa_id": data["empresa_id"],
-                "operac": data.get("operac", 1),  # Valor padrão 1 se não for fornecido
+                "operator": data["operator_code"],
+                "empresa": data["empresa_id"],
+                "operac": data.get("operac", 1),
                 "new_id": new_id,
             },
         )
+
         conn.commit()
         return jsonify({"success": True, "apontamento_id": new_id.getvalue()[0]})
+
     except Exception as e:
         conn.rollback()
         return jsonify({"success": False, "error": str(e)}), 500
     finally:
         cursor.close()
         conn.close()
-
 
 # --- PAUSAR APONTAMENTO ---
 @laser_v2_bp.route("/apontamento/pause", methods=["POST"])
