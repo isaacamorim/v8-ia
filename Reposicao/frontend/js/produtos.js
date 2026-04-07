@@ -1,119 +1,213 @@
-// frontend/js/produtos.js
-// produtos.js
+// js/produtos.js
+// ─────────────────────────────────────────────────────────────
+// Responsabilidades:
+//   • Carregar produtos da API (com cache de 5 min)
+//   • Criar cards de produto no DOM
+//   • Barra de busca (debounce 400ms)
+//
+// Depende de: config.js, ui.js, carrinho.js
+// ─────────────────────────────────────────────────────────────
+
+/* ── Cache simples em memória ───────────────────────────────── */
+let _cacheProdutos = null;   // Array de produtos
+let _cacheTimestamp = 0;      // Timestamp do último fetch
+
+/**
+ * Retorna lista de produtos da API (usa cache se ainda válido).
+ * @returns {Promise<Array>}
+ */
+async function _fetchProdutos(filtros = {}) {
+    const agora = Date.now();
+    const cacheValido = _cacheProdutos && (agora - _cacheTimestamp) < CACHE_TTL;
+
+    // Filtros ativos → sempre busca no servidor (não usa cache)
+    const temFiltros = filtros.palavras_chave?.length || filtros.busca?.trim();
+
+    if (!temFiltros && cacheValido) {
+        return _cacheProdutos;
+    }
+
+    let url = `${API_URL}/api/produtos/reposicao`;
+    const params = new URLSearchParams();
+    if (filtros.palavras_chave?.length) params.set("tags", filtros.palavras_chave.join(","));
+    if (filtros.busca?.trim()) params.set("q", filtros.busca.trim());
+    if ([...params].length) url += "?" + params;
+
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+    const produtos = await res.json();
+
+    // Só armazena no cache quando não há filtros ativos
+    if (!temFiltros) {
+        _cacheProdutos = produtos;
+        _cacheTimestamp = agora;
+    }
+
+    return produtos;
+}
+
+/** Invalida o cache manualmente (usar após mutation no servidor) */
+function invalidarCacheProdutos() {
+    _cacheProdutos = null;
+    _cacheTimestamp = 0;
+}
+
+/* ── Carregar e renderizar produtos ─────────────────────────── */
 async function carregarProdutos(filtros = {}) {
     const grid = document.getElementById("productsGrid");
-    grid.innerHTML = `<div class="loading"><i class="fas fa-spinner fa-pulse"></i> Carregando produtos...</div>`;
+    if (!grid) return;
+
+    grid.innerHTML = `
+        <div class="loading-state">
+            <i class="fas fa-spinner fa-spin"></i>
+            <span>Carregando produtos...</span>
+        </div>`;
 
     try {
-        let url = "http://http://191.252.217.250:5000/api/produtos/reposicao";
-        const params = new URLSearchParams();
-
-        if (filtros.palavras_chave?.length > 0) {
-            params.set("tags", filtros.palavras_chave.join(","));
-        }
-        if (filtros.busca?.trim()) {
-            params.set("q", filtros.busca.trim());
-        }
-        if ([...params].length > 0) url += "?" + params.toString();
-
-        const response = await fetch(url);
-        const produtos = await response.json();
+        const produtos = await _fetchProdutos(filtros);
 
         grid.innerHTML = "";
 
-        if (!Array.isArray(produtos) || produtos.length === 0) {
-            grid.innerHTML = "<p>Nenhum produto encontrado.</p>";
+        if (!Array.isArray(produtos) || !produtos.length) {
+            grid.innerHTML = `
+                <div class="empty-state">
+                    <i class="fas fa-search"></i>
+                    <p>Nenhum produto encontrado.<br>
+                       <small>Tente outros termos ou limpe os filtros.</small></p>
+                </div>`;
             return;
         }
 
-        produtos.forEach(produto => {
-            const card = criarCardProduto(produto);
-            grid.appendChild(card);
-        });
+        const fragment = document.createDocumentFragment();
+        produtos.forEach(p => fragment.appendChild(criarCardProduto(p)));
+        grid.appendChild(fragment);
 
     } catch (err) {
-        console.error("Erro em carregarProdutos:", err);
-        grid.innerHTML = "<p>Erro ao carregar produtos.</p>";
+        console.error("[produtos] Erro ao carregar:", err);
+        grid.innerHTML = `
+            <div class="empty-state">
+                <i class="fas fa-exclamation-triangle"></i>
+                <p>Erro ao carregar produtos.<br>
+                   <small>Verifique a conexão e tente novamente.</small></p>
+            </div>`;
     }
 }
-window.carregarProdutos = carregarProdutos;
 
-/* -------- Criar card -------- */
+/* ── Criar card ─────────────────────────────────────────────── */
 function criarCardProduto(produto) {
     const card = document.createElement("div");
     card.classList.add("product-card");
+    card.dataset.id = produto.id;
 
     const imgSrc = produto.imagem
         ? `data:image/jpeg;base64,${produto.imagem}`
         : "img/sem-imagem.jpg";
 
     card.innerHTML = `
-        <img src="${imgSrc}" alt="Imagem do produto ${produto.descricao}" class="product-image">
-        <h4 class="product-title">${produto.descricao}</h4>
-        <p class="product-code">Cód: ${produto.cod}</p>
+        <div class="product-image-wrap">
+            <img src="${imgSrc}"
+                 alt="${produto.descricao}"
+                 class="product-image"
+                 loading="lazy"
+                 onerror="this.src='img/sem-imagem.jpg'">
+        </div>
+        <div class="product-info">
+            <h4 class="product-title">${produto.descricao}</h4>
+            <p class="product-code">Cód: ${produto.cod || produto.codigo || "—"}</p>
+        </div>
         <div class="product-actions">
-            <input type="number" class="qtd-input" 
-                value="${produto.minima}" 
-                min="${produto.minima}" 
-                step="${produto.passo}">
-            <button class="add-to-cart" 
-                data-id="${produto.id}" 
-                data-desc="${produto.descricao}" 
-                data-cod="${produto.cod}" 
-                data-img="${imgSrc}">
-                <i class="fas fa-plus-circle"></i> Adicionar
+            <input
+                type="number"
+                class="qtd-input"
+                value="${produto.minima || 1}"
+                min="${produto.minima || 1}"
+                step="${produto.passo || 1}"
+                aria-label="Quantidade">
+            <button class="btn-add-cart" aria-label="Adicionar ao carrinho">
+                <i class="fas fa-cart-plus"></i>
+                <span>Adicionar</span>
             </button>
         </div>
     `;
 
-    card.querySelector(".add-to-cart").addEventListener("click", (e) => {
-        const btn = e.currentTarget;
-        const input = btn.parentElement.querySelector(".qtd-input");
-        const qtd = parseInt(input.value) || 1;
+    const input = card.querySelector(".qtd-input");
+    const btn = card.querySelector(".btn-add-cart");
 
+    btn.addEventListener("click", () => {
+        const qtd = parseInt(input.value) || produto.minima || 1;
         adicionarAoCarrinho(
-            btn.dataset.id,
-            btn.dataset.desc,
+            produto.id,
+            produto.descricao,
             qtd,
-            btn.dataset.cod,
-            btn.dataset.img
+            produto.cod || produto.codigo,
+            imgSrc,
+            produto.minima || 1,
+            produto.passo || 1
         );
+        // Feedback visual no botão
+        btn.classList.add("added");
+        btn.innerHTML = `<i class="fas fa-check"></i> <span>Adicionado</span>`;
+        setTimeout(() => {
+            btn.classList.remove("added");
+            btn.innerHTML = `<i class="fas fa-cart-plus"></i> <span>Adicionar</span>`;
+        }, 1800);
     });
 
     return card;
 }
 
-/* -------- Barras de busca -------- */
+/* ── Barra de busca ─────────────────────────────────────────── */
+let _debounceTimer = null;
+
 const btnBuscar = document.getElementById("btnBuscar");
 const searchBarContainer = document.getElementById("searchBarContainer");
 const searchInput = document.getElementById("searchInput");
 const btnCloseSearch = document.getElementById("btnCloseSearch");
 
-// Abrir/fechar barra de busca
-btnBuscar.addEventListener("click", () => {
-    if (searchBarContainer.style.display === "none" || searchBarContainer.style.display === "") {
-        searchBarContainer.style.display = "block";
-        searchInput.focus();
-    } else {
-        searchBarContainer.style.display = "none";
-        searchInput.value = "";
-    }
-});
+if (btnBuscar) {
+    btnBuscar.addEventListener("click", () => {
+        const aberto = searchBarContainer?.style.display === "block";
+        if (searchBarContainer) searchBarContainer.style.display = aberto ? "none" : "block";
+        if (!aberto && searchInput) searchInput.focus();
+    });
+}
 
-// Fechar busca no botão "X"
-btnCloseSearch.addEventListener("click", () => {
-    searchBarContainer.style.display = "none";
-    searchInput.value = "";
-    carregarProdutos({ palavras_chave: Array.from(palavrasChaveSelecionadas) }); // limpa busca mas mantém filtros
-});
+if (btnCloseSearch) {
+    btnCloseSearch.addEventListener("click", () => {
+        if (searchBarContainer) searchBarContainer.style.display = "none";
+        if (searchInput) searchInput.value = "";
+        carregarProdutos({ palavras_chave: Array.from(palavrasChaveSelecionadas) });
+    });
+}
 
-// Buscar ao pressionar ENTER
-searchInput.addEventListener("keypress", (e) => {
-    if (e.key === "Enter") {
-        const termo = searchInput.value.trim();
-        carregarProdutos({
-            busca: termo,
-            palavras_chave: Array.from(palavrasChaveSelecionadas)
-        });
-    }
-});
+if (searchInput) {
+    // Debounce: dispara a busca 400ms após o usuário parar de digitar
+    searchInput.addEventListener("input", () => {
+        clearTimeout(_debounceTimer);
+        _debounceTimer = setTimeout(() => {
+            carregarProdutos({
+                busca: searchInput.value.trim(),
+                palavras_chave: typeof palavrasChaveSelecionadas !== "undefined"
+                    ? Array.from(palavrasChaveSelecionadas)
+                    : [],
+            });
+        }, 400);
+    });
+
+    searchInput.addEventListener("keypress", (e) => {
+        if (e.key === "Enter") {
+            clearTimeout(_debounceTimer);
+            carregarProdutos({
+                busca: searchInput.value.trim(),
+                palavras_chave: typeof palavrasChaveSelecionadas !== "undefined"
+                    ? Array.from(palavrasChaveSelecionadas)
+                    : [],
+            });
+        }
+    });
+}
+
+/* ── Exportar ───────────────────────────────────────────────── */
+window.carregarProdutos = carregarProdutos;
+window.invalidarCacheProdutos = invalidarCacheProdutos;

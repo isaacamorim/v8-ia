@@ -1,160 +1,166 @@
-// filtros.js
-// ===== SIDEBARS =====
-const filtroSidebar = document.querySelector('.filter-sidebar');
-const cartSidebar = document.querySelector('.cart-sidebar');
-const btnFiltrar = document.getElementById('btnFiltrar');
-const btnCart = document.querySelector('.cart-icon');
-const btnAplicarFiltro = document.querySelector('.apply-filter');
-const filtroContainer = document.querySelector('.filter-options');
+// js/filtros.js
+// ─────────────────────────────────────────────────────────────
+// Responsabilidades:
+//   • Buscar palavras-chave da API
+//   • Renderizar checkboxes/tags na sidebar de filtros
+//   • Controlar estado dos filtros selecionados
+//   • Integrar com carregarProdutos()
+//
+// Depende de: config.js, ui.js, produtos.js
+// ─────────────────────────────────────────────────────────────
 
+/* ── Estado dos filtros (exportado para produtos.js via window) */
 let palavrasChaveSelecionadas = new Set();
-let palavrasChaveDisponiveis = new Set(); // carregado dinamicamente da API
-let termoBusca = "";
+window.palavrasChaveSelecionadas = palavrasChaveSelecionadas;
 
-/* -------- Funções auxiliares -------- */
+/* ── Elementos ──────────────────────────────────────────────── */
+const filtroSidebar = document.querySelector(".filter-sidebar");
+const cartSidebar = document.querySelector(".cart-sidebar");
+const btnFiltrar = document.getElementById("btnFiltrar");
+const btnAplicarFiltro = document.querySelector(".apply-filter");
+const filtroContainer = document.querySelector(".filter-options");
+
+/* ── Abrir / fechar sidebars ────────────────────────────────── */
+function fecharTodasSidebars() {
+    filtroSidebar?.classList.remove("active");
+    cartSidebar?.classList.remove("active");
+}
+
 function abrirSidebar(sidebar) {
     fecharTodasSidebars();
     sidebar?.classList.add("active");
 }
 
-function fecharTodasSidebars() {
-    [filtroSidebar, cartSidebar].forEach(sb => sb?.classList.remove("active"));
-}
-
-/* -------- Inicializar Filtro Lateral -------- */
-function inicializarFiltroLateral(callback) {
-    window._filtroCallback = callback;
+/* ── Inicializar ────────────────────────────────────────────── */
+function inicializarFiltroLateral(callbackAplicar) {
+    window._filtroCallback = callbackAplicar;
 
     if (btnFiltrar && filtroSidebar) {
-        btnFiltrar.addEventListener("click", () => {
-            abrirSidebar(filtroSidebar);
+        btnFiltrar.addEventListener("click", () => abrirSidebar(filtroSidebar));
+    }
+
+    if (btnAplicarFiltro) {
+        btnAplicarFiltro.addEventListener("click", () => {
+            callbackAplicar?.(getFiltrosAtuais());
+            filtroSidebar?.classList.remove("active");
         });
-
-        if (btnAplicarFiltro) {
-            btnAplicarFiltro.addEventListener("click", () => {
-                callback && callback(getFiltrosAtuais());
-                filtroSidebar.classList.remove("active");
-            });
-        }
     }
 
-    carregarPalavrasChaveDaAPI();
+    carregarTagsDaAPI();
 }
+window.inicializarFiltroLateral = inicializarFiltroLateral;
 
-/* -------- Fechar sidebars clicando fora -------- */
+/* ── Fechar ao clicar fora ──────────────────────────────────── */
 document.addEventListener("click", (e) => {
-    if (
-        filtroSidebar.contains(e.target) ||
-        cartSidebar.contains(e.target) ||
-        btnFiltrar.contains(e.target) ||
-        btnCart.contains(e.target)
-    ) return;
+    const dentroDeFiltro = filtroSidebar?.contains(e.target);
+    const dentroDeCarrinho = cartSidebar?.contains(e.target);
+    const clicouBtnFiltrar = btnFiltrar?.contains(e.target);
+    const clicouBtnCart = e.target.closest(".cart-icon");
 
-    if (e.target.classList.contains("apply-filter") || e.target.classList.contains("clear-filter")) {
-        return;
-    }
-
+    if (dentroDeFiltro || dentroDeCarrinho || clicouBtnFiltrar || clicouBtnCart) return;
     fecharTodasSidebars();
 });
 
-/* -------- Buscar palavras-chave -------- */
-async function carregarPalavrasChaveDaAPI() {
+/* ── Buscar tags da API ─────────────────────────────────────── */
+async function carregarTagsDaAPI() {
+    if (!filtroContainer) return;
+
     try {
-        const res = await fetch("http://http://191.252.217.250:5000/api/produtos/reposicao");
+        const res = await fetch(`${API_URL}/api/produtos/reposicao`);
         if (!res.ok) return;
 
         const produtos = await res.json();
-        const todasPalavras = new Set();
+        const todasTags = new Set();
 
-        produtos.forEach(produto => {
-            if (produto.palavras_chave) {
-                produto.palavras_chave.split(";").forEach(tag => {
-                    const normalizada = tag.trim().toUpperCase();
-                    if (normalizada) todasPalavras.add(normalizada);
-                });
-            }
+        produtos.forEach(p => {
+            p.palavras_chave?.split(";").forEach(tag => {
+                const t = tag.trim().toUpperCase();
+                if (t) todasTags.add(t);
+            });
         });
 
-        palavrasChaveDisponiveis = todasPalavras;
-        renderizarFiltros();
+        renderizarTags([...todasTags].sort());
+
     } catch (err) {
-        console.warn("⚠️ Erro ao carregar palavras-chave da API:", err);
+        console.warn("[filtros] Erro ao carregar tags:", err);
     }
 }
 
-/* -------- Renderizar checkboxes -------- */
-function renderizarFiltros() {
-    filtroContainer.innerHTML = '';
+/* ── Renderizar tags como botões pill ───────────────────────── */
+function renderizarTags(tags) {
+    if (!filtroContainer) return;
+    filtroContainer.innerHTML = "";
 
-    Array.from(palavrasChaveDisponiveis).sort().forEach(tag => {
-        const label = document.createElement('label');
-        label.style.display = 'flex';
-        label.style.alignItems = 'center';
-        label.style.gap = '0.5rem';
+    if (!tags.length) {
+        filtroContainer.innerHTML = `<p class="filtros-vazio">Sem filtros disponíveis.</p>`;
+        return;
+    }
 
-        const checkbox = document.createElement('input');
-        checkbox.type = 'checkbox';
-        checkbox.value = tag;
-        checkbox.checked = palavrasChaveSelecionadas.has(tag);
+    const fragment = document.createDocumentFragment();
 
-        checkbox.addEventListener('change', () => {
-            if (checkbox.checked) palavrasChaveSelecionadas.add(tag);
-            else palavrasChaveSelecionadas.delete(tag);
+    tags.forEach(tag => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `filter-tag ${palavrasChaveSelecionadas.has(tag) ? "selected" : ""}`;
+        btn.textContent = tag;
 
-            atualizarEstadoVisualDoBotao();
+        btn.addEventListener("click", () => {
+            const selecionado = palavrasChaveSelecionadas.has(tag);
+            if (selecionado) {
+                palavrasChaveSelecionadas.delete(tag);
+                btn.classList.remove("selected");
+            } else {
+                palavrasChaveSelecionadas.add(tag);
+                btn.classList.add("selected");
+            }
+            atualizarVisualBotaoFiltro();
         });
 
-        label.appendChild(checkbox);
-        label.appendChild(document.createTextNode(tag));
-        filtroContainer.appendChild(label);
+        fragment.appendChild(btn);
     });
 
-    // botão limpar
-    const limparBtn = document.createElement('button');
-    limparBtn.className = 'clear-filter btn-limpar';
-    limparBtn.textContent = 'Limpar filtros';
-    limparBtn.addEventListener('click', () => {
-        limparFiltros(window._filtroCallback);
-    });
-    filtroContainer.appendChild(limparBtn);
+    // Botão limpar no final
+    const limpar = document.createElement("button");
+    limpar.type = "button";
+    limpar.className = "btn-limpar-filtros";
+    limpar.innerHTML = `<i class="fas fa-times"></i> Limpar tudo`;
+    limpar.addEventListener("click", () => limparFiltros());
+    fragment.appendChild(limpar);
+
+    filtroContainer.appendChild(fragment);
+    atualizarVisualBotaoFiltro();
 }
 
-/* -------- Limpar filtros -------- */
-function limparFiltros(callback) {
+/* ── Limpar filtros ─────────────────────────────────────────── */
+function limparFiltros() {
     palavrasChaveSelecionadas.clear();
-    renderizarFiltros();
-    atualizarEstadoVisualDoBotao();
-    callback && callback(getFiltrosAtuais());
+    filtroContainer?.querySelectorAll(".filter-tag.selected")
+        .forEach(b => b.classList.remove("selected"));
+    atualizarVisualBotaoFiltro();
+    window._filtroCallback?.(getFiltrosAtuais());
+    filtroSidebar?.classList.remove("active");
 }
 
-/* -------- Estado do botão filtros -------- */
-function atualizarEstadoVisualDoBotao() {
+/* ── Feedback visual no botão de filtro ─────────────────────── */
+function atualizarVisualBotaoFiltro() {
     if (!btnFiltrar) return;
+    const temFiltros = palavrasChaveSelecionadas.size > 0;
+    btnFiltrar.classList.toggle("ativo", temFiltros);
 
-    if (palavrasChaveSelecionadas.size > 0) {
-        btnFiltrar.style.backgroundColor = "#c00";
-        btnFiltrar.style.color = "#fff";
-    } else {
-        btnFiltrar.style.backgroundColor = "#ddd";
-        btnFiltrar.style.color = "#000";
+    // Exibe contagem no botão
+    const countEl = btnFiltrar.querySelector(".filter-count");
+    if (countEl) {
+        countEl.textContent = temFiltros ? palavrasChaveSelecionadas.size : "";
+        countEl.style.display = temFiltros ? "inline" : "none";
     }
 }
 
-/* -------- Input de busca -------- */
-const inputBusca = document.querySelector(".filter-search");
-if (inputBusca) {
-    inputBusca.addEventListener("input", (e) => {
-        termoBusca = e.target.value.trim();
-    });
-}
-
-/* -------- Retornar filtros atuais -------- */
+/* ── Retornar filtros atuais ────────────────────────────────── */
 function getFiltrosAtuais() {
+    const termoBusca = document.getElementById("searchInput")?.value.trim() || "";
     return {
         palavras_chave: Array.from(palavrasChaveSelecionadas),
-        busca: termoBusca
+        busca: termoBusca,
     };
 }
-
-/* -------- Exportar -------- */
-window.inicializarFiltroLateral = inicializarFiltroLateral;
+window.getFiltrosAtuais = getFiltrosAtuais;

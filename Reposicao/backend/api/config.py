@@ -1,16 +1,20 @@
 # \backend\api\config.py
 import os
-import cx_Oracle
+import oracledb
 
+try:
+    oracledb.init_oracle_client(lib_dir=r"C:\app\nh_9\product\11.2.0\client_2\BIN")
+except Exception:
+    pass
 class Config:
-    DB_USER = os.getenv("DB_USER", "HORIZONTE")
-    DB_PASSWORD = os.getenv("DB_PASSWORD", "LARANJA")
+    DB_USER = os.getenv("DB_USER", "SYSALL")
+    DB_PASSWORD = os.getenv("DB_PASSWORD", "LEGEND")
     DB_HOST = os.getenv("DB_HOST", "10.42.92.200")
     DB_PORT = os.getenv("DB_PORT", "1521")
     DB_SERVICE = os.getenv("DB_SERVICE", "ORCL")
     DSN = f"{DB_HOST}:{DB_PORT}/{DB_SERVICE}"
 
-    SQLALCHEMY_DATABASE_URI = f"oracle+cx_oracle://{DB_USER}:{DB_PASSWORD}@{DSN}"
+    SQLALCHEMY_DATABASE_URI = f"oracle+oracledb://{DB_USER}:{DB_PASSWORD}@{DSN}"
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     # Configurar binds para múltiplos bancos
     SQLALCHEMY_BINDS = {
@@ -35,7 +39,7 @@ def get_db_connection():
     Retorna uma conexão Oracle usando as configurações da classe Config.
     """
     dsn = f"{Config.DB_HOST}:{Config.DB_PORT}/{Config.DB_SERVICE}"
-    conn = cx_Oracle.connect(
+    conn = oracledb.connect(
         user=Config.DB_USER, password=Config.DB_PASSWORD, dsn=dsn, encoding="UTF-8"
     )
     return conn

@@ -2,146 +2,244 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="pt-br">
 
 <head>
-	<title>Sobre Nós NH</title>
+	<title>Sobre Nós - Novo Horizonte</title>
 	<meta charset="utf-8">
-	<meta content="text/html" http-equiv="Content-Type">
 	<meta content="IE=edge" http-equiv="X-UA-Compatible">
 	<meta content="width=device-width, initial-scale=1.0" name="viewport">
-	<meta content="beneficiamento, máquinas agrícolas, novo horizonte, cereais, feijão, grãos" name="keywords">
+	<meta content="sobre, história, missão, visão, valores, novo horizonte, máquinas agrícolas" name="keywords">
 	<meta content="index, follow" name="robots">
 	<meta content="Novo Horizonte" name="author">
-	<meta content="Página sobre a empresa Novo Horizonte." name="description">
-	<!-- WhatsApp Flutuante CSS & JS (from original site) -->
-	<link rel="stylesheet" href="css/whatsapp-flutuante.css">
-	<script defer src="scripts/whatsapp-flutuante.js"></script>
-	<script defer src="scripts/scroll_animations.js"></script>
+	<meta content="Conheça a história, missão e valores da Indústria de Máquinas Agrícolas Novo Horizonte."
+		name="description">
+
 	<link href="Imgs/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png">
 	<link href="Imgs/favicon-16x16.png" rel="icon" sizes="16x16" type="image/png">
-	<!--CSS do menu lateral-->
-	<link rel="stylesheet" href="../../menu/sidebar.css">
+
+	<!-- Google Fonts -->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link
+		href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;900&family=Barlow:wght@300;400;500;600&display=swap"
+		rel="stylesheet">
+
+	<!-- Font Awesome -->
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-	<!-- CSS do seu rodapé -->
-	<link rel="stylesheet" href="../../footer-rodape/footer.css">
-	
-	<!-- CDNs necessários -->
+
+	<!-- Bootstrap -->
 	<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
-	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+	<!-- CSS originais -->
+	<link rel="stylesheet" href="../../menu/sidebar.css">
+	<link rel="stylesheet" href="../../footer-rodape/footer.css">
+	<link rel="stylesheet" href="css/whatsapp-flutuante.css">
+
+	<script defer src="scripts/whatsapp-flutuante.js"></script>
 
 	<style>
-		* {
-			margin: 0;
-			padding: 0;
-			box-sizing: border-box;
+		/* ================================================
+           DESIGN SYSTEM
+        ================================================ */
+		:root {
+			--red: #D52029;
+			--red-dark: #A8181F;
+			--red-light: #FF3B45;
+			--dark: #1A1A1A;
+			--gray-700: #373637;
+			--gray-500: #6B6B6B;
+			--gray-300: #CACACA;
+			--gray-100: #F4F4F4;
+			--white: #FFFFFF;
+			--font-head: 'Barlow Condensed', sans-serif;
+			--font-body: 'Barlow', sans-serif;
+			--radius: 8px;
+			--shadow-sm: 0 2px 8px rgba(0, 0, 0, .07);
+			--shadow-md: 0 6px 24px rgba(0, 0, 0, .10);
+			--shadow-lg: 0 16px 48px rgba(0, 0, 0, .15);
+			--ease: cubic-bezier(0.4, 0, 0.2, 1);
 		}
 
-		:root {
-			--primary-color: #df2929;
-			--secondary-color: #6d0707;
-			--accent-color: #df2929;
-			--shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
-			--shadow-hover: 0 5px 25px rgba(0, 0, 0, 0.15);
-			--shadow-strong: 0 10px 40px rgba(0, 0, 0, 0.2);
-			--transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-			--border-radius: 12px;
-			--text-dark: #2c3e50;
-			--text-light: #ffffff;
-			--bg-light: #f8f9fa;
-			--gradient-primary: linear-gradient(135deg, #df2929, #6d0707);
-			--glass-bg: rgba(255, 255, 255, 0.95);
-			--backdrop-blur: blur(20px);
+		*,
+		*::before,
+		*::after {
+			box-sizing: border-box;
+			margin: 0;
+			padding: 0;
+		}
+
+		html {
+			scroll-behavior: smooth;
 		}
 
 		body {
-			font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+			font-family: var(--font-body);
+			font-size: 16px;
 			line-height: 1.6;
-			color: var(--text-dark);
-			background: linear-gradient(135deg, #f2f2f2 0%, #f5f5f7 100%);
-			overflow-x: hidden;
+			color: var(--gray-700);
+			background: var(--gray-100);
 			display: flex;
-			min-height: 100vh;
-			margin: 0;
-			padding: 0;
-			flex-direction: column;
+			overflow-x: hidden;
+		}
+
+		a {
+			text-decoration: none;
+			color: inherit;
+		}
+
+		img {
+			max-width: 100%;
+			display: block;
 		}
 
 		.main-content-wrapper {
 			flex: 1;
-			transition: var(--transition);
+			min-width: 0;
+			margin-left: 80px;
+			transition: margin-left 0.3s ease;
 			display: flex;
 			flex-direction: column;
 		}
 
-		.main-content {
-			flex: 1;
-			padding: 0 !important;
+		/* ================================================
+           HERO
+        ================================================ */
+		.hero-banner {
+			position: relative;
+			min-height: 420px;
+			display: flex;
+			align-items: flex-end;
+			background-image:
+				linear-gradient(to top, rgba(10, 10, 10, .88) 0%, rgba(10, 10, 10, .45) 50%, rgba(10, 10, 10, .2) 100%),
+				url('/Imgs/industria/Novo Horizonte 2015.jpg');
+			background-size: cover;
+			background-position: center 60%;
 		}
 
-		/* Hero Section */
-		.hero {
-            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.5)),
-                url('/Imgs/industria/Novo\ Horizonte\ 2015.jpg');
-            background-position: center 60%; /* Ponto-chave do ajuste */
-            background-size: cover;
-            background-repeat: no-repeat;
-            color: var(--text-light);
-            padding: 110px 0;
-            text-align: center;
-            position: relative;
-		}
-
-		.hero::before {
+		.hero-banner::after {
 			content: '';
 			position: absolute;
 			top: 0;
 			left: 0;
-			right: 0;
-			bottom: 0;
-			animation: float 20s ease-in-out infinite;
+			width: 100%;
+			height: 4px;
+			background: var(--red);
 		}
 
-		@keyframes float {
-
-			0%,
-			100% {
-				transform: translateY(0px) rotate(0deg);
-			}
-
-			50% {
-				transform: translateY(-20px) rotate(1deg);
-			}
-		}
-
-		.hero-content {
+		.hero-inner {
+			position: relative;
 			z-index: 2;
-			/* max-width: 800px; */
-			padding: 0 20px;
+			padding: 0 40px 60px;
+			width: 100%;
+			max-width: 800px;
 		}
 
-		.hero h1 {
-			font-size: clamp(3rem, 8vw, 6rem);
+		.hero-eyebrow {
+			display: inline-block;
+			font-family: var(--font-head);
+			font-size: 0.7rem;
+			font-weight: 600;
+			letter-spacing: 4px;
+			text-transform: uppercase;
+			color: var(--red-light);
+			background: rgba(213, 32, 41, 0.15);
+			border: 1px solid rgba(213, 32, 41, 0.35);
+			padding: 4px 12px;
+			border-radius: 50px;
+			margin-bottom: 14px;
+		}
+
+		.hero-banner h1 {
+			font-family: var(--font-head);
+			font-size: clamp(2.4rem, 6vw, 4rem);
+			font-weight: 900;
+			color: var(--white);
+			line-height: 1;
+			text-transform: uppercase;
+			letter-spacing: -1px;
+			margin-bottom: 12px;
+		}
+
+		.hero-banner p {
+			font-size: 1rem;
+			font-weight: 300;
+			color: rgba(255, 255, 255, .72);
+			max-width: 500px;
+		}
+
+		/* ================================================
+           NAV TABS
+        ================================================ */
+		.tab-nav {
+			position: sticky;
+			top: 0;
+			z-index: 100;
+			background: var(--white);
+			border-bottom: 2px solid var(--gray-100);
+			box-shadow: 0 2px 12px rgba(0, 0, 0, .06);
+		}
+
+		.tab-nav-inner {
+			max-width: 1200px;
+			margin: 0 auto;
+			padding: 0 24px;
+			display: flex;
+			overflow-x: auto;
+			scrollbar-width: none;
+			justify-content: space-around
+		}
+
+		.tab-nav-inner::-webkit-scrollbar {
+			display: none;
+		}
+
+		.tab-btn {
+			flex-shrink: 0;
+			padding: 18px 22px;
+			background: none;
+			border: none;
+			border-bottom: 3px solid transparent;
+			font-family: var(--font-head);
+			font-size: 0.8rem;
 			font-weight: 700;
-			margin-bottom: 20px;
-			animation: fadeInUp 1s ease;
+			letter-spacing: 1.5px;
+			text-transform: uppercase;
+			color: var(--gray-500);
+			cursor: pointer;
+			transition: all 0.25s var(--ease);
+			white-space: nowrap;
+			display: flex;
+			align-items: center;
+			gap: 7px;
 		}
 
-		.hero-subtitle {
-			font-size: clamp(1.2rem, 3vw, 2rem);
-			margin-bottom: 30px;
-			opacity: 0.9;
-			animation: fadeInUp 1s ease 0.3s both;
+		.tab-btn i {
+			font-size: 0.85rem;
 		}
 
-		.hero-description {
-			font-size: 1.1rem;
-			max-width: 600px;
-			margin: 0 auto 40px;
-			animation: fadeInUp 1s ease 0.6s both;
+		.tab-btn:hover {
+			color: var(--red);
 		}
 
-		@keyframes fadeInUp {
+		.tab-btn.active {
+			color: var(--red);
+			border-bottom-color: var(--red);
+		}
+
+		/* ================================================
+           SEÇÕES DE CONTEÚDO
+        ================================================ */
+		.tab-section {
+			display: none;
+			animation: fadeUp 0.5s var(--ease) forwards;
+		}
+
+		.tab-section.active {
+			display: block;
+		}
+
+		@keyframes fadeUp {
 			from {
 				opacity: 0;
-				transform: translateY(30px);
+				transform: translateY(16px);
 			}
 
 			to {
@@ -150,660 +248,555 @@
 			}
 		}
 
-		/* Navigation Tabs */
-		.nav-tabs {
-			background: var(--text-light);
-			padding: 0;
-			margin: 0;
-			box-shadow: var(--shadow);
-			position: sticky;
-			top: 0;
-			z-index: 100;
+		/* ================================================
+           UTILITÁRIOS DE LAYOUT
+        ================================================ */
+		.page-section {
+			padding: 80px 0;
+			background: var(--white);
 		}
 
-		.nav-tabs-container {
-			max-width: 1200px;
+		.page-section.gray {
+			background: var(--gray-100);
+		}
+
+		.section-inner {
+			max-width: 1100px;
 			margin: 0 auto;
-			display: flex;
-			overflow-x: auto;
+			padding: 0 32px;
 		}
 
-		.nav-tab {
-			flex: 1;
-			min-width: 200px;
-			padding: 20px;
-			background: var(--text-light);
-			border: none;
-			cursor: pointer;
-			font-size: 16px;
+		.section-header {
+			text-align: center;
+			margin-bottom: 56px;
+		}
+
+		.section-eyebrow {
+			display: inline-block;
+			font-family: var(--font-head);
+			font-size: 0.7rem;
 			font-weight: 600;
-			border-radius: 45px;
-			color: var(--text-dark);
-			transition: var(--transition);
-			position: relative;
-			border-bottom: 3px solid transparent;
-			margin: 3px;
-		}
-
-		.nav-tab:hover {
-			background: var(--bg-light);
-			color: var(--primary-color);
-		}
-
-		.nav-tab.active {
-			background: var(--primary-color);
-			color: var(--text-light);
-			border-bottom-color: var(--secondary-color);
-		}
-
-		.nav-tab::after {
-			content: '';
-			/*position: absolute; */
-			bottom: 0;
-			left: 50%;
-			width: 0;
-			height: 3px;
-			background: var(--secondary-color);
-			transition: var(--transition);
-			transform: translateX(-50%);
-		}
-
-		.nav-tab.active::after {
-			width: 100%;
-		}
-
-		/* Melhorias para navegação com tabs */
-		.nav-tabs {
-			background: var(--text-light);
-			padding: 0;
-			margin: 0;
-			box-shadow: var(--shadow);
-			position: sticky;
-			top: 0;
-			z-index: 100;
-			transition: var(--transition);
-		}
-
-		/* Garantir que o conteúdo não fique escondido atrás do nav-tabs */
-		.content-section {
-			scroll-margin-top: 80px; /* Altura aproximada do nav-tabs */
-		}
-
-		/* Adicionar um pouco de padding no topo da primeira seção */
-		#empresa.active {
-			padding-top: 20px;
-		}
-
-		@media (max-width: 768px) {
-			.nav-tabs-container {
-				flex-wrap: nowrap;
-				overflow-x: auto;
-				padding: 0 10px;
-			}
-			
-			.nav-tab {
-				min-width: 160px;
-				white-space: nowrap;
-				font-size: 14px;
-				padding: 15px;
-			}
-			
-			.content-section {
-				scroll-margin-top: 70px;
-			}
-		}
-
-		/* Content Sections */
-		.content-container {
-			max-width: 1200px;
-			margin: 0 auto;
-			padding: 0 20px;
-		}
-
-		.content-section {
-			display: none;
-			padding: 80px 0;
-			min-height: 60vh;
-		}
-
-		.content-section.active {
-			display: block;
-			animation: fadeInUp 0.6s ease-out;
-		}
-
-		.section-title {
-			font-size: clamp(2.5rem, 5vw, 4rem);
-			color: var(--primary-color);
-			margin-bottom: 30px;
-			text-align: center;
-			position: relative;
-			font-weight: 700;
-		}
-
-		.section-title::after {
-			content: '';
-			position: absolute;
-			bottom: -15px;
-			left: 50%;
-			transform: translateX(-50%);
-			width: 100px;
-			height: 4px;
-			background: var(--gradient-primary);
-			border-radius: var(--border-radius);
-		}
-
-		.section-subtitle {
-			font-size: 1.5rem;
-			color: var(--secondary-color);
-			text-align: center;
-			margin-bottom: 50px;
-			font-weight: 300;
-		}
-
-		.text-content {
-			font-size: 1.1rem;
-			line-height: 1.8;
-			color: var(--text-dark);
-			margin-bottom: 40px;
-		}
-
-		.text-content p {
-			margin-bottom: 20px;
-		}
-
-		/* Cards */
-		.cards-container {
-			display: grid;
-			grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-			gap: 30px;
-			margin: 50px 0;
-		}
-
-		.card {
-			background: var(--text-light);
-			border-radius: var(--border-radius);
-			padding: 40px 30px;
-			text-align: center;
-			box-shadow: var(--shadow);
-			transition: var(--transition);
-			position: relative;
-			overflow: hidden;
-		}
-
-		.card::before {
-			content: '';
-			position: absolute;
-			top: 0;
-			left: -100%;
-			width: 100%;
-			height: 100%;
-			background: var(--gradient-primary);
-			transition: all 0.5s ease;
-			z-index: 0;
-		}
-
-		.card:hover::before {
-			left: 0;
-		}
-
-		.card:hover {
-			transform: translateY(-10px);
-			color: var(--text-light);
-			box-shadow: var(--shadow-hover);
-		}
-
-		.card>* {
-			position: relative;
-			z-index: 1;
-		}
-
-		.card-icon {
-			width: 80px;
-			height: 80px;
-			margin: 0 auto 20px;
-			background: var(--gradient-primary);
-			border-radius: 50%;
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			font-size: 2rem;
-			color: var(--text-light);
-		}
-
-		.card h3 {
-			font-size: 1.5rem;
-			margin-bottom: 15px;
-			color: var(--primary-color);
-			transition: color 0.3s ease;
-		}
-
-		.card:hover h3 {
-			color: var(--text-light);
-		}
-
-		/* Mission Vision Values */
-		.mvv-container {
-			display: grid;
-			grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-			gap: 40px;
-			margin: 50px 0;
-		}
-
-		.mvv-item {
-			background: linear-gradient(135deg, var(--text-light) 0%, var(--bg-light) 100%);
-			border-radius: var(--border-radius);
-			padding: 40px;
-			border-left: 5px solid var(--primary-color);
-			transition: var(--transition);
-			box-shadow: var(--shadow);
-		}
-
-		.mvv-item:hover {
-			transform: translateX(10px);
-			box-shadow: var(--shadow-hover);
-		}
-
-		.mvv-item h3 {
-			font-size: 1.8rem;
-			color: var(--primary-color);
-			margin-bottom: 20px;
-			display: flex;
-			align-items: center;
-			gap: 15px;
-		}
-
-		.mvv-icon {
-			width: 50px;
-			height: 50px;
-			background: var(--gradient-primary);
-			border-radius: 50%;
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			color: var(--text-light);
-			font-size: 1.2rem;
-		}
-
-		/* Stats Section */
-		.stats-section {
-			background: var(--gradient-primary);
-			color: var(--text-light);
-			padding: 80px 0;
-			margin: 80px 0;
-			border-radius: var(--border-radius);
-			position: relative;
-			overflow: hidden;
-		}
-
-		.stats-section::before {
-			content: '';
-			position: absolute;
-			top: -50%;
-			right: -50%;
-			width: 200%;
-			height: 200%;
-			background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="%23ffffff" opacity="0.1"/></svg>');
-			animation: rotate 30s linear infinite;
-		}
-
-		@keyframes rotate {
-			from {
-				transform: rotate(0deg);
-			}
-
-			to {
-				transform: rotate(360deg);
-			}
-		}
-
-		.stats-container {
-			display: grid;
-			grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-			gap: 40px;
-			max-width: 1000px;
-			margin: 0 auto;
-			padding: 0 20px;
-			position: relative;
-			z-index: 2;
-		}
-
-		.stat-item {
-			text-align: center;
-		}
-
-		.stat-number {
-			font-size: 3rem;
-			font-weight: 700;
-			color: var(--text-light);
-			display: block;
+			letter-spacing: 4px;
+			text-transform: uppercase;
+			color: var(--red);
 			margin-bottom: 10px;
 		}
 
-		.stat-label {
-			font-size: 1.1rem;
-			opacity: 0.9;
+		.section-title {
+			font-family: var(--font-head);
+			font-size: clamp(1.8rem, 4vw, 2.8rem);
+			font-weight: 900;
+			color: var(--dark);
+			text-transform: uppercase;
+			line-height: 1.05;
+			letter-spacing: -0.5px;
 		}
 
-		/* Mobile Responsive */
-		@media (max-width: 768px) {
-			.hero h1 {
-				font-size: 3rem;
-			}
-
-			.nav-tabs-container {
-				/*flex-direction: column;*/
-			}
-
-			.nav-tab {
-				min-width: auto;
-			}
-
-			.content-section {
-				padding: 40px 0;
-			}
-
-			.mvv-container,
-			.cards-container {
-				grid-template-columns: 1fr;
-			}
-
-			.stats-container {
-				grid-template-columns: repeat(2, 1fr);
-			}
+		.section-divider {
+			width: 48px;
+			height: 3px;
+			background: var(--red);
+			margin: 14px auto 0;
+			border-radius: 2px;
 		}
 
-		/* Smooth scrolling */
-		.historia-item {
+		/* ================================================
+           TAB: NOSSA EMPRESA — Cards de diferenciais
+        ================================================ */
+		.empresa-intro {
+			max-width: 740px;
+			margin: 0 auto 56px;
+			text-align: center;
+			font-size: 1.05rem;
+			color: var(--gray-500);
+			line-height: 1.8;
+		}
+
+		.empresa-cards {
+			display: grid;
+			grid-template-columns: repeat(3, 1fr);
+			gap: 20px;
+		}
+
+		.empresa-card {
+			background: var(--gray-100);
+			border-radius: var(--radius);
+			padding: 36px 24px;
+			text-align: center;
+			border: 1px solid var(--gray-300);
+			transition: all 0.35s var(--ease);
+			position: relative;
+			overflow: hidden;
+		}
+
+		.empresa-card::after {
+			content: '';
+			position: absolute;
+			bottom: 0;
+			left: 0;
+			width: 0;
+			height: 3px;
+			background: var(--red);
+			transition: width 0.4s ease;
+		}
+
+		.empresa-card:hover {
+			background: var(--white);
+			box-shadow: var(--shadow-md);
+			transform: translateY(-5px);
+			border-color: transparent;
+		}
+
+		.empresa-card:hover::after {
+			width: 100%;
+		}
+
+		.empresa-card-icon {
+			width: 60px;
+			height: 60px;
+			border-radius: 50%;
+			background: rgba(213, 32, 41, 0.09);
 			display: flex;
-			justify-content: center;
-			margin-bottom: 60px;
-		}
-		
-		.historia-item.reverse .historia-content {
-			flex-direction: row-reverse;
-		}
-		
-		
-		.historia-content {
-			display: flex;
-			flex-direction: row;
-			gap: 40px;
 			align-items: center;
-			max-width: 1000px;
-			width: 100%;
-			flex-wrap: wrap;
-		}
-		
-		.historia-text {
-			flex: 1;
-			min-width: 280px;
-		}
-		
-		.historia-image {
-			flex: 1;
-			min-width: 280px;
-		}
-		
-		.historia-image img {
-			width: 100%;
-			height: auto;
-			border-radius: var(--border-radius);
-			box-shadow: var(--shadow);
-			object-fit: cover;
-		}
-
-		/* Container da linha do tempo */
-        .timeline-container {
-			position: relative;
-			padding: 80px 0;
-			z-index: 0;
-		}
-
-		/* Linha central */
-		.timeline-line {
-			position: absolute;
-			left: 50%;
-			transform: translateX(-50%);
-			width: 4px;
-			height: 100%;
-			background: rgba(223, 41, 41, 0.25);
-			border-radius: 2px;
-			z-index: 1; /* atrás dos blocos */
-		}
-
-		/* Linha de progresso */
-		.timeline-progress {
-			position: absolute;
-			left: 50%;
-			transform: translateX(-50%);
-			width: 4px;
-			height: 0%;
-			background: linear-gradient(180deg, var(--primary-color), var(--secondary-color));
-			border-radius: 2px;
-			transition: height 0.6s ease-out;
-			z-index: 2; /* ainda atrás do conteúdo */
-		}
-
-		/* Cada item da história */
-		.historia-item {
-			position: relative;
-			display: flex;
 			justify-content: center;
-			margin-bottom: 120px;
-			opacity: 0;
-			transform: translateY(50px);
-			transition: all 0.8s ease;
-			z-index: 3; /* acima da linha */
+			margin: 0 auto 20px;
+			font-size: 1.4rem;
+			color: var(--red);
+			transition: all 0.35s var(--ease);
 		}
 
-		.historia-item.visible {
+		.empresa-card:hover .empresa-card-icon {
+			background: var(--red);
+			color: var(--white);
+		}
+
+		.empresa-card h3 {
+			font-family: var(--font-head);
+			font-size: 1.1rem;
+			font-weight: 700;
+			color: var(--dark);
+			text-transform: uppercase;
+			letter-spacing: 1px;
+			margin-bottom: 10px;
+		}
+
+		.empresa-card p {
+			font-size: 0.88rem;
+			color: var(--gray-500);
+			line-height: 1.65;
+		}
+
+		/* ================================================
+           TAB: NOSSA HISTÓRIA — Timeline
+        ================================================ */
+		.timeline {
+			position: relative;
+			padding: 20px 0 40px;
+		}
+
+		/* Linha vertical central */
+		.timeline::before {
+			content: '';
+			position: absolute;
+			left: 50%;
+			top: 0;
+			bottom: 0;
+			width: 2px;
+			background: var(--gray-300);
+			transform: translateX(-50%);
+		}
+
+		.timeline-item {
+			display: grid;
+			grid-template-columns: 1fr 60px 1fr;
+			gap: 0;
+			margin-bottom: 60px;
+			align-items: center;
+			opacity: 0;
+			transform: translateY(28px);
+			transition: opacity 0.7s ease, transform 0.7s ease;
+		}
+
+		.timeline-item.visible {
 			opacity: 1;
 			transform: translateY(0);
 		}
 
-		.historia-item.active-point::before {
-			background: var(--secondary-color);
-			box-shadow: 0 0 25px rgba(223, 41, 41, 0.8);
-			transform: translate(-50%, -50%) scale(1.5);
-		}
-
-        /* Pontos da linha */
-		.historia-item::before {
-			content: '';
-			position: absolute;
-			left: 50%;
-			top: 50%;
-			transform: translate(-50%, -50%);
-			width: 20px;
-			height: 20px;
-			background: #fff;
-			border: 4px solid var(--primary-color);
+		/* Ponto central */
+		.timeline-dot {
+			width: 16px;
+			height: 16px;
 			border-radius: 50%;
-			z-index: 4;
+			background: var(--white);
+			border: 3px solid var(--red);
+			margin: 0 auto;
+			position: relative;
+			z-index: 2;
 			transition: all 0.4s ease;
 		}
 
-		.historia-item.visible::before {
-			background: var(--primary-color);
-			transform: translate(-50%, -50%) scale(1.3);
-			box-shadow: 0 0 20px rgba(223, 41, 41, 0.5);
+		.timeline-item.visible .timeline-dot {
+			background: var(--red);
+			box-shadow: 0 0 0 5px rgba(213, 32, 41, 0.15);
 		}
 
-		/* Conteúdo */
-		.historia-content {
-			display: flex;
-			gap: 60px;
-			align-items: center;
-			max-width: 1000px;
+		/* Lado esquerdo (anos ímpares) e direito (anos pares) */
+		.timeline-left {
+			padding-right: 36px;
+		}
+
+		.timeline-right {
+			padding-left: 36px;
+		}
+
+		.timeline-empty {
+			/* célula vazia */
+		}
+
+		/* Caixa de texto */
+		.timeline-card {
+			background: var(--white);
+			border-radius: var(--radius);
+			padding: 26px 28px;
+			border: 1px solid var(--gray-300);
+			border-left: 3px solid var(--red);
+			transition: all 0.3s var(--ease);
+		}
+
+		.timeline-card:hover {
+			box-shadow: var(--shadow-md);
+			transform: translateX(4px);
+		}
+
+		.timeline-year {
+			font-family: var(--font-head);
+			font-size: 0.72rem;
+			font-weight: 700;
+			letter-spacing: 3px;
+			text-transform: uppercase;
+			color: var(--red);
+			margin-bottom: 6px;
+		}
+
+		.timeline-card h3 {
+			font-family: var(--font-head);
+			font-size: 1.2rem;
+			font-weight: 700;
+			color: var(--dark);
+			text-transform: uppercase;
+			margin-bottom: 10px;
+		}
+
+		.timeline-card p {
+			font-size: 0.9rem;
+			color: var(--gray-500);
+			line-height: 1.7;
+		}
+
+		/* Imagem da timeline */
+		.timeline-img {
+			border-radius: var(--radius);
+			overflow: hidden;
+			box-shadow: var(--shadow-sm);
+		}
+
+		.timeline-img img {
 			width: 100%;
-			z-index: 5;
-			background: transparent;
-		}
-
-		.historia-item.reverse .historia-content {
-			flex-direction: row-reverse;
-		}
-
-		/* Texto e imagem */
-		.historia-text {
-			flex: 1;
-			min-width: 280px;
-			background: #fff;
-			padding: 30px;
-			border-radius: var(--border-radius);
-			box-shadow: var(--shadow);
-		}
-
-		.historia-text h3 {
-			color: var(--primary-color);
-			margin-bottom: 15px;
-		}
-
-        .historia-text p {
-            color: var(--text-dark);
-            line-height: 1.8;
-            font-size: 1.1rem;
-        }
-
-        .historia-image {
-			flex: 1;
-			min-width: 280px;
-			margin: 60px;
-		}
-
-		.historia-image img {
-			width: 100%;
-			height: auto;
-			border-radius: var(--border-radius);
-			box-shadow: var(--shadow);
+			height: 200px;
 			object-fit: cover;
-			transition: transform 0.3s ease;
+			transition: transform 0.4s ease;
 		}
 
-		.historia-item.visible .historia-image img {
+		.timeline-item.visible .timeline-img img {
 			transform: scale(1.02);
 		}
 
-        /* Stats Section */
-        .stats-section {
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            color: white;
-            padding: 60px 40px;
-            margin-top: 80px;
-            border-radius: var(--border-radius);
-            box-shadow: var(--shadow);
-        }
-
-        .stats-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 40px;
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        .stat-item {
-            text-align: center;
-        }
-
-        .stat-number {
-            font-size: 3rem;
-            font-weight: 700;
-            display: block;
-            margin-bottom: 10px;
-        }
-
-        .stat-label {
-            font-size: 1.1rem;
-            opacity: 0.9;
-        }
-
-		.timeline-progress {
-			transition: height 0.6s ease-out; /* estava 0.3s */
+		/* Strip de números */
+		.stats-strip {
+			background: var(--dark);
+			display: grid;
+			grid-template-columns: repeat(4, 1fr);
+			border-top: 3px solid var(--red);
+			margin-top: 24px;
 		}
 
-		.historia-item {
-			opacity: 0;
-			transform: translateY(60px);
-			transition: opacity 0.8s ease, transform 0.8s ease;
+		.stat-item {
+			padding: 36px 20px;
+			text-align: center;
+			border-right: 1px solid rgba(255, 255, 255, .07);
+			transition: background 0.3s ease;
 		}
 
-        /* Responsivo */
-        @media (max-width: 768px) {
-            .timeline-line,
-            .timeline-progress {
-                left: 30px;
-                transform: none;
-            }
+		.stat-item:last-child {
+			border-right: none;
+		}
 
-            .historia-item::before {
-                left: 30px;
-                transform: translate(0, -50%);
-            }
+		.stat-item:hover {
+			background: rgba(213, 32, 41, 0.1);
+		}
 
-            .historia-item.visible::before {
-                transform: translate(0, -50%) scale(1.3);
-            }
+		.stat-number {
+			font-family: var(--font-head);
+			font-size: 2.4rem;
+			font-weight: 900;
+			color: var(--red);
+			line-height: 1;
+			display: block;
+		}
 
-            .historia-content {
-                flex-direction: column !important;
-                margin-left: 60px;
-            }
+		.stat-label {
+			font-size: 0.7rem;
+			font-weight: 500;
+			letter-spacing: 2px;
+			text-transform: uppercase;
+			color: rgba(255, 255, 255, .45);
+			margin-top: 5px;
+			display: block;
+		}
 
-            .section-title {
-                font-size: 2rem;
-            }
+		/* ================================================
+           TAB: MISSÃO & VISÃO
+        ================================================ */
+		.mv-grid {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 24px;
+		}
 
-            .stats-container {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
+		.mv-card {
+			background: var(--white);
+			border-radius: var(--radius);
+			padding: 40px 36px;
+			border: 1px solid var(--gray-300);
+			border-left: 4px solid var(--red);
+			transition: all 0.35s var(--ease);
+		}
 
-		/* ===== Responsivo ===== */
-		@media (max-width: 992px) {
-			.timeline-line, .timeline-progress {
-				left: 30px;
+		.mv-card:hover {
+			box-shadow: var(--shadow-md);
+			transform: translateX(5px);
+		}
+
+		.mv-icon-wrap {
+			width: 52px;
+			height: 52px;
+			border-radius: 50%;
+			background: rgba(213, 32, 41, 0.09);
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 1.3rem;
+			color: var(--red);
+			margin-bottom: 20px;
+		}
+
+		.mv-card h3 {
+			font-family: var(--font-head);
+			font-size: 1.4rem;
+			font-weight: 900;
+			color: var(--dark);
+			text-transform: uppercase;
+			letter-spacing: 1px;
+			margin-bottom: 14px;
+		}
+
+		.mv-card p {
+			font-size: 0.95rem;
+			color: var(--gray-500);
+			line-height: 1.8;
+		}
+
+		/* ================================================
+           TAB: VALORES
+        ================================================ */
+		.valores-grid {
+			display: grid;
+			grid-template-columns: repeat(3, 1fr);
+			gap: 18px;
+		}
+
+		.valor-card {
+			background: var(--white);
+			border-radius: var(--radius);
+			padding: 32px 22px;
+			text-align: center;
+			border: 1px solid var(--gray-300);
+			transition: all 0.35s var(--ease);
+			position: relative;
+			overflow: hidden;
+		}
+
+		.valor-card::before {
+			content: '';
+			position: absolute;
+			inset: 0;
+			background: var(--red);
+			transform: scaleY(0);
+			transform-origin: bottom;
+			transition: transform 0.4s var(--ease);
+			z-index: 0;
+		}
+
+		.valor-card:hover::before {
+			transform: scaleY(1);
+		}
+
+		.valor-card>* {
+			position: relative;
+			z-index: 1;
+		}
+
+		.valor-card:hover {
+			box-shadow: var(--shadow-lg);
+			transform: translateY(-4px);
+		}
+
+		.valor-icon {
+			width: 56px;
+			height: 56px;
+			border-radius: 50%;
+			background: rgba(213, 32, 41, 0.09);
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			margin: 0 auto 18px;
+			font-size: 1.3rem;
+			color: var(--red);
+			transition: all 0.35s var(--ease);
+		}
+
+		.valor-card:hover .valor-icon {
+			background: rgba(255, 255, 255, 0.2);
+			color: var(--white);
+		}
+
+		.valor-card h3 {
+			font-family: var(--font-head);
+			font-size: 1.05rem;
+			font-weight: 700;
+			color: var(--dark);
+			text-transform: uppercase;
+			letter-spacing: 1px;
+			margin-bottom: 10px;
+			transition: color 0.3s ease;
+		}
+
+		.valor-card:hover h3 {
+			color: var(--white);
+		}
+
+		.valor-card p {
+			font-size: 0.86rem;
+			color: var(--gray-500);
+			line-height: 1.65;
+			transition: color 0.3s ease;
+		}
+
+		.valor-card:hover p {
+			color: rgba(255, 255, 255, 0.85);
+		}
+
+		/* ================================================
+           RESPONSIVIDADE
+        ================================================ */
+		@media (max-width: 900px) {
+			.empresa-cards {
+				grid-template-columns: 1fr 1fr;
+			}
+
+			.valores-grid {
+				grid-template-columns: 1fr 1fr;
+			}
+
+			.mv-grid {
+				grid-template-columns: 1fr;
+			}
+
+			.stats-strip {
+				grid-template-columns: repeat(2, 1fr);
+			}
+		}
+
+		@media (max-width: 768px) {
+			.main-content-wrapper {
+				margin-left: 0;
+			}
+
+			.hero-inner {
+				padding: 0 20px 48px;
+			}
+
+			.section-inner {
+				padding: 0 16px;
+			}
+
+			.page-section {
+				padding: 56px 0;
+			}
+
+			/* Timeline mobile — layout vertical */
+			.timeline::before {
+				left: 20px;
 				transform: none;
 			}
 
-			.historia-item {
-				flex-direction: column;
-				align-items: flex-start;
-				margin-left: 40px;
+			.timeline-item {
+				grid-template-columns: 40px 1fr;
+				grid-template-rows: auto auto;
+				gap: 16px;
+				align-items: start;
 			}
 
-			.historia-item::before {
-				left: 30px;
-				transform: translate(0, -50%);
+			/* Reordenar: dot | card — imagem embaixo */
+			.timeline-dot {
+				grid-column: 1;
+				grid-row: 1;
+				margin: 6px 0 0 4px;
 			}
 
-			.historia-content {
-				flex-direction: column !important;
-				gap: 30px;
-				margin-left: 60px;
+			.timeline-left,
+			.timeline-right {
+				grid-column: 2;
+				grid-row: 1;
+				padding: 0;
 			}
 
-			.historia-text, .historia-image {
-				width: 100%;
-				text-align: left;
+			.timeline-empty {
+				display: none;
 			}
 
-			.historia-text {
-				padding: 20px;
+			.timeline-img {
+				grid-column: 2;
+				grid-row: 2;
+			}
+
+			.timeline-img img {
+				height: 160px;
+			}
+
+			.timeline-card:hover {
+				transform: none;
 			}
 		}
-		
-		/* Responsivo */
-		@media (max-width: 768px) {
-			.historia-content {
-				flex-direction: column !important;
-				text-align: center;
+
+		@media (max-width: 480px) {
+			.empresa-cards {
+				grid-template-columns: 1fr;
+			}
+
+			.valores-grid {
+				grid-template-columns: 1fr;
+			}
+
+			.stats-strip {
+				grid-template-columns: repeat(2, 1fr);
 			}
 		}
 	</style>
 </head>
 
 <body>
+
 	<!-- Menu Lateral -->
 	<button class="sidebar-toggle" onclick="toggleSidebar()" aria-label="Abrir menu lateral">
 		<img src="../../Imgs/favicon-32x32.png" alt="Logo Min">
@@ -839,6 +832,9 @@
 					<span class="nav-arrow">▼</span>
 				</a>
 				<div class="submenu">
+					<!--
+	                            <a href="#" class="nav-link">Reposição</a>
+	                            -->
 					<a href="../../beneficiamento.html" class="nav-link">Beneficiamento</a>
 					<a href="../../empacotamento.html" class="nav-link">Empacotamento</a>
 				</div>
@@ -881,339 +877,324 @@
 	</aside>
 
 	<div class="main-content-wrapper">
-		<div class="main-content">
-			<!-- Hero Section -->
-			<section class="hero">
-				<div class="hero-content">
-					<h1>Novo Horizonte</h1>
-					<p class="hero-subtitle">Inovação em Máquinas Agrícolas</p>
-					<p class="hero-description">
-						Há mais de duas décadas transformando o agronegócio brasileiro com tecnologia, qualidade e
-						tradição.
-					</p>
-				</div>
-			</section>
+		<main>
 
-			<!-- Navigation Tabs -->
-			<nav class="nav-tabs">
-				<div class="nav-tabs-container">
-					<button class="nav-tab active" onclick="showSection('empresa')">Nossa Empresa</button>
-					<button class="nav-tab" onclick="showSection('historia')">Nossa História</button>
-					<button class="nav-tab" onclick="showSection('missao')">Missão & Visão</button>
-					<button class="nav-tab" onclick="showSection('valores')">Nossos Valores</button>
+			<!-- HERO -->
+			<div class="hero-banner">
+				<div class="hero-inner">
+					<span class="hero-eyebrow">Conheça a empresa</span>
+					<h1>Novo<br>Horizonte</h1>
+					<p>Desde 1981 transformando o agronegócio brasileiro com tecnologia 100% nacional.</p>
+				</div>
+			</div>
+
+			<!-- TABS DE NAVEGAÇÃO -->
+			<nav class="tab-nav" aria-label="Seções sobre a empresa">
+				<div class="tab-nav-inner">
+					<button class="tab-btn active" onclick="showTab('empresa')">
+						<i class="fas fa-building"></i> Nossa Empresa
+					</button>
+					<button class="tab-btn" onclick="showTab('historia')">
+						<i class="fas fa-clock"></i> Nossa História
+					</button>
+					<button class="tab-btn" onclick="showTab('missao')">
+						<i class="fas fa-bullseye"></i> Missão &amp; Visão
+					</button>
+					<button class="tab-btn" onclick="showTab('valores')">
+						<i class="fas fa-star"></i> Nossos Valores
+					</button>
 				</div>
 			</nav>
 
-			<!-- Content Sections -->
-			<div class="content-container">
-				<!-- Nossa Empresa -->
-				<section id="empresa" class="content-section active">
-					<h2 class="section-title">Nossa Empresa</h2>
-					<p class="section-subtitle">Tradição e inovação no agronegócio brasileiro</p>
 
-					<div class="text-content">
-						<p>
+			<!-- ====================================
+                 TAB 1: NOSSA EMPRESA
+            ==================================== -->
+			<section id="empresa" class="tab-section active">
+
+				<div class="page-section">
+					<div class="section-inner">
+						<div class="section-header">
+							<span class="section-eyebrow">Quem somos</span>
+							<h2 class="section-title">Nossa Empresa</h2>
+							<div class="section-divider"></div>
+						</div>
+
+						<p class="empresa-intro">
 							A Novo Horizonte é uma empresa brasileira especializada no desenvolvimento e fabricação de
-							máquinas agrícolas de alta qualidade. Fundada com o propósito de revolucionar o setor
-							agrícola, oferecemos soluções tecnológicas avançadas para beneficiamento, empacotamento e
-							processamento de grãos.
+							máquinas agrícolas de alta qualidade. Fundada em 1981 em Limeira (SP), oferecemos soluções
+							tecnológicas para beneficiamento, empacotamento e processamento de grãos — sempre com
+							engenharia 100% nacional.
 						</p>
-						<p>
-							Nossa empresa se destaca pela constante busca por inovação, qualidade superior e atendimento
-							personalizado. Trabalhamos incansavelmente para fornecer equipamentos que aumentem a
-							produtividade e eficiência de nossos clientes, contribuindo para o crescimento sustentável
-							do agronegócio brasileiro.
-						</p>
-					</div>
 
-					<div class="cards-container">
-						<div class="card">
-							<div class="card-icon">
-								<i class="fas fa-cogs"></i>
+						<div class="empresa-cards">
+							<div class="empresa-card">
+								<div class="empresa-card-icon"><i class="fas fa-microchip"></i></div>
+								<h3>Tecnologia Avançada</h3>
+								<p>Equipamentos com tecnologia de ponta para máxima eficiência e produtividade no campo.
+								</p>
 							</div>
-							<h3>Tecnologia Avançada</h3>
-							<p>Equipamentos com tecnologia de ponta para máxima eficiência e produtividade.</p>
-						</div>
-						<div class="card">
-							<div class="card-icon">
-								<i class="fas fa-award"></i>
+							<div class="empresa-card">
+								<div class="empresa-card-icon"><i class="fas fa-award"></i></div>
+								<h3>Qualidade Garantida</h3>
+								<p>Produtos testados e validados para garantir a melhor performance em operação real.
+								</p>
 							</div>
-							<h3>Qualidade Garantida</h3>
-							<p>Produtos certificados e testados para garantir a melhor performance no campo.</p>
-						</div>
-						<div class="card">
-							<div class="card-icon">
-								<i class="fas fa-handshake"></i>
-							</div>
-							<h3>Atendimento Personalizado</h3>
-							<p>Suporte técnico especializado e atendimento dedicado a cada cliente.</p>
-						</div>
-					</div>
-				</section>
-
-				<!-- Nossa História -->
-				<section id="historia" class="timeline-section, content-section">
-					<h2 class="section-title">Nossa História</h2>
-					<p class="section-subtitle">Décadas de experiência e crescimento</p>
-				
-					<div class="timeline-container" id="timelineContainer">
-						<!-- Linha central com progresso -->
-						<div class="timeline-line">
-							<div class="timeline-progress" id="timelineProgress"></div>
-						</div>
-				
-						<!-- Item 1981 -->
-						<div class="historia-item">
-							<div class="historia-content">
-								<div class="historia-text">
-									<h3>1981 - Os Primeiros Passos</h3>
-									<p>
-										A trajetória da Novo Horizonte começou em 1981, na cidade de Limeira – SP, em uma pequena casa
-										com menos de 30 m², onde os irmãos João e Silvio Drago decidiram fundar uma empresa fornecedora
-										de suprimentos para máquinas de beneficiamento de grãos.
-									</p>
-								</div>
-								<div class="historia-image">
-									<img src="\Imgs\sobre-maq\old1.jpg" alt="Fundadores">
-								</div>
-							</div>
-						</div>
-				
-						<!-- Item 1990 -->
-						<div class="historia-item reverse">
-							<div class="historia-content">
-								<div class="historia-text">
-									<h3>Década de Crescimento</h3>
-									<p>
-										Com base na honestidade, qualidade e compromisso com o cliente, a empresa rapidamente conquistou
-										a confiança do mercado, fazendo com que o crescimento fosse uma consequência natural.
-									</p>
-								</div>
-								<div class="historia-image">
-									<img src="/Imgs/industria/img vista aérea (antiga).png"
-										alt="Fábrica em expansão">
-								</div>
-							</div>
-						</div>
-				
-						<!-- Item 2024 -->
-						<div class="historia-item">
-							<div class="historia-content">
-								<div class="historia-text">
-									<h3>Hoje - Liderança Nacional</h3>
-									<p>
-										Hoje, com mais de 40 anos de história, a Novo Horizonte é líder nacional em máquinas para
-										beneficiamento de feijão. Conta com um parque industrial de 7.500 m², mais de 70 colaboradores e
-										uma forte presença na América Latina.
-									</p>
-								</div>
-								<div class="historia-image">
-									<img src="/Imgs/industria/Novo Horizonte 2015.jpg"
-										alt="Parque industrial atual">
-								</div>
+							<div class="empresa-card">
+								<div class="empresa-card-icon"><i class="fas fa-headset"></i></div>
+								<h3>Suporte Especializado</h3>
+								<p>Equipe técnica qualificada e atendimento dedicado a cada cliente da nossa carteira.
+								</p>
 							</div>
 						</div>
 					</div>
-				
-					<!-- Stats -->
-					<div class="stats-section">
-						<div class="stats-container">
-							<div class="stat-item">
-								<span class="stat-number">40+</span>
-								<span class="stat-label">Anos de Experiência</span>
-							</div>
-							<div class="stat-item">
-								<span class="stat-number">5000+</span>
-								<span class="stat-label">Clientes Satisfeitos</span>
-							</div>
-							<div class="stat-item">
-								<span class="stat-number">50+</span>
-								<span class="stat-label">Modelos de Máquinas</span>
-							</div>
-							<div class="stat-item">
-								<span class="stat-number">100%</span>
-								<span class="stat-label">Engenharia Nacional</span>
-							</div>
+				</div>
+
+			</section>
+
+
+			<!-- ====================================
+                 TAB 2: NOSSA HISTÓRIA (Timeline)
+            ==================================== -->
+			<section id="historia" class="tab-section">
+
+				<div class="page-section">
+					<div class="section-inner">
+						<div class="section-header">
+							<span class="section-eyebrow">Mais de 40 anos de trajetória</span>
+							<h2 class="section-title">Nossa História</h2>
+							<div class="section-divider"></div>
 						</div>
-					</div>
-				</section>
 
-				<!-- Missão & Visão -->
-				<section id="missao" class="content-section">
-					<h2 class="section-title">Missão & Visão</h2>
-					<p class="section-subtitle">Nossos propósitos e objetivos</p>
+						<div class="timeline" id="timeline">
 
-					<div class="mvv-container">
-						<div class="mvv-item">
-							<h3>
-								<div class="mvv-icon">
-									<i class="fas fa-bullseye"></i>
+							<!-- 1981 -->
+							<div class="timeline-item">
+								<div class="timeline-left">
+									<div class="timeline-card">
+										<span class="timeline-year">1981</span>
+										<h3>Os Primeiros Passos</h3>
+										<p>A trajetória começa em Limeira (SP), em uma pequena casa com menos de 30 m²,
+											onde os irmãos João e Silvio Drago fundam uma empresa fornecedora de
+											suprimentos para máquinas de beneficiamento de grãos.</p>
+									</div>
 								</div>
-								Missão
-							</h3>
-							<p>
-								Desenvolver e fornecer máquinas agrícolas de alta qualidade que aumentem a produtividade
-								e eficiência dos produtores rurais, contribuindo para o crescimento sustentável do
-								agronegócio brasileiro através de tecnologia inovadora e atendimento excepcional.
-							</p>
-						</div>
-						<div class="mvv-item">
-							<h3>
-								<div class="mvv-icon">
-									<i class="fas fa-eye"></i>
+								<div class="timeline-dot"></div>
+								<div class="timeline-right">
+									<div class="timeline-img">
+										<img src="\Imgs\sobre-maq\old1.jpg" alt="Fundadores Novo Horizonte 1981">
+									</div>
 								</div>
-								Visão
-							</h3>
-							<p>
-								Ser reconhecida como a principal referência em máquinas agrícolas no Brasil, expandindo
-								nossa presença para toda a América Latina, sempre mantendo nosso compromisso com a
-								inovação, qualidade e sustentabilidade.
-							</p>
+							</div>
+
+							<!-- Crescimento -->
+							<div class="timeline-item">
+								<div class="timeline-left">
+									<div class="timeline-img">
+										<img src="/Imgs/industria/img vista aérea (antiga).png"
+											alt="Fábrica em expansão">
+									</div>
+								</div>
+								<div class="timeline-dot"></div>
+								<div class="timeline-right">
+									<div class="timeline-card">
+										<span class="timeline-year">Anos 90</span>
+										<h3>Década de Crescimento</h3>
+										<p>Com base na honestidade, qualidade e compromisso com o cliente, a empresa
+											rapidamente conquista a confiança do mercado — e o crescimento vira
+											consequência natural.</p>
+									</div>
+								</div>
+							</div>
+
+							<!-- Hoje -->
+							<div class="timeline-item">
+								<div class="timeline-left">
+									<div class="timeline-card">
+										<span class="timeline-year">Hoje</span>
+										<h3>Liderança Nacional</h3>
+										<p>Com mais de 40 anos de história, a Novo Horizonte é líder nacional em
+											máquinas para beneficiamento de feijão. Conta com 7.500 m² de parque
+											industrial e forte presença na América Latina.</p>
+									</div>
+								</div>
+								<div class="timeline-dot"></div>
+								<div class="timeline-right">
+									<div class="timeline-img">
+										<img src="/Imgs/industria/Novo Horizonte 2015.jpg"
+											alt="Parque industrial atual">
+									</div>
+								</div>
+							</div>
+
+						</div><!-- /timeline -->
+					</div>
+				</div>
+
+				<!-- Stats strip escuro -->
+				<div class="stats-strip">
+					<div class="stat-item">
+						<span class="stat-number">40+</span>
+						<span class="stat-label">Anos de mercado</span>
+					</div>
+					<div class="stat-item">
+						<span class="stat-number">5.000+</span>
+						<span class="stat-label">Clientes satisfeitos</span>
+					</div>
+					<div class="stat-item">
+						<span class="stat-number">50+</span>
+						<span class="stat-label">Modelos de máquinas</span>
+					</div>
+					<div class="stat-item">
+						<span class="stat-number">100%</span>
+						<span class="stat-label">Engenharia nacional</span>
+					</div>
+				</div>
+
+			</section>
+
+
+			<!-- ====================================
+                 TAB 3: MISSÃO & VISÃO
+            ==================================== -->
+			<section id="missao" class="tab-section">
+
+				<div class="page-section">
+					<div class="section-inner">
+						<div class="section-header">
+							<span class="section-eyebrow">Nossos propósitos</span>
+							<h2 class="section-title">Missão &amp; Visão</h2>
+							<div class="section-divider"></div>
+						</div>
+
+						<div class="mv-grid">
+							<div class="mv-card">
+								<div class="mv-icon-wrap"><i class="fas fa-bullseye"></i></div>
+								<h3>Missão</h3>
+								<p>Desenvolver e fornecer máquinas agrícolas de alta qualidade que aumentem a
+									produtividade e eficiência dos produtores rurais, contribuindo para o crescimento
+									sustentável do agronegócio brasileiro através de tecnologia inovadora e atendimento
+									excepcional.</p>
+							</div>
+							<div class="mv-card">
+								<div class="mv-icon-wrap"><i class="fas fa-eye"></i></div>
+								<h3>Visão</h3>
+								<p>Ser reconhecida como a principal referência em máquinas agrícolas no Brasil,
+									expandindo nossa presença para toda a América Latina — sempre mantendo o compromisso
+									com inovação, qualidade e sustentabilidade.</p>
+							</div>
 						</div>
 					</div>
-				</section>
+				</div>
 
-				<!-- Nossos Valores -->
-				<section id="valores" class="content-section">
-					<h2 class="section-title">Nossos Valores</h2>
-					<p class="section-subtitle">Os princípios que nos guiam</p>
+			</section>
 
-					<div class="cards-container">
-						<div class="card">
-							<div class="card-icon">
-								<i class="fas fa-star"></i>
-							</div>
-							<h3>Excelência</h3>
-							<p>Buscamos a perfeição em tudo que fazemos, desde o desenvolvimento até o atendimento ao
-								cliente.</p>
+
+			<!-- ====================================
+                 TAB 4: NOSSOS VALORES
+            ==================================== -->
+			<section id="valores" class="tab-section">
+
+				<div class="page-section">
+					<div class="section-inner">
+						<div class="section-header">
+							<span class="section-eyebrow">O que nos guia</span>
+							<h2 class="section-title">Nossos Valores</h2>
+							<div class="section-divider"></div>
 						</div>
-						<div class="card">
-							<div class="card-icon">
-								<i class="fas fa-lightbulb"></i>
+
+						<div class="valores-grid">
+							<div class="valor-card">
+								<div class="valor-icon"><i class="fas fa-star"></i></div>
+								<h3>Excelência</h3>
+								<p>Buscamos a perfeição em tudo que fazemos, do desenvolvimento ao atendimento ao
+									cliente.</p>
 							</div>
-							<h3>Inovação</h3>
-							<p>Investimos constantemente em pesquisa e desenvolvimento para criar soluções
-								revolucionárias.</p>
-						</div>
-						<div class="card">
-							<div class="card-icon">
-								<i class="fas fa-shield-alt"></i>
+							<div class="valor-card">
+								<div class="valor-icon"><i class="fas fa-lightbulb"></i></div>
+								<h3>Inovação</h3>
+								<p>Investimos constantemente em pesquisa e desenvolvimento para criar soluções que
+									surpreendem.</p>
 							</div>
-							<h3>Confiabilidade</h3>
-							<p>Construímos relacionamentos duradouros baseados na confiança e transparência.</p>
-						</div>
-						<div class="card">
-							<div class="card-icon">
-								<i class="fas fa-leaf"></i>
+							<div class="valor-card">
+								<div class="valor-icon"><i class="fas fa-shield-alt"></i></div>
+								<h3>Confiabilidade</h3>
+								<p>Construímos relacionamentos duradouros baseados na confiança e total transparência.
+								</p>
 							</div>
-							<h3>Sustentabilidade</h3>
-							<p>Desenvolvemos produtos que respeitam o meio ambiente e promovem práticas sustentáveis.
-							</p>
-						</div>
-						<div class="card">
-							<div class="card-icon">
-								<i class="fas fa-users"></i>
+							<div class="valor-card">
+								<div class="valor-icon"><i class="fas fa-leaf"></i></div>
+								<h3>Sustentabilidade</h3>
+								<p>Desenvolvemos produtos que respeitam o meio ambiente e promovem práticas conscientes.
+								</p>
 							</div>
-							<h3>Colaboração</h3>
-							<p>Trabalhamos em equipe e valorizamos as parcerias para alcançar resultados excepcionais.
-							</p>
-						</div>
-						<div class="card">
-							<div class="card-icon">
-								<i class="fas fa-heart"></i>
+							<div class="valor-card">
+								<div class="valor-icon"><i class="fas fa-users"></i></div>
+								<h3>Colaboração</h3>
+								<p>Trabalhamos em equipe e valorizamos parcerias para alcançar resultados excepcionais.
+								</p>
 							</div>
-							<h3>Paixão</h3>
-							<p>Fazemos o que amamos com dedicação e entusiasmo, sempre buscando superar expectativas.
-							</p>
+							<div class="valor-card">
+								<div class="valor-icon"><i class="fas fa-heart"></i></div>
+								<h3>Paixão</h3>
+								<p>Fazemos o que amamos com dedicação e entusiasmo, sempre buscando superar
+									expectativas.</p>
+							</div>
 						</div>
 					</div>
-				</section>
+				</div>
 
-				<!-- Nossa Equipe -->
-				
-			</div>
-		</div>
+			</section>
 
-		<!-- RODAPÉ -->
+		</main>
+
+
+		<!-- RODAPÉ (mantido intacto) -->
 		<footer class="site-footer">
-			<!-- Conteúdo principal do rodapé -->
 			<div class="footer-main-content">
 				<div class="container">
 					<div class="footer-content">
-						<!-- Coluna 1: Logo e descrição -->
 						<div class="footer-column">
 							<img src="../../imgs/logo-white.png" alt="Logo Novo Horizonte" class="footer-logo">
 							<p>Desde 1981, transformando o agronegócio com tecnologia 100% nacional.</p>
 							<div class="social-icons">
-								<a href="#" target="_blank" aria-label="Facebook">
-									<i class="fab fa-facebook-f"></i>
-								</a>
-								<a href="#" target="_blank" aria-label="Instagram">
-									<i class="fab fa-instagram"></i>
-								</a>
-								<a href="https://www.youtube.com/@maquinasnh" target="_blank" aria-label="YouTube">
-									<i class="fab fa-youtube"></i>
-								</a>
+								<a href="#" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+								<a href="#" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+								<a href="https://www.youtube.com/@maquinasnh" target="_blank"><i
+										class="fab fa-youtube"></i></a>
 								<a href="https://br.linkedin.com/company/industria-de-maquinas-agricolas-novo-horizonte"
-									target="_blank" aria-label="LinkedIn">
-									<i class="fab fa-linkedin-in"></i>
-								</a>
+									target="_blank"><i class="fab fa-linkedin-in"></i></a>
 							</div>
-							<div style="margin-top: 15px;">
-								<a href="/politica_de_privacidade.html"
-									style="color: #f0f0f0; text-decoration: none; font-size: 0.9em;">
-									Política de Privacidade
-								</a>
+							<div style="margin-top:15px;">
+								<a href="/politica_de_privacidade.html" style="color:#f0f0f0;font-size:.9em;">Política
+									de Privacidade</a>
 							</div>
 						</div>
-		
-						<!-- Coluna 2: Contato -->
 						<div class="footer-column">
 							<h5>Contato</h5>
-							<p>
-								<i class="fas fa-map-marker-alt"></i>
-								<a href="https://maps.google.com/?q=Rua+Dorival+Faveri,+214,+Jd.+do+Lago,+Limeira-SP,+CEP:+13481-604"
-									target="_blank" style="color: #f0f0f0; text-decoration: none;">
-									Rua Dorival Faveri, 214<br>
-									Jd. do Lago, Limeira-SP<br>
-									CEP: 13481-604
+							<p><i class="fas fa-map-marker-alt"></i>
+								<a href="https://maps.google.com/?q=Rua+Dorival+Faveri,+214,+Limeira-SP" target="_blank"
+									style="color:#f0f0f0;">
+									Rua Dorival Faveri, 214<br>Jd. do Lago, Limeira-SP<br>CEP: 13481-604
 								</a>
 							</p>
-							<p>
-								<i class="fas fa-phone"></i>
-								<a href="tel:+551934512822" style="color: #f0f0f0; text-decoration: none;">
-									+55 (19) 3451-2822
-								</a>
-							</p>
-							<p>
-								<i class="fas fa-envelope"></i>
-								<a href="mailto:vendas@nh.ind.br" style="color: #f0f0f0; text-decoration: none;">
-									vendas@nh.ind.br
-								</a>
-							</p>
+							<p><i class="fas fa-phone"></i> <a href="tel:+551934512822" style="color:#f0f0f0;">+55 (19)
+									3451-2822</a></p>
+							<p><i class="fas fa-envelope"></i> <a href="mailto:vendas@nh.ind.br"
+									style="color:#f0f0f0;">vendas@nh.ind.br</a></p>
 						</div>
-		
-						<!-- Coluna 3: Links úteis -->
 						<div class="footer-column">
 							<h5>Links Úteis</h5>
 							<ul class="footer-links">
 								<li><a href="../../index.html">Início</a></li>
 								<li><a href="../../sobre.html">Sobre Nós</a></li>
-								<li><a href="../../produtos.html">Produtos</a></li>
-								<li><a href="../../catalogo.html">Catálogo de Peças</a></li>
+								<li><a href="../../beneficiamento.html">Produtos</a></li>
 								<li><a href="../../contatos.html">Contato</a></li>
-								<li><a href="../../login.html">Login/ERP</a></li>
 							</ul>
 						</div>
-		
-						<!-- Coluna 4: Vazia ou pode ser removida -->
-						<!-- Esta coluna pode ser usada para conteúdo adicional futuro -->
 					</div>
 				</div>
 			</div>
-			</div>
-		
-			<!-- Seção de financiadores -->
 			<div class="financiadores-section">
 				<div class="container">
 					<div class="financiadores-logos">
@@ -1224,141 +1205,59 @@
 					</div>
 				</div>
 			</div>
-		
-			<!-- Copyright -->
 			<div class="footer-copyright-section">
 				<div class="container">
-					<p>&copy; <span id="currentYear">2025</span> Indústria de Máquinas Agrícolas Novo Horizonte Ltda. Todos os
-						direitos reservados.</p>
+					<p>&copy; <span id="currentYear">2025</span> Indústria de Máquinas Agrícolas Novo Horizonte Ltda.
+						Todos os direitos reservados.</p>
 				</div>
 			</div>
 		</footer>
-		
-		<!-- Bootstrap JS -->
-		<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
-		<script>
-			// Atualizar ano automaticamente
-			document.getElementById('currentYear').textContent = new Date().getFullYear();
-		</script>
-		</div>
+
+	</div><!-- /main-content-wrapper -->
+
+	<a href="https://wa.me/551934512822" class="whatsapp-float" target="_blank" aria-label="WhatsApp">
+		<i class="fab fa-whatsapp whatsapp-icon"></i>
+	</a>
+
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+	<script src="../../menu/sidebar.js"></script>
 
 	<script>
-		// Função para mostrar seções com scroll para o topo
-			function showSection(sectionId) {
-				// Esconder todas as seções
-				const sections = document.querySelectorAll('.content-section');
-				sections.forEach(section => {
-					section.classList.remove('active');
-				});
+		document.getElementById('currentYear').textContent = new Date().getFullYear();
 
-				// Remover classe active de todas as tabs
-				const tabs = document.querySelectorAll('.nav-tab');
-				tabs.forEach(tab => {
-					tab.classList.remove('active');
-				});
+		// ---- TROCA DE TABS ----
+		function showTab(id) {
+			document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
+			document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+			document.getElementById(id).classList.add('active');
+			event.currentTarget.classList.add('active');
 
-				// Mostrar seção selecionada
-				const activeSection = document.getElementById(sectionId);
-				activeSection.classList.add('active');
+			// Se abrir a história, iniciar animações da timeline
+			if (id === 'historia') setTimeout(animateTimeline, 100);
 
-				// Adicionar classe active na tab clicada
-				event.target.classList.add('active');
-
-				// Scroll suave para o topo da seção
-				setTimeout(() => {
-					const sectionTop = activeSection.offsetTop - 100; // Ajuste para considerar o header fixo
-					window.scrollTo({
-						top: sectionTop,
-						behavior: 'smooth'
-					});
-				}, 100);
-			}
-
-		// Funções do sidebar (assumindo que existem no arquivo sidebar.css/js)
-		function toggleSidebar() {
-			const sidebar = document.getElementById('sidebar');
-			const overlay = document.querySelector('.sidebar-overlay');
-			sidebar.classList.toggle('active');
-			overlay.classList.toggle('active');
+			// Scroll para o topo das tabs
+			document.querySelector('.tab-nav').scrollIntoView({ behavior: 'smooth' });
 		}
 
-		function closeSidebar() {
-			const sidebar = document.getElementById('sidebar');
-			const overlay = document.querySelector('.sidebar-overlay');
-			sidebar.classList.remove('active');
-			overlay.classList.remove('active');
-		}
-
-		function toggleSubmenu(element) {
-			const submenu = element.nextElementSibling;
-			submenu.classList.toggle('active');
-		}
-
-		function updateTimeline() {
-				const timelineContainer = document.getElementById('timelineContainer');
-				const timelineProgress = document.getElementById('timelineProgress');
-				const items = document.querySelectorAll('.historia-item');
-
-				if (!timelineContainer || !timelineProgress) return;
-
-				// Calcular progresso da linha
-				const containerRect = timelineContainer.getBoundingClientRect();
-				const containerTop = containerRect.top;
-				const containerHeight = containerRect.height;
-				const windowHeight = window.innerHeight;
-
-				// A linha começa a preencher quando o container entra na tela
-				let progress = 0;
-
-				if (containerTop < windowHeight && containerTop > -containerHeight) {
-					// Calcular o progresso baseado na posição do scroll
-					const scrolled = windowHeight - containerTop;
-					progress = (scrolled / (containerHeight + windowHeight)) * 100;
-					progress = Math.max(0, Math.min(100, progress));
-				} else if (containerTop <= -containerHeight) {
-					progress = 100;
-				}
-
-				timelineProgress.style.height = progress + '%';
-
-				// Animar os itens quando entrarem na viewport
-				items.forEach((item, index) => {
-					const itemRect = item.getBoundingClientRect();
-					const triggerPoint = windowHeight * 0.75;
-
-					if (itemRect.top < triggerPoint) {
-						setTimeout(() => {
-							item.classList.add('visible');
-						}, index * 200); // Delay progressivo
+		// ---- TIMELINE REVEAL ----
+		function animateTimeline() {
+			const items = document.querySelectorAll('.timeline-item');
+			const obs = new IntersectionObserver((entries) => {
+				entries.forEach(e => {
+					if (e.isIntersecting) {
+						e.target.classList.add('visible');
+						obs.unobserve(e.target);
 					}
 				});
-			}
+			}, { threshold: 0.15 });
+			items.forEach(item => obs.observe(item));
+		}
 
-			// Executar no scroll
-			window.addEventListener('scroll', updateTimeline);
-
-			// Executar no carregamento
-			window.addEventListener('load', updateTimeline);
-
-			// Executar ao redimensionar
-			window.addEventListener('resize', updateTimeline);
-
-			// Executar inicialmente
-			updateTimeline();
-
-		items.forEach((item, index) => {
-				const itemRect = item.getBoundingClientRect();
-				const triggerPoint = window.innerHeight * 0.5;
-				if (itemRect.top < triggerPoint && itemRect.bottom > triggerPoint) {
-					item.classList.add('active-point');
-				} else {
-					item.classList.remove('active-point');
-				}
-			});
-
-		</script>
-	<!-- Carregar script do menu -->
-	<script src="../../menu/sidebar.js"></script>
+		// Caso a tab historia seja a padrão no futuro
+		if (document.getElementById('historia').classList.contains('active')) {
+			animateTimeline();
+		}
+	</script>
 </body>
 
 </html>

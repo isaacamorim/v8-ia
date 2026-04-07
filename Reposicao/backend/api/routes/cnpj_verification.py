@@ -103,7 +103,8 @@ def verificar_cnpj():
         )
 
     except Exception as e:
-        return jsonify({"status": "erro", "mensagem": f"Erro interno: {str(e)}"}), 500
+        print("ERRO REAL:", e)
+        raise e
 
 @cnpj_bp.route("/login", methods=["POST"])
 def fazer_login():

@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulador de Payback — Novo Horizonte</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&family=Barlow+Condensed:wght@600;700;800;900&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --red: #ef4444;
+    --red-dark: #b91c1c;
+    --red-light: #fca5a5;
+    --bg: #0a0a0a;
+    --surface: #141414;
+    --surface2: #1e1e1e;
+    --surface3: #252525;
+    --border: #2a2a2a;
+    --text: #f5f5f5;
+    --muted: #888;
+    --green: #22c55e;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,10,10,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+  .nav-logo img {
+    height: 36px;
+    filter: brightness(0) invert(1);
+  }
+  .nav-logo-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    line-height: 1.1;
+  }
+  .nav-logo-text span { color: var(--red); }
+  .nav-badge {
+    background: var(--red);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 3px 10px;
+    border-radius: 2px;
+    text-transform: uppercase;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a0505 50%, #0a0a0a 100%);
+    padding: 80px 2rem 60px;
+    text-align: center;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(239,68,68,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(239,68,68,0.12);
+    border: 1px solid rgba(239,68,68,0.3);
+    color: var(--red-light);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 2px;
+    margin-bottom: 24px;
+  }
+  .hero-eyebrow::before { content: '▶'; font-size: 0.55rem; }
+  .hero h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    font-weight: 900;
+    line-height: 1.0;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .hero h1 span { color: var(--red); }
+  .hero-sub {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: #aaa;
+    max-width: 640px;
+    margin: 0 auto 32px;
+    line-height: 1.6;
+    font-weight: 400;
+  }
+  .hero-sub strong { color: var(--text); }
+
+  /* pills row */
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 40px;
+  }
+  .pill {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 8px 16px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #ccc;
+  }
+  .pill-icon { color: var(--red); font-size: 1rem; }
+
+  /* stat row */
+  .stat-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  .stat-item {
+    flex: 1;
+    min-width: 160px;
+    padding: 20px 24px;
+    border-right: 1px solid var(--border);
+    text-align: center;
+    background: var(--surface);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-value {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--red);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.72rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 4px;
+  }
+
+  /* ─── DIVIDER ─── */
+  .section-divider {
+    text-align: center;
+    padding: 48px 2rem 16px;
+    position: relative;
+  }
+  .section-divider h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+  .section-divider h2 span { color: var(--red); }
+  .section-divider p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-top: 8px;
+  }
+  .red-line {
+    display: block;
+    width: 48px;
+    height: 3px;
+    background: var(--red);
+    margin: 12px auto 0;
+  }
+
+  /* ─── SIMULATOR ─── */
+  .sim-wrap {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 24px 24px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  @media (max-width: 900px) { .sim-wrap { grid-template-columns: 1fr; } }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .panel-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface2);
+  }
+  .panel-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 3px;
+    background: rgba(239,68,68,0.15);
+    border: 1px solid rgba(239,68,68,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+  }
+  .panel-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #ddd;
+  }
+  .panel-body { padding: 20px; }
+
+  /* sliders */
+  .field {
+    margin-bottom: 20px;
+  }
+  .field-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 8px;
+  }
+  .field-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #bbb;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .field-value {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .field-value span { font-size: 0.7rem; color: var(--muted); font-family: 'Inter'; font-weight: 400; }
+
+  input[type=range] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--border);
+    outline: none;
+    cursor: pointer;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--red);
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 2px rgba(239,68,68,0.3);
+    transition: box-shadow 0.2s;
+  }
+  input[type=range]::-webkit-slider-thumb:hover {
+    box-shadow: 0 0 0 4px rgba(239,68,68,0.25);
+  }
+  input[type=range]::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--red);
+    border: 2px solid #fff;
+    cursor: pointer;
+  }
+
+  /* ─── RESULTS ─── */
+  .payback-hero {
+    background: linear-gradient(135deg, #1a0505, #200808);
+    border: 1px solid rgba(239,68,68,0.3);
+    border-radius: 4px;
+    padding: 28px 24px;
+    text-align: center;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .payback-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 80% at 50% -20%, rgba(239,68,68,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .payback-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--red-light);
+    margin-bottom: 8px;
+  }
+  .payback-number {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 5rem;
+    font-weight: 900;
+    color: var(--red);
+    line-height: 1;
+    transition: all 0.3s;
+  }
+  .payback-unit {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #aaa;
+    margin-top: 4px;
+  }
+  .payback-badge {
+    display: inline-block;
+    margin-top: 12px;
+    background: rgba(239,68,68,0.15);
+    border: 1px solid rgba(239,68,68,0.4);
+    color: var(--red-light);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 4px 12px;
+    border-radius: 2px;
+    text-transform: uppercase;
+  }
+  .payback-badge.good {
+    background: rgba(34,197,94,0.12);
+    border-color: rgba(34,197,94,0.35);
+    color: #86efac;
+  }
+
+  .metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .metric-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 14px 16px;
+  }
+  .metric-card.highlight {
+    border-color: rgba(239,68,68,0.4);
+    background: rgba(239,68,68,0.05);
+  }
+  .metric-card-label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+  }
+  .metric-card-value {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1;
+    transition: all 0.3s;
+  }
+  .metric-card-value.green { color: var(--green); }
+  .metric-card-value.red { color: var(--red); }
+  .metric-card-sub {
+    font-size: 0.68rem;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+
+  .economy-5y {
+    background: linear-gradient(90deg, rgba(34,197,94,0.08), rgba(34,197,94,0.03));
+    border: 1px solid rgba(34,197,94,0.25);
+    border-radius: 4px;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .economy-5y-label { font-size: 0.78rem; color: #aaa; font-weight: 600; }
+  .economy-5y-label strong { display: block; font-size: 0.68rem; color: #666; font-weight: 400; text-transform: uppercase; letter-spacing: 0.05em; }
+  .economy-5y-value {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--green);
+  }
+
+  /* ─── CHART ─── */
+  .chart-wrap {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px 60px;
+  }
+  .chart-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .chart-body {
+    padding: 24px;
+    position: relative;
+    height: 360px;
+  }
+
+  /* ─── CTA ─── */
+  .cta-section {
+    background: linear-gradient(135deg, #0f0000 0%, #1a0505 50%, #0f0000 100%);
+    border-top: 1px solid rgba(239,68,68,0.2);
+    border-bottom: 1px solid rgba(239,68,68,0.2);
+    padding: 64px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(239,68,68,0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cta-eyebrow {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--red-light);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .cta-section h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 1.05;
+    margin-bottom: 16px;
+  }
+  .cta-section h2 span { color: var(--red); }
+  .cta-section p {
+    font-size: 1rem;
+    color: #999;
+    max-width: 520px;
+    margin: 0 auto 36px;
+    line-height: 1.6;
+  }
+  .btn-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--red);
+    color: #fff;
+    text-decoration: none;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 16px 40px;
+    border-radius: 3px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.25s, transform 0.15s, box-shadow 0.25s;
+    box-shadow: 0 0 30px rgba(239,68,68,0.25);
+  }
+  .btn-cta:hover {
+    background: var(--red-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 40px rgba(239,68,68,0.4);
+  }
+  .btn-cta svg { flex-shrink: 0; }
+  .cta-note {
+    margin-top: 16px;
+    font-size: 0.78rem;
+    color: #555;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 24px;
+    text-align: center;
+  }
+  footer img { height: 32px; filter: brightness(0) invert(0.5); margin-bottom: 12px; }
+  footer p { font-size: 0.75rem; color: #444; }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 20px rgba(239,68,68,0.1); }
+    50% { box-shadow: 0 0 40px rgba(239,68,68,0.25); }
+  }
+  .payback-hero { animation: pulse-glow 3s ease-in-out infinite; }
+
+  .count-anim { transition: opacity 0.15s; }
+  .count-anim.updating { opacity: 0.4; }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #111; }
+  ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+
+  /* ─── ALERT BOX ─── */
+  .alert-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: rgba(239,68,68,0.06);
+    border: 1px solid rgba(239,68,68,0.2);
+    border-left: 3px solid var(--red);
+    border-radius: 3px;
+    padding: 12px 16px;
+    font-size: 0.8rem;
+    color: #bbb;
+    line-height: 1.5;
+    margin-bottom: 16px;
+  }
+  .alert-icon { color: var(--red); flex-shrink: 0; margin-top: 1px; }
+
+  /* ─── DIVIDER TEXT ─── */
+  .or-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #333;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin: 12px 0;
+  }
+  .or-divider::before, .or-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="https://nh.ind.br" target="_blank">
+    <img src="https://nh.ind.br/Imgs/logo-white.png" alt="Novo Horizonte" onerror="this.style.display='none'">
+    <div class="nav-logo-text">Novo<br><span>Horizonte</span></div>
+  </a>
+  <div class="nav-badge">Simulador de Payback</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">Análise de Retorno sobre Investimento</div>
+  <h1>Ar comprimido é <span>caro demais.</span><br>Descubra quanto você perde.</h1>
+  <p class="hero-sub">
+    <strong>Até 30% do ar comprimido é desperdiçado</strong> em vazamentos e perdas térmicas. Simule agora a economia real ao substituir sistemas pneumáticos por tecnologia elétrica de servomotores.
+  </p>
+  <div class="pills">
+    <div class="pill"><span class="pill-icon">⚡</span> Elimine o compressor</div>
+    <div class="pill"><span class="pill-icon">💧</span> Zero vazamentos</div>
+    <div class="pill"><span class="pill-icon">🔧</span> Menos manutenção</div>
+    <div class="pill"><span class="pill-icon">📉</span> Payback comprovado</div>
+  </div>
+  <div class="stat-row">
+    <div class="stat-item">
+      <div class="stat-value">R$2.100</div>
+      <div class="stat-label">Custo médio/mês — pneumática</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value">R$450</div>
+      <div class="stat-label">Custo médio/mês — elétrica</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value">+80%</div>
+      <div class="stat-label">Redução no custo energético</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION TITLE -->
+<div class="section-divider">
+  <h2>Configure seu <span>cenário</span></h2>
+  <p>Ajuste os parâmetros da sua operação e veja o resultado em tempo real</p>
+  <span class="red-line"></span>
+</div>
+
+<!-- SIMULATOR -->
+<div class="sim-wrap">
+
+  <!-- LEFT: INPUTS -->
+  <div class="panel">
+    <div class="panel-header">
+      <div class="panel-icon">⚙️</div>
+      <div class="panel-title">Parâmetros da Operação</div>
+    </div>
+    <div class="panel-body">
+
+      <div class="alert-box">
+        <span class="alert-icon">ℹ</span>
+        <span>Os valores padrão refletem um cenário real com compressor de <strong>30 HP (22 kW)</strong> compartilhado por 3 máquinas. Ajuste conforme sua realidade.</span>
+      </div>
+
+      <!-- 1 -->
+      <div class="field">
+        <div class="field-top">
+          <span class="field-label">Diferença de Investimento</span>
+          <span class="field-value" id="v_invest">R$ 35.000 <span>a mais pela elétrica</span></span>
+        </div>
+        <input type="range" id="s_invest" min="5000" max="150000" step="1000" value="35000">
+      </div>
+
+      <!-- 2 -->
+      <div class="field">
+        <div class="field-top">
+          <span class="field-label">Custo da Energia</span>
+          <span class="field-value" id="v_kwh">R$ 0,85 <span>/kWh</span></span>
+        </div>
+        <input type="range" id="s_kwh" min="0.30" max="2.00" step="0.05" value="0.85">
+      </div>
+
+      <!-- 3 -->
+      <div class="field">
+        <div class="field-top">
+          <span class="field-label">Potência do Compressor</span>
+          <span class="field-value" id="v_pot">22 <span>kW (30 HP)</span></span>
+        </div>
+        <input type="range" id="s_pot" min="4" max="75" step="1" value="22">
+      </div>
+
+      <!-- 4 -->
+      <div class="field">
+        <div class="field-top">
+          <span class="field-label">Horas de Operação por Dia</span>
+          <span class="field-value" id="v_horas">16 <span>h/dia</span></span>
+        </div>
+        <input type="range" id="s_horas" min="1" max="24" step="1" value="16">
+      </div>
+
+      <!-- 5 -->
+      <div class="field">
+        <div class="field-top">
+          <span class="field-label">Dias de Operação por Mês</span>
+          <span class="field-value" id="v_dias">22 <span>dias/mês</span></span>
+        </div>
+        <input type="range" id="s_dias" min="10" max="31" step="1" value="22">
+      </div>
+
+      <!-- 6 -->
+      <div class="field">
+        <div class="field-top">
+          <span class="field-label">Nº de Máquinas no Compressor</span>
+          <span class="field-value" id="v_maq">3 <span>máquinas</span></span>
+        </div>
+        <input type="range" id="s_maq" min="1" max="10" step="1" value="3">
+      </div>
+
+      <!-- 7 -->
+      <div class="field">
+        <div class="field-top">
+          <span class="field-label">Eficiência do Sistema Pneumático</span>
+          <span class="field-value" id="v_ef">70 <span>% eficiente (30% perdido)</span></span>
+        </div>
+        <input type="range" id="s_ef" min="50" max="95" step="1" value="70">
+      </div>
+
+      <div class="or-divider">Manutenção anual</div>
+
+      <!-- 8 -->
+      <div class="field">
+        <div class="field-top">
+          <span class="field-label">Manutenção Anual — Pneumática</span>
+          <span class="field-value" id="v_mar">R$ 8.400 <span>/ano</span></span>
+        </div>
+        <input type="range" id="s_mar" min="1000" max="40000" step="200" value="8400">
+      </div>
+
+      <!-- 9 -->
+      <div class="field">
+        <div class="field-top">
+          <span class="field-label">Manutenção Anual — Elétrica</span>
+          <span class="field-value" id="v_mel">R$ 1.800 <span>/ano</span></span>
+        </div>
+        <input type="range" id="s_mel" min="500" max="20000" step="200" value="1800">
+      </div>
+
+    </div>
+  </div>
+
+  <!-- RIGHT: RESULTS -->
+  <div>
+
+    <!-- PAYBACK HERO -->
+    <div class="payback-hero" style="margin-bottom:16px">
+      <div class="payback-label">⏱ Tempo de retorno do investimento</div>
+      <div class="payback-number count-anim" id="r_payback">—</div>
+      <div class="payback-unit">meses</div>
+      <div class="payback-badge" id="r_badge">Calculando...</div>
+    </div>
+
+    <!-- METRICS -->
+    <div class="metrics">
+      <div class="metric-card highlight">
+        <div class="metric-card-label">Economia Mensal</div>
+        <div class="metric-card-value green count-anim" id="r_mensal">—</div>
+        <div class="metric-card-sub">por máquina / mês</div>
+      </div>
+      <div class="metric-card highlight">
+        <div class="metric-card-label">Economia Anual</div>
+        <div class="metric-card-value green count-anim" id="r_anual">—</div>
+        <div class="metric-card-sub">12 meses de operação</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-card-label">Custo Energético (pneum.)</div>
+        <div class="metric-card-value red count-anim" id="r_energy">—</div>
+        <div class="metric-card-sub">custo mensal do compressor</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-card-label">Economia de Manutenção</div>
+        <div class="metric-card-value count-anim" id="r_manut">—</div>
+        <div class="metric-card-sub">diferença mensal</div>
+      </div>
+    </div>
+
+    <!-- 5 YEARS -->
+    <div class="economy-5y">
+      <div>
+        <strong>Economia Acumulada em 5 Anos</strong>
+        <span>Já descontado o investimento inicial</span>
+      </div>
+      <div class="economy-5y-value count-anim" id="r_5y">—</div>
+    </div>
+
+    <!-- PANEL: comparison -->
+    <div class="panel" style="margin-bottom:0">
+      <div class="panel-header">
+        <div class="panel-icon">📊</div>
+        <div class="panel-title">Custo Mensal Comparativo</div>
+      </div>
+      <div class="panel-body" style="padding:16px">
+        <div style="display:flex; flex-direction:column; gap:10px;">
+
+          <div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+              <span style="font-size:0.78rem;color:#999;font-weight:600">SISTEMA PNEUMÁTICO</span>
+              <span style="font-family:'Barlow Condensed';font-size:1.1rem;font-weight:800;color:#ef4444" id="r_bar_pneu">—</span>
+            </div>
+            <div style="height:10px;background:var(--border);border-radius:2px;overflow:hidden">
+              <div id="bar_pneu" style="height:100%;background:#ef4444;border-radius:2px;width:100%;transition:width 0.4s"></div>
+            </div>
+          </div>
+
+          <div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+              <span style="font-size:0.78rem;color:#999;font-weight:600">SISTEMA ELÉTRICO</span>
+              <span style="font-family:'Barlow Condensed';font-size:1.1rem;font-weight:800;color:#22c55e" id="r_bar_elet">—</span>
+            </div>
+            <div style="height:10px;background:var(--border);border-radius:2px;overflow:hidden">
+              <div id="bar_elet" style="height:100%;background:#22c55e;border-radius:2px;width:30%;transition:width 0.4s"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- CHART -->
+<div class="chart-wrap">
+  <div class="chart-panel">
+    <div class="panel-header">
+      <div class="panel-icon">📈</div>
+      <div class="panel-title">Custo Acumulado — Ponto de Cruzamento (Payback)</div>
+    </div>
+    <div class="chart-body">
+      <canvas id="paybackChart"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-eyebrow">📞 Pronto para economizar?</div>
+  <h2>Fale com um <span>especialista</span><br>Novo Horizonte</h2>
+  <p>Nossa equipe técnica analisa seu processo e apresenta a solução ideal com simulação personalizada para sua operação.</p>
+  <a class="btn-cta" href="https://wa.me/5519999999999" target="_blank">
+    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+    Falar com especialista no WhatsApp
+  </a>
+  <div class="cta-note">Atendimento de segunda a sexta • +55 (19) 3451-2822 • vendas@nh.ind.br</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <img src="https://nh.ind.br/Imgs/logo-white.png" alt="Novo Horizonte" onerror="this.style.display='none'">
+  <p>© 2024 Novo Horizonte Indústria de Máquinas Agrícolas Ltda • Limeira – SP • Desde 1981</p>
+  <p style="margin-top:6px;font-size:0.68rem;color:#333">Simulador para fins informativos. Resultados podem variar conforme a operação.</p>
+</footer>
+
+<script>
+// ─── IDs ───
+const ids = {
+  invest: 's_invest', kwh: 's_kwh', pot: 's_pot',
+  horas: 's_horas', dias: 's_dias', maq: 's_maq',
+  ef: 's_ef', mar: 's_mar', mel: 's_mel'
+};
+
+// ─── FORMAT ───
+const fmtBRL = v => 'R$ ' + v.toLocaleString('pt-BR', {minimumFractionDigits:0,maximumFractionDigits:0});
+const fmtNum = v => v.toLocaleString('pt-BR', {minimumFractionDigits:0,maximumFractionDigits:0});
+
+// ─── CHART ───
+const ctx = document.getElementById('paybackChart').getContext('2d');
+const chartData = {
+  labels: [],
+  datasets: [
+    {
+      label: 'Máquina Pneumática',
+      data: [],
+      borderColor: '#ef4444',
+      backgroundColor: 'rgba(239,68,68,0.08)',
+      borderWidth: 2.5,
+      fill: false,
+      tension: 0.3,
+      pointRadius: 0,
+      pointHoverRadius: 5,
+    },
+    {
+      label: 'Máquina Elétrica (Servomotores)',
+      data: [],
+      borderColor: '#22c55e',
+      backgroundColor: 'rgba(34,197,94,0.08)',
+      borderWidth: 2.5,
+      fill: false,
+      tension: 0.3,
+      pointRadius: 0,
+      pointHoverRadius: 5,
+    }
+  ]
+};
+
+const chart = new Chart(ctx, {
+  type: 'line',
+  data: chartData,
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    interaction: { mode: 'index', intersect: false },
+    plugins: {
+      legend: {
+        labels: {
+          color: '#999',
+          font: { family: 'Inter', size: 12 },
+          boxWidth: 14,
+          padding: 20,
+        }
+      },
+      tooltip: {
+        backgroundColor: '#1e1e1e',
+        borderColor: '#333',
+        borderWidth: 1,
+        titleColor: '#fff',
+        bodyColor: '#ccc',
+        padding: 12,
+        callbacks: {
+          label: ctx => ` ${ctx.dataset.label}: ${fmtBRL(ctx.parsed.y)}`
+        }
+      }
+    },
+    scales: {
+      x: {
+        grid: { color: 'rgba(255,255,255,0.04)' },
+        ticks: {
+          color: '#555',
+          font: { family: 'Inter', size: 11 },
+          callback: (v) => `Mês ${v}`
+        }
+      },
+      y: {
+        grid: { color: 'rgba(255,255,255,0.04)' },
+        ticks: {
+          color: '#555',
+          font: { family: 'Inter', size: 11 },
+          callback: v => fmtBRL(v)
+        }
+      }
+    }
+  }
+});
+
+// ─── CALCULATE ───
+function calc() {
+  const invest = +document.getElementById('s_invest').value;
+  const kwh    = +document.getElementById('s_kwh').value;
+  const pot    = +document.getElementById('s_pot').value;
+  const horas  = +document.getElementById('s_horas').value;
+  const dias   = +document.getElementById('s_dias').value;
+  const maq    = +document.getElementById('s_maq').value;
+  const ef     = +document.getElementById('s_ef').value / 100;
+  const mar    = +document.getElementById('s_mar').value;
+  const mel    = +document.getElementById('s_mel').value;
+
+  // energia mensal do compressor (total)
+  const consumoMensal    = pot * horas * dias; // kWh/mês total compressor
+  const custoEnergiaTotal = consumoMensal * kwh;
+  // por máquina (proporcional)
+  const custoEnergiaMaq  = custoEnergiaTotal / maq;
+  // perdas: custo real = custo / eficiência
+  const custoEnergiaPneu = custoEnergiaMaq / ef;
+
+  // manutenção mensal por máquina
+  const manutMensal = (mar - mel) / 12;
+
+  // econonomia total
+  const economiaMensal = custoEnergiaPneu + manutMensal;
+  const economiaAnual  = economiaMensal * 12;
+
+  // custo mensal elétrica (apenas manutenção proporcional + energia reduzida ~20%)
+  const custoEletricaMensal = (mel / 12) + (custoEnergiaMaq * 0.08);
+  const custoPneumMensal    = custoEnergiaPneu + (mar / 12);
+
+  // payback
+  const payback = invest / economiaMensal;
+
+  // 5 anos
+  const economy5y = (economiaAnual * 5) - invest;
+
+  // UPDATE DISPLAYS
+  animUpdate('r_payback', Math.round(payback));
+  animUpdate('r_mensal',  fmtBRL(economiaMensal));
+  animUpdate('r_anual',   fmtBRL(economiaAnual));
+  animUpdate('r_energy',  fmtBRL(custoEnergiaPneu));
+  animUpdate('r_manut',   fmtBRL(manutMensal));
+  animUpdate('r_5y',      fmtBRL(Math.max(0, economy5y)));
+  animUpdate('r_bar_pneu', fmtBRL(custoPneumMensal));
+  animUpdate('r_bar_elet', fmtBRL(custoEletricaMensal));
+
+  // badge
+  const badge = document.getElementById('r_badge');
+  if (payback <= 12) {
+    badge.textContent = '✅ Excelente — Retorno em menos de 12 meses!';
+    badge.className = 'payback-badge good';
+  } else if (payback <= 24) {
+    badge.textContent = `Retorno em ${Math.round(payback)} meses — Investimento sólido`;
+    badge.className = 'payback-badge';
+  } else {
+    badge.textContent = `Retorno em ${Math.round(payback)} meses`;
+    badge.className = 'payback-badge';
+  }
+
+  // bars
+  const ratio = custoEletricaMensal / custoPneumMensal;
+  document.getElementById('bar_pneu').style.width = '100%';
+  document.getElementById('bar_elet').style.width = Math.max(5, Math.min(95, ratio * 100)) + '%';
+
+  // CHART
+  const months = Math.max(36, Math.ceil(payback) + 12);
+  const labels = [];
+  const dataPneu = [];
+  const dataElet = [];
+  for (let m = 0; m <= months; m++) {
+    labels.push(m);
+    dataPneu.push(custoPneumMensal * m);
+    dataElet.push(invest + (custoEletricaMensal * m));
+  }
+  chart.data.labels = labels;
+  chart.data.datasets[0].data = dataPneu;
+  chart.data.datasets[1].data = dataElet;
+
+  // crossover annotation line (fake via plugin approach - mark the payback month)
+  const pb = Math.round(payback);
+  chart.data.datasets[0].pointRadius = labels.map(l => l === pb ? 7 : 0);
+  chart.data.datasets[1].pointRadius = labels.map(l => l === pb ? 7 : 0);
+  chart.data.datasets[0].pointBackgroundColor = '#ef4444';
+  chart.data.datasets[1].pointBackgroundColor = '#22c55e';
+
+  chart.update('none');
+}
+
+// ─── ANIM ───
+function animUpdate(id, val) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.classList.add('updating');
+  setTimeout(() => {
+    el.textContent = val;
+    el.classList.remove('updating');
+  }, 80);
+}
+
+// ─── SLIDER LABELS ───
+function updateLabels() {
+  const invest = +document.getElementById('s_invest').value;
+  const kwh    = +document.getElementById('s_kwh').value;
+  const pot    = +document.getElementById('s_pot').value;
+  const horas  = +document.getElementById('s_horas').value;
+  const dias   = +document.getElementById('s_dias').value;
+  const maq    = +document.getElementById('s_maq').value;
+  const ef     = +document.getElementById('s_ef').value;
+  const mar    = +document.getElementById('s_mar').value;
+  const mel    = +document.getElementById('s_mel').value;
+
+  document.getElementById('v_invest').innerHTML = `R$ ${fmtNum(invest)} <span>a mais pela elétrica</span>`;
+  document.getElementById('v_kwh').innerHTML    = `R$ ${kwh.toFixed(2).replace('.',',')} <span>/kWh</span>`;
+  document.getElementById('v_pot').innerHTML    = `${pot} <span>kW</span>`;
+  document.getElementById('v_horas').innerHTML  = `${horas} <span>h/dia</span>`;
+  document.getElementById('v_dias').innerHTML   = `${dias} <span>dias/mês</span>`;
+  document.getElementById('v_maq').innerHTML    = `${maq} <span>máquinas</span>`;
+  document.getElementById('v_ef').innerHTML     = `${ef} <span>% eficiente (${100-ef}% perdido)</span>`;
+  document.getElementById('v_mar').innerHTML    = `R$ ${fmtNum(mar)} <span>/ano</span>`;
+  document.getElementById('v_mel').innerHTML    = `R$ ${fmtNum(mel)} <span>/ano</span>`;
+}
+
+// ─── BIND ───
+Object.values(ids).forEach(id => {
+  const el = document.getElementById(id);
+  if (el) {
+    el.addEventListener('input', () => { updateLabels(); calc(); });
+  }
+});
+
+// ─── INIT ───
+updateLabels();
+calc();
+</script>
+
+</body>
+</html>
