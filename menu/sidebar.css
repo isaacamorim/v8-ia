@@ -645,3 +645,54 @@ body {
     justify-content: space-between;
     flex-wrap: wrap;
 }
+
+
+
+/* ============================================================
+   PATCH sidebar.css — adicionar ao final do arquivo existente
+   Correções:
+   1. language-switcher: bandeiras em coluna por padrão,
+      viram linha horizontal quando o sidebar expande (hover/active)
+   2. Garante que a área do switcher tenha altura mínima
+      para acomodar ambos os estados sem pular layout
+   ============================================================ */
+
+/* Estado recolhido: bandeiras empilhadas verticalmente */
+.language-switcher {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 14px 0;
+    border-top: 1px solid var(--border-color);
+    background: var(--light-bg);
+    overflow: hidden;
+    transition: padding 0.3s ease;
+}
+
+.language-switcher img {
+    width: 24px;
+    height: 16px;
+    margin: 0;
+    border-radius: 2px;
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.2s, transform 0.2s;
+    flex-shrink: 0;
+}
+
+.language-switcher img:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+/* Estado expandido (hover desktop ou active mobile):
+   bandeiras em linha horizontal */
+.sidebar-container:hover .language-switcher,
+.sidebar-container.active .language-switcher {
+    flex-direction: row;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 20px;
+}

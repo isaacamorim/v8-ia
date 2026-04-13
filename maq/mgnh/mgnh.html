@@ -2,52 +2,48 @@
 <html lang="pt-br">
 
 <head>
-    <title>MGNH – Mesa de Gravidade | Novo Horizonte</title>
+    <title>MGNH – Mesa Decimétrica de Gravidade | Novo Horizonte</title>
     <meta charset="utf-8">
     <meta content="IE=edge" http-equiv="X-UA-Compatible">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
     <meta name="description"
-        content="MGNH – Mesa de Gravidade da Novo Horizonte. Separação por densidade com 99,2% de eficiência. Carro-chefe da linha de beneficiamento.">
+        content="MGNH – Mesa decimétrica de gravidade da Novo Horizonte. 99,2% de eficiência na separação por densidade. Modelos 75 e 120 sacas/h para grãos e sementes.">
     <meta name="keywords"
-        content="mesa de gravidade, MGNH, separação por densidade, beneficiamento, novo horizonte, máquinas agrícolas">
+        content="MGNH, mesa de gravidade, separação por densidade, beneficiamento, grãos, sementes, novo horizonte, máquinas agrícolas, Limeira SP">
     <meta name="robots" content="index, follow">
     <meta name="author" content="Novo Horizonte">
-
+    <meta property="og:title" content="MGNH – Mesa Decimétrica de Gravidade | Novo Horizonte">
+    <meta property="og:description"
+        content="MGNH – Mesa decimétrica de gravidade. 99,2% de eficiência. Separação tripla por densidade em dois modelos: 75 e 120 sacas/h.">
+    <meta property="og:type" content="product">
+    <meta property="og:url" content="https://nh.ind.br/maq/mgnh/mgnh.html">
+    <meta name="geo.position" content="-22.604102; -47.422662">
+    <meta name="geo.placename" content="Limeira-SP">
+    <meta name="geo.region" content="SP-BR">
     <link href="../../Imgs/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png">
     <link href="../../Imgs/favicon-16x16.png" rel="icon" sizes="16x16" type="image/png">
-
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@300;400;500;600&display=swap"
         rel="stylesheet">
-
-    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <!-- Bootstrap -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- CSS do site -->
     <link rel="stylesheet" href="../../menu/sidebar.css">
     <link rel="stylesheet" href="../../footer-rodape/footer.css">
-    <link rel="stylesheet" href="../../css/whatsapp-flutuante.css">
-
-    <!-- CSS compartilhado de produto -->
     <link rel="stylesheet" href="../../css/product.css">
+    <link rel="stylesheet" href="../../css/whatsapp-flutuante.css">
+    <script defer src="../../scripts/whatsapp-flutuante.js"></script>
 
     <style>
-        /* Hero específico desta máquina */
         .hero {
-            background-image:
-                url('../../Imgs/maquinas-produtos/Separacao/MG1.png');
+            background-image: url('../../Imgs/maquinas-produtos/Separacao/MG1.png');
         }
 
-        /* Strip de eficiência */
+        /* Strip de números */
         .efficiency-strip {
             background: var(--dark);
-            padding: 48px 0;
+            padding: 52px 0;
             border-bottom: 3px solid var(--red);
         }
 
@@ -62,7 +58,7 @@
 
         .efficiency-item {
             text-align: center;
-            padding: 20px 16px;
+            padding: 24px 16px;
             border-right: 1px solid rgba(255, 255, 255, 0.08);
             transition: background 0.3s;
         }
@@ -77,7 +73,7 @@
 
         .eff-number {
             font-family: var(--font-head);
-            font-size: 2.6rem;
+            font-size: 2.8rem;
             font-weight: 900;
             color: var(--red);
             line-height: 1;
@@ -85,12 +81,12 @@
         }
 
         .eff-label {
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             font-weight: 500;
             letter-spacing: 2px;
             text-transform: uppercase;
             color: rgba(255, 255, 255, 0.45);
-            margin-top: 6px;
+            margin-top: 8px;
             display: block;
         }
 
@@ -102,7 +98,7 @@
 
         .applications-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
             gap: 12px;
             margin-top: 40px;
         }
@@ -129,6 +125,61 @@
             transform: translateY(-2px);
         }
 
+        /* Galeria 4 imagens */
+        .gallery-box-4 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .gallery-box-4 .gallery-item img {
+            height: 175px;
+        }
+
+        .sketchfab-embed-wrapper {
+            width: 100%;
+            aspect-ratio: 16/9;
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .sketchfab-embed-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+
+        .modal-thumbnails {
+            position: absolute;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 2;
+        }
+
+        .modal-thumb {
+            width: 52px;
+            height: 52px;
+            border-radius: 6px;
+            object-fit: cover;
+            border: 2px solid transparent;
+            cursor: pointer;
+            opacity: .55;
+            transition: all .2s ease;
+        }
+
+        .modal-thumb.active {
+            border-color: var(--red);
+            opacity: 1;
+        }
+
+        .modal-thumb:hover {
+            opacity: .85;
+        }
+
         @media (max-width: 768px) {
             .efficiency-inner {
                 grid-template-columns: repeat(2, 1fr);
@@ -143,62 +194,40 @@
             }
         }
     </style>
-
-    <script defer src="../../scripts/whatsapp-flutuante.js"></script>
 </head>
 
 <body>
-
-    <!-- MENU LATERAL (mantido intacto) -->
-    <button class="sidebar-toggle" onclick="toggleSidebar()" aria-label="Abrir menu lateral">
-        <img src="../../Imgs/favicon-32x32.png" alt="Logo Min">
-    </button>
+    <button class="sidebar-toggle" onclick="toggleSidebar()" aria-label="Abrir menu lateral"><img
+            src="../../Imgs/favicon-32x32.png" alt="Logo Min"></button>
     <div class="sidebar-overlay" onclick="closeSidebar()"></div>
-
     <aside id="sidebar" class="sidebar-container">
         <div class="sidebar-header">
-            <a href="../../index.html" class="logo-icon default-logo">
-                <img src="../../Imgs/favicon-32x32.png" alt="Logo Min">
-            </a>
-            <h2 class="expanded-logo">
-                <a href="../../index.html"><img src="../../Imgs/logo-normal.png" alt="Logo Completa"></a>
-            </h2>
+            <a href="../../index.html" class="logo-icon default-logo"><img src="../../Imgs/favicon-32x32.png"
+                    alt="Logo Min"></a>
+            <h2 class="expanded-logo"><a href="../../index.html"><img src="../../Imgs/logo-normal.png"
+                        alt="Logo Completa"></a></h2>
         </div>
         <nav class="sidebar-nav">
-            <div class="nav-item">
-                <a href="../../index.html" class="nav-link" title="Início">
-                    <span class="nav-icon"><i class="fa-solid fa-house"></i></span>
-                    <span class="nav-text">Início</span>
-                </a>
-            </div>
+            <div class="nav-item"><a href="../../index.html" class="nav-link" title="Início"><span class="nav-icon"><i
+                            class="fa-solid fa-house"></i></span><span class="nav-text">Início</span></a></div>
             <div class="nav-item has-submenu">
-                <a href="javascript:void(0)" class="nav-link active" onclick="toggleSubmenu(this)" title="Produtos">
-                    <span class="nav-icon"><i class="fas fa-box-open"></i></span>
-                    <span class="nav-text">Produtos</span>
-                    <span class="nav-arrow">▼</span>
-                </a>
+                <a href="javascript:void(0)" class="nav-link active" onclick="toggleSubmenu(this)"
+                    title="Produtos"><span class="nav-icon"><i class="fas fa-box-open"></i></span><span
+                        class="nav-text">Produtos</span><span class="nav-arrow">▼</span></a>
                 <div class="submenu">
                     <a href="../../beneficiamento.html" class="nav-link active">Beneficiamento</a>
                     <a href="../../empacotamento.html" class="nav-link">Empacotamento</a>
                 </div>
             </div>
             <div class="nav-item has-submenu">
-                <a href="javascript:void(0)" class="nav-link" onclick="toggleSubmenu(this)" title="Empresa">
-                    <span class="nav-icon"><i class="fas fa-info-circle"></i></span>
-                    <span class="nav-text">Empresa</span>
-                    <span class="nav-arrow">▼</span>
-                </a>
-                <div class="submenu">
-                    <a href="../../sobre.html" class="nav-link">Sobre nós</a>
-                    <a href="../../trabalhe_conosco.html" class="nav-link">Trabalhe conosco</a>
-                </div>
+                <a href="javascript:void(0)" class="nav-link" onclick="toggleSubmenu(this)" title="Empresa"><span
+                        class="nav-icon"><i class="fas fa-info-circle"></i></span><span
+                        class="nav-text">Empresa</span><span class="nav-arrow">▼</span></a>
+                <div class="submenu"><a href="../../sobre.html" class="nav-link">Sobre nós</a><a
+                        href="../../trabalhe_conosco.html" class="nav-link">Trabalhe conosco</a></div>
             </div>
-            <div class="nav-item">
-                <a href="../../Reposicao/frontend/index.html" class="nav-link" title="Login">
-                    <span class="nav-icon"><i class="fas fa-user"></i></span>
-                    <span class="nav-text">Login</span>
-                </a>
-            </div>
+            <div class="nav-item"><a href="../../Reposicao/frontend/index.html" class="nav-link" title="Login"><span
+                        class="nav-icon"><i class="fas fa-user"></i></span><span class="nav-text">Login</span></a></div>
         </nav>
         <div class="sidebar-footer">
             <div class="language-switcher">
@@ -213,28 +242,19 @@
         <button class="close-btn" onclick="closeSidebar()" aria-label="Fechar menu">✕</button>
     </aside>
 
-
     <div class="main-content-wrapper">
 
-        <!-- ══════════════════════════════════════════
-             HERO
-        ══════════════════════════════════════════ -->
         <section class="hero">
             <div class="hero-content">
                 <span class="hero-eyebrow">Separação por densidade</span>
                 <h1>MGNH</h1>
                 <h2>Mesa Decimétrica de Gravidade</h2>
-                <p>
-                    Solução avançada para classificação de materiais granulares. Combina vibração controlada e fluxo de
+                <p>Solução avançada para classificação de materiais granulares. Combina vibração controlada e fluxo de
                     ar preciso para separação tripla — baixa, média e alta densidade — com 99,2% de eficiência na
-                    remoção de contaminantes.
-                </p>
-                <a href="../../contatos.html" class="btn-hero">
-                    Solicitar Orçamento <i class="fas fa-arrow-right"></i>
-                </a>
+                    remoção de contaminantes.</p>
+                <a href="../../contatos.html" class="btn-hero">Solicitar Orçamento <i
+                        class="fas fa-arrow-right"></i></a>
             </div>
-
-            <!-- Feature cards -->
             <div class="feature-cards">
                 <div class="feature-card">
                     <h3>99,2% de eficiência</h3>
@@ -253,20 +273,13 @@
                     <p>Baixa, média e alta densidade em uma única passagem</p>
                 </div>
             </div>
-
-            <div class="carousel-indicators">
-                <span class="dot active"></span>
-                <span class="dot"></span>
-                <span class="dot"></span>
-                <span class="dot"></span>
-            </div>
+            <div class="carousel-indicators"><span class="dot active"></span><span class="dot"></span><span
+                    class="dot"></span><span class="dot"></span></div>
             <div class="drag-hint">← deslize →</div>
         </section>
 
 
-        <!-- ══════════════════════════════════════════
-             STRIP DE NÚMEROS
-        ══════════════════════════════════════════ -->
+        <!-- STRIP DE NÚMEROS -->
         <div class="efficiency-strip">
             <div class="efficiency-inner">
                 <div class="efficiency-item">
@@ -289,65 +302,59 @@
         </div>
 
 
-        <!-- ══════════════════════════════════════════
-             SHOWCASE: 3D + GALERIA + VÍDEO
-        ══════════════════════════════════════════ -->
+        <!-- SHOWCASE -->
         <section class="showcase-section">
             <div class="showcase-container">
-
-                <!-- Modelo 3D -->
                 <div class="model-box">
                     <div class="model-title">Modelo 3D</div>
-                    <div class="model-placeholder">
-                        <div id="stl-container" class="stl-viewer-container"></div>
-                        <button id="start-viewer-btn" class="btn">
-                            <i class="fas fa-cube"></i> Carregar Modelo 3D
-                        </button>
+                    <div class="sketchfab-embed-wrapper"
+                        style="display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:var(--gray-100);border-radius:var(--radius);aspect-ratio:16/9;">
+                        <i class="fas fa-cube" style="font-size:2.5rem;color:var(--gray-300);"></i>
+                        <p style="font-size:.82rem;color:var(--gray-500);">Modelo 3D em breve</p>
                     </div>
                 </div>
 
-                <!-- Galeria + Vídeo -->
+                <!-- MGNH tem 4 imagens na galeria — usa grid 2×2 -->
                 <div class="media-box">
                     <div class="model-title">Imagens</div>
-                    <div class="gallery-box">
+                    <div class="gallery-box gallery-box-4">
                         <div class="gallery-item" data-img="../../Imgs/maquinas-produtos/Separacao/MG1.png">
-                            <img src="../../Imgs/maquinas-produtos/Separacao/MG1.png" alt="MGNH Vista Frontal">
+                            <img src="../../Imgs/maquinas-produtos/Separacao/MG1.png" alt="MGNH Vista Frontal"
+                                loading="lazy">
                         </div>
                         <div class="gallery-item" data-img="../../Imgs/maquinas-produtos/Separacao/MG4.png">
-                            <img src="../../Imgs/maquinas-produtos/Separacao/MG4.png" alt="MGNH Vista Lateral">
+                            <img src="../../Imgs/maquinas-produtos/Separacao/MG4.png" alt="MGNH Vista Lateral"
+                                loading="lazy">
                         </div>
                         <div class="gallery-item" data-img="../../Imgs/maquinas-produtos/Separacao/MG2.png">
-                            <img src="../../Imgs/maquinas-produtos/Separacao/MG2.png" alt="MGNH Detalhe">
+                            <img src="../../Imgs/maquinas-produtos/Separacao/MG2.png" alt="MGNH Detalhe" loading="lazy">
                         </div>
                         <div class="gallery-item" data-img="../../Imgs/maquinas-produtos/Separacao/MG3.png">
-                            <img src="../../Imgs/maquinas-produtos/Separacao/MG3.png" alt="MGNH Em operação">
+                            <img src="../../Imgs/maquinas-produtos/Separacao/MG3.png" alt="MGNH Em operação"
+                                loading="lazy">
                         </div>
                     </div>
-
                     <div class="video-box">
                         <div class="model-title" style="margin-top:20px;">Vídeo</div>
                         <div class="video-placeholder">
-                            <video src="/Imgs/video/enf.mp4" controls preload="none"
+                            <video src="/Imgs/video/mgnh.mp4" controls preload="none"
                                 poster="../../Imgs/maquinas-produtos/Separacao/MG1.png"></video>
                         </div>
                     </div>
                 </div>
-
             </div>
 
-            <!-- Modal de galeria -->
             <div id="imageModal" class="image-modal" role="dialog" aria-modal="true">
                 <button class="close-btn" id="modalClose" aria-label="Fechar">&times;</button>
                 <button class="nav-btn prev-btn" id="modalPrev" aria-label="Anterior">&#10094;</button>
                 <img class="modal-content" id="modalImage" alt="Imagem ampliada">
                 <button class="nav-btn next-btn" id="modalNext" aria-label="Próximo">&#10095;</button>
+                <div class="modal-thumbnails" id="modalThumbs"></div>
             </div>
         </section>
 
 
-        <!-- ══════════════════════════════════════════
-             CARACTERÍSTICAS / DOWNLOADS / PEDIDOS
-        ══════════════════════════════════════════ -->
+        <!-- FEATURES -->
         <section class="features-section">
             <div class="container">
                 <div class="tabs">
@@ -355,9 +362,35 @@
                     <div class="tab" data-tab="tab2">Downloads</div>
                     <div class="tab" data-tab="tab3">Pedidos</div>
                 </div>
-
-                <!-- Características -->
                 <div class="tab-content active" id="tab1">
+                    <h2>Modelos e Capacidade</h2>
+                    <div class="specs-table-wrapper">
+                        <table class="specs-table">
+                            <tr>
+                                <th>Modelo</th>
+                                <th>Capacidade (sc/h)</th>
+                                <th>Potência</th>
+                                <th>Turbinas</th>
+                                <th>Peso</th>
+                            </tr>
+                            <tr>
+                                <td>MGNH 75</td>
+                                <td>75</td>
+                                <td>1.0 | 7,5 CV</td>
+                                <td>3</td>
+                                <td>1.102 kg</td>
+                            </tr>
+                            <tr>
+                                <td>MGNH 120</td>
+                                <td>120</td>
+                                <td>1.0 | 10 HP</td>
+                                <td>4</td>
+                                <td>2.393 kg</td>
+                            </tr>
+                        </table>
+                    </div>
+                    <p class="specs-note">Valores sujeitos a confirmação.</p>
+
                     <h2>Dimensões</h2>
                     <div class="specs-table-wrapper">
                         <table class="specs-table">
@@ -388,80 +421,37 @@
                         </table>
                     </div>
 
-                    <h2>Modelos e Capacidade</h2>
-                    <div class="specs-table-wrapper">
-                        <table class="specs-table">
-                            <tr>
-                                <th>Modelo</th>
-                                <th>Capacidade (sacos/h)</th>
-                                <th>Potência</th>
-                                <th>Turbinas</th>
-                                <th>Peso</th>
-                            </tr>
-                            <tr>
-                                <td>MGNH 75</td>
-                                <td>75</td>
-                                <td>1.0 | 7,5 CV</td>
-                                <td>3</td>
-                                <td>1.102 kg</td>
-                            </tr>
-                            <tr>
-                                <td>MGNH 120</td>
-                                <td>120</td>
-                                <td>1.0 | 10 HP</td>
-                                <td>4</td>
-                                <td>2.393 kg</td>
-                            </tr>
-                        </table>
-                    </div>
-
                     <img src="../../Imgs/maquinas-produtos/Separacao/dimensões mgnh.png" alt="Dimensões MGNH"
-                        class="dimensoes-img">
+                        class="dimensoes-img" loading="lazy">
                 </div>
-
-                <!-- Downloads -->
                 <div class="tab-content" id="tab2">
                     <h2>Downloads Disponíveis</h2>
                     <ul>
-                        <li>
-                            <a href="../../pdfs/Catalogo Digital - mgnh.pdf" target="_blank">
-                                Catálogo Digital – MGNH
-                            </a>
+                        <li><a href="../../pdfs/Catalogo Digital - mgnh.pdf" target="_blank">Catálogo Digital – MGNH</a>
                         </li>
                     </ul>
                 </div>
-
-                <!-- Pedidos -->
                 <div class="tab-content" id="tab3">
                     <h2>Faça seu Pedido</h2>
-                    <p style="margin-bottom:16px;color:var(--gray-500);font-size:.9rem;">
-                        Entre em contato com nossa equipe comercial para solicitar um orçamento personalizado.
-                    </p>
+                    <p style="margin-bottom:16px;color:var(--gray-500);font-size:.9rem;">Entre em contato com nossa
+                        equipe comercial para solicitar um orçamento personalizado.</p>
                     <div class="contact-info">
-                        <p><a href="mailto:vendas@nh.ind.br">
-                                <i class="fas fa-envelope"></i> vendas@nh.ind.br
-                            </a></p>
-                        <p><a href="tel:+551934512822">
-                                <i class="fas fa-phone"></i> +55 (19) 3451-2822
-                            </a></p>
+                        <p><a href="mailto:vendas@nh.ind.br"><i class="fas fa-envelope"></i> vendas@nh.ind.br</a></p>
+                        <p><a href="tel:+551934512822"><i class="fas fa-phone"></i> +55 (19) 3451-2822</a></p>
                     </div>
-                    <a href="../../contatos.html" class="btn" style="margin-top:24px;">
-                        <i class="fas fa-paper-plane"></i> Solicitar Orçamento
-                    </a>
+                    <a href="../../contatos.html" class="btn" style="margin-top:24px;"><i
+                            class="fas fa-paper-plane"></i> Solicitar Orçamento</a>
                 </div>
             </div>
         </section>
 
 
-        <!-- ══════════════════════════════════════════
-             APLICAÇÕES
-        ══════════════════════════════════════════ -->
+        <!-- APLICAÇÕES -->
         <section class="applications-section">
             <div class="container">
                 <h2 class="section-title">Aplicações</h2>
-                <p style="text-align:center;color:var(--gray-500);font-size:.9rem;margin-top:12px;">
-                    Opera com mais de 50 materiais granulares de 0,5 a 25 mm
-                </p>
+                <p style="text-align:center;color:var(--gray-500);font-size:.9rem;margin-top:12px;">Opera com mais de 50
+                    materiais granulares de 0,5 a 25 mm</p>
                 <div class="applications-grid">
                     <div class="application-tag">Feijão</div>
                     <div class="application-tag">Arroz</div>
@@ -480,7 +470,6 @@
         </section>
 
 
-        <!-- RODAPÉ -->
         <footer class="site-footer">
             <div class="footer-main-content">
                 <div class="container">
@@ -496,19 +485,15 @@
                                 <a href="https://br.linkedin.com/company/industria-de-maquinas-agricolas-novo-horizonte"
                                     target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
                             </div>
-                            <div style="margin-top:15px;">
-                                <a href="../../politica_de_privacidade.html"
-                                    style="color:#f0f0f0;font-size:.9em;">Política de Privacidade</a>
-                            </div>
+                            <div style="margin-top:15px;"><a href="../../politica_de_privacidade.html"
+                                    style="color:#f0f0f0;font-size:.9em;">Política de Privacidade</a></div>
                         </div>
                         <div class="footer-column">
                             <h5>Contato</h5>
-                            <p><i class="fas fa-map-marker-alt"></i>
-                                <a href="https://maps.google.com/?q=Rua+Dorival+Faveri,+214,+Limeira-SP" target="_blank"
-                                    style="color:#f0f0f0;">
-                                    Rua Dorival Faveri, 214<br>Jd. do Lago, Limeira-SP<br>CEP: 13481-604
-                                </a>
-                            </p>
+                            <p><i class="fas fa-map-marker-alt"></i> <a
+                                    href="https://maps.google.com/?q=Rua+Dorival+Faveri,+214,+Limeira-SP"
+                                    target="_blank" style="color:#f0f0f0;">Rua Dorival Faveri, 214<br>Jd. do Lago,
+                                    Limeira-SP<br>CEP: 13481-604</a></p>
                             <p><i class="fas fa-phone"></i> <a href="tel:+551934512822" style="color:#f0f0f0;">+55 (19)
                                     3451-2822</a></p>
                             <p><i class="fas fa-envelope"></i> <a href="mailto:vendas@nh.ind.br"
@@ -520,6 +505,7 @@
                                 <li><a href="../../index.html">Início</a></li>
                                 <li><a href="../../sobre.html">Sobre Nós</a></li>
                                 <li><a href="../../beneficiamento.html">Beneficiamento</a></li>
+                                <li><a href="../../empacotamento.html">Empacotamento</a></li>
                                 <li><a href="../../Reposicao/frontend/index.html">Catálogo de Peças</a></li>
                             </ul>
                         </div>
@@ -529,10 +515,10 @@
             <div class="financiadores-section">
                 <div class="container">
                     <div class="financiadores-logos">
-                        <img src="../../Imgs/creds/pagamento-1.png" alt="Caixa">
-                        <img src="../../Imgs/creds/pagamento-2.png" alt="BNDES">
-                        <img src="../../Imgs/creds/pagamento-3.png" alt="Cartão BNDES">
-                        <img src="../../Imgs/creds/pagamento-4.png" alt="Pronager">
+                        <img src="../../Imgs/creds/pagamento-1.png" alt="Caixa"><img
+                            src="../../Imgs/creds/pagamento-2.png" alt="BNDES"><img
+                            src="../../Imgs/creds/pagamento-3.png" alt="Cartão BNDES"><img
+                            src="../../Imgs/creds/pagamento-4.png" alt="Pronager">
                     </div>
                 </div>
             </div>
@@ -543,133 +529,46 @@
                 </div>
             </div>
         </footer>
+    </div>
 
-    </div><!-- /main-content-wrapper -->
-
-
-    <!-- SCRIPTS -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
-
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('currentYear').textContent = new Date().getFullYear();
 
-            // ── TABS ────────────────────────────────────────────
-            const tabs = document.querySelectorAll('.tab');
-            const contents = document.querySelectorAll('.tab-content');
-
-            tabs.forEach(tab => {
+            document.querySelectorAll('.tab').forEach(tab => {
                 tab.addEventListener('click', () => {
-                    tabs.forEach(t => t.classList.remove('active'));
-                    contents.forEach(c => c.classList.remove('active'));
+                    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
                     tab.classList.add('active');
                     document.getElementById(tab.dataset.tab).classList.add('active');
                 });
             });
 
-            // ── GALERIA + MODAL ──────────────────────────────────
-            const galleryItems = document.querySelectorAll('.gallery-item[data-img]');
-            const modal = document.getElementById('imageModal');
-            const modalImg = document.getElementById('modalImage');
+            const ALL_IMAGES = [
+                { src: '../../Imgs/maquinas-produtos/Separacao/MG1.png', alt: 'MGNH Vista Frontal' },
+                { src: '../../Imgs/maquinas-produtos/Separacao/MG4.png', alt: 'MGNH Vista Lateral' },
+                { src: '../../Imgs/maquinas-produtos/Separacao/MG2.png', alt: 'MGNH Detalhe' },
+                { src: '../../Imgs/maquinas-produtos/Separacao/MG3.png', alt: 'MGNH Em operação' },
+            ];
 
-            let currentIdx = 0;
-            const imgList = Array.from(galleryItems).map(i => i.dataset.img);
-
-            function openModal(idx) {
-                currentIdx = idx;
-                modalImg.src = imgList[currentIdx];
-                modal.classList.add('active');
-                document.body.style.overflow = 'hidden';
-            }
-
-            function closeModal() {
-                modal.classList.remove('active');
-                document.body.style.overflow = '';
-            }
-
-            galleryItems.forEach((item, idx) => item.addEventListener('click', () => openModal(idx)));
+            const modal = document.getElementById('imageModal'), modalImg = document.getElementById('modalImage'), thumbs = document.getElementById('modalThumbs');
+            let cur = 0;
+            function buildThumbs() { thumbs.innerHTML = ''; ALL_IMAGES.forEach((img, i) => { const t = document.createElement('img'); t.src = img.src; t.alt = img.alt; t.className = 'modal-thumb' + (i === 0 ? ' active' : ''); t.loading = 'lazy'; t.addEventListener('click', () => goTo(i)); thumbs.appendChild(t); }); }
+            function goTo(idx) { cur = (idx + ALL_IMAGES.length) % ALL_IMAGES.length; modalImg.src = ALL_IMAGES[cur].src; modalImg.alt = ALL_IMAGES[cur].alt; document.querySelectorAll('.modal-thumb').forEach((t, i) => t.classList.toggle('active', i === cur)); }
+            function openModal(idx) { buildThumbs(); goTo(idx); modal.classList.add('active'); document.body.style.overflow = 'hidden'; }
+            function closeModal() { modal.classList.remove('active'); document.body.style.overflow = ''; }
+            document.querySelectorAll('.gallery-item[data-img]').forEach(item => { item.addEventListener('click', () => { const ri = ALL_IMAGES.findIndex(img => img.src === item.dataset.img); openModal(ri >= 0 ? ri : 0); }); });
             document.getElementById('modalClose').addEventListener('click', closeModal);
-            document.getElementById('modalPrev').addEventListener('click', () => {
-                currentIdx = (currentIdx - 1 + imgList.length) % imgList.length;
-                modalImg.src = imgList[currentIdx];
-            });
-            document.getElementById('modalNext').addEventListener('click', () => {
-                currentIdx = (currentIdx + 1) % imgList.length;
-                modalImg.src = imgList[currentIdx];
-            });
+            document.getElementById('modalPrev').addEventListener('click', () => goTo(cur - 1));
+            document.getElementById('modalNext').addEventListener('click', () => goTo(cur + 1));
             modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
-            document.addEventListener('keydown', e => {
-                if (!modal.classList.contains('active')) return;
-                if (e.key === 'Escape') closeModal();
-                if (e.key === 'ArrowLeft') document.getElementById('modalPrev').click();
-                if (e.key === 'ArrowRight') document.getElementById('modalNext').click();
-            });
+            document.addEventListener('keydown', e => { if (!modal.classList.contains('active')) return; if (e.key === 'Escape') closeModal(); if (e.key === 'ArrowLeft') goTo(cur - 1); if (e.key === 'ArrowRight') goTo(cur + 1); });
 
-            // ── DRAG SCROLL ──────────────────────────────────────
-            document.querySelectorAll('.dosadores-grid, .package-grid').forEach(grid => {
-                let isDown = false, startX, scrollLeft;
-                grid.addEventListener('mousedown', e => {
-                    isDown = true; grid.classList.add('dragging');
-                    startX = e.pageX - grid.offsetLeft;
-                    scrollLeft = grid.scrollLeft;
-                });
-                document.addEventListener('mouseup', () => { isDown = false; grid.classList.remove('dragging'); });
-                grid.addEventListener('mousemove', e => {
-                    if (!isDown) return; e.preventDefault();
-                    const x = e.pageX - grid.offsetLeft;
-                    grid.scrollLeft = scrollLeft - (x - startX);
-                });
-            });
-
-            // ── CARROSSEL DOS FEATURE CARDS (mobile) ─────────────
-            const featureCards = document.querySelector('.feature-cards');
-            const dots = document.querySelectorAll('.carousel-indicators .dot');
-            if (featureCards && dots.length) {
-                featureCards.addEventListener('scroll', () => {
-                    const cardW = featureCards.firstElementChild?.offsetWidth || 1;
-                    const idx = Math.round(featureCards.scrollLeft / cardW);
-                    dots.forEach((d, i) => d.classList.toggle('active', i === idx));
-                }, { passive: true });
-
-                dots.forEach((dot, i) => {
-                    dot.addEventListener('click', () => {
-                        const cardW = featureCards.firstElementChild?.offsetWidth || 1;
-                        featureCards.scrollTo({ left: i * cardW, behavior: 'smooth' });
-                    });
-                });
-            }
-
-            // ── VIEWER 3D (sob demanda) ──────────────────────────
-            const btnViewer = document.getElementById('start-viewer-btn');
-            if (btnViewer) {
-                btnViewer.addEventListener('click', () => {
-                    const scripts = [
-                        'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',
-                        'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/STLLoader.js',
-                        'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js',
-                        '../3d/stl-viewer.js'
-                    ];
-
-                    (async function loadScripts() {
-                        for (const src of scripts) {
-                            await new Promise((resolve, reject) => {
-                                const s = document.createElement('script');
-                                s.src = src; s.onload = resolve; s.onerror = reject;
-                                document.head.appendChild(s);
-                            });
-                        }
-                        const link = document.createElement('link');
-                        link.rel = 'stylesheet'; link.href = '../3d/stl-viewer.css';
-                        document.head.appendChild(link);
-
-                        new STLViewer('stl-container', { initialFile: '../3d/modelos-stl/mgnh.STL' });
-                        btnViewer.style.display = 'none';
-                    })();
-                });
-            }
+            const fc = document.querySelector('.feature-cards'), dots = document.querySelectorAll('.carousel-indicators .dot');
+            if (fc && dots.length) { fc.addEventListener('scroll', () => { const cw = fc.firstElementChild?.offsetWidth || 1; const idx = Math.round(fc.scrollLeft / cw); dots.forEach((d, i) => d.classList.toggle('active', i === idx)); }, { passive: true }); dots.forEach((dot, i) => { dot.addEventListener('click', () => { const cw = fc.firstElementChild?.offsetWidth || 1; fc.scrollTo({ left: i * cw, behavior: 'smooth' }); }); }); }
         });
     </script>
-
     <script src="../../menu/sidebar.js"></script>
 </body>
 

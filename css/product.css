@@ -808,6 +808,7 @@ button {
     padding: 8px 0 20px;
     scrollbar-width: none;
     cursor: grab;
+    justify-content:center;
 }
 
 .package-grid::-webkit-scrollbar {
@@ -1111,4 +1112,64 @@ button {
     .showcase-section {
         padding: 40px 12px;
     }
+}
+
+/* ============================================================
+   PATCH product.css — adicionar ao final do arquivo existente
+   Correção: tabelas com thead de duas linhas (rowspan + colspan)
+   usadas em SMNH, TCNH, TTNH, ELNH e outras.
+   ============================================================ */
+
+/* Cabeçalho de tabela com rowspan/colspan:
+   as células do segundo <tr> dentro de <thead>
+   precisam do mesmo fundo escuro do cabeçalho principal */
+.specs-table thead th {
+    background: var(--dark);
+    color: var(--white);
+    font-family: var(--font-head);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 13px 16px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    vertical-align: middle;
+}
+
+/* Linha separadora sutil entre as duas linhas do cabeçalho */
+.specs-table thead tr:nth-child(2) th {
+    background: #2e2e2e;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Células com rowspan ficam centralizadas verticalmente */
+.specs-table th[rowspan] {
+    vertical-align: middle;
+}
+
+/* Células com colspan recebem borda inferior para separar
+   visualmente o grupo do subgrupo */
+.specs-table th[colspan] {
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Tbody: primeira coluna (modelo/ID) pode ser negrito */
+.specs-table tbody td:first-child {
+    font-weight: 600;
+    color: var(--gray-700);
+    font-size: 0.82rem;
+}
+
+/* Garantir que tbody alterne corretamente
+   mesmo com thead de 2 linhas */
+.specs-table tbody tr:nth-child(even) td {
+    background: var(--gray-100);
+}
+
+.specs-table tbody tr:hover td {
+    background: rgba(213, 32, 41, 0.05);
 }

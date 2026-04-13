@@ -2,16 +2,24 @@
 <html lang="pt-br">
 
 <head>
-	<title>EVANHe – Empacotadeira Elétrica | Novo Horizonte</title>
+	<title>EVANHe – Empacotadeira Volumétrica Elétrica | Novo Horizonte</title>
 	<meta charset="utf-8">
 	<meta content="IE=edge" http-equiv="X-UA-Compatible">
 	<meta content="width=device-width, initial-scale=1.0" name="viewport">
 	<meta name="description"
-		content="EVANHe – Empacotadeira volumétrica elétrica da Novo Horizonte. Até 58 pacotes/min, sem compressor, 100% nacional.">
+		content="EVANHe – Empacotadeira volumétrica elétrica da Novo Horizonte. Até 58 pacotes/min sem compressor, 100% elétrica e nacional. Zero dependência pneumática.">
 	<meta name="keywords"
-		content="empacotadeira elétrica, EVANHe, evanh, novo horizonte, máquinas agrícolas, empacotamento grãos">
+		content="EVANHe, empacotadeira elétrica, empacotamento grãos, novo horizonte, máquinas agrícolas, feijão arroz açúcar, Limeira SP">
 	<meta name="robots" content="index, follow">
 	<meta name="author" content="Novo Horizonte">
+	<meta property="og:title" content="EVANHe – Empacotadeira Volumétrica Elétrica | Novo Horizonte">
+	<meta property="og:description"
+		content="EVANHe – Empacotadeira volumétrica elétrica da Novo Horizonte. Até 58 pacotes/min sem compressor, 100% elétrica e nacional.">
+	<meta property="og:type" content="product">
+	<meta property="og:url" content="https://nh.ind.br/maq/evanh/evanh.html">
+	<meta name="geo.position" content="-22.604102; -47.422662">
+	<meta name="geo.placename" content="Limeira-SP">
+	<meta name="geo.region" content="SP-BR">
 
 	<link href="../../Imgs/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png">
 	<link href="../../Imgs/favicon-16x16.png" rel="icon" sizes="16x16" type="image/png">
@@ -23,34 +31,36 @@
 		href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@300;400;500;600&display=swap"
 		rel="stylesheet">
 
-	<!-- Font Awesome -->
+	<!-- Font Awesome 6 -->
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-	<!-- Bootstrap -->
+	<!-- Bootstrap 5 -->
 	<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
 
-	<!-- CSS do site -->
+	<!-- CSS do site (menu lateral + rodapé) -->
 	<link rel="stylesheet" href="../../menu/sidebar.css">
 	<link rel="stylesheet" href="../../footer-rodape/footer.css">
-	<link rel="stylesheet" href="../../css/whatsapp-flutuante.css">
 
-	<!-- CSS compartilhado de produto -->
+	<!-- CSS compartilhado de produto (design system) -->
 	<link rel="stylesheet" href="../../css/product.css">
 
+	<!-- WhatsApp flutuante -->
+	<link rel="stylesheet" href="../../css/whatsapp-flutuante.css">
+	<script defer src="../../scripts/whatsapp-flutuante.js"></script>
+
 	<style>
-		/* Hero específico desta máquina */
+		/* Hero específico */
 		.hero {
-			background-image:
-				url('../../Imgs/maquinas-produtos/Empacotadeira/EVA10001.png');
+			background-image: url('../../Imgs/maquinas-produtos/Empacotadeira/EVA10001.png');
 		}
 
-		/* Badge "NOVO" no hero */
+		/* Badge NOVO */
 		.badge-novo {
 			display: inline-block;
 			background: var(--red);
 			color: var(--white);
 			font-family: var(--font-head);
-			font-size: 1.1rem;
+			font-size: 1rem;
 			font-weight: 900;
 			letter-spacing: 3px;
 			text-transform: uppercase;
@@ -61,8 +71,6 @@
 			animation: pulse-badge 2s ease infinite;
 		}
 
-		
-
 		@keyframes pulse-badge {
 
 			0%,
@@ -71,46 +79,63 @@
 			}
 
 			50% {
-				opacity: 0.7;
+				opacity: 0.65;
 			}
 		}
 
 		/* Comparativo elétrico vs pneumático */
 		.compare-strip {
 			background: var(--dark);
-			padding: 48px 0;
+			padding: 56px 0;
 			border-bottom: 3px solid var(--red);
 		}
 
+		.compare-headline {
+			text-align: center;
+			font-family: var(--font-head);
+			font-size: 1rem;
+			font-weight: 700;
+			color: var(--white);
+			letter-spacing: 2px;
+			text-transform: uppercase;
+			margin-bottom: 36px;
+			opacity: 0.85;
+		}
+
 		.compare-inner {
-			max-width: 900px;
+			max-width: 860px;
 			margin: 0 auto;
 			padding: 0 24px;
 			display: grid;
 			grid-template-columns: 1fr auto 1fr;
-			gap: 32px;
+			gap: 40px;
 			align-items: center;
 		}
 
 		.compare-side {
 			text-align: center;
+			padding: 32px 24px;
+			border-radius: var(--radius);
+			background: rgba(255, 255, 255, 0.04);
+			border: 1px solid rgba(255, 255, 255, 0.08);
 		}
 
 		.compare-label {
 			font-family: var(--font-head);
-			font-size: 0.7rem;
+			font-size: 0.68rem;
 			font-weight: 700;
 			letter-spacing: 3px;
 			text-transform: uppercase;
 			color: var(--gray-500);
-			margin-bottom: 8px;
+			margin-bottom: 12px;
 		}
 
 		.compare-value {
 			font-family: var(--font-head);
-			font-size: 3.2rem;
+			font-size: 4rem;
 			font-weight: 900;
 			line-height: 1;
+			margin-bottom: 10px;
 		}
 
 		.compare-value.bad {
@@ -124,34 +149,82 @@
 		.compare-desc {
 			font-size: 0.82rem;
 			color: var(--gray-500);
-			margin-top: 6px;
+			line-height: 1.5;
 		}
 
 		.compare-vs {
 			font-family: var(--font-head);
-			font-size: 1.8rem;
+			font-size: 2rem;
 			font-weight: 900;
 			color: var(--red);
+			text-align: center;
 		}
 
-		.compare-headline {
-			text-align: center;
-			font-family: var(--font-head);
-			font-size: 1.05rem;
-			font-weight: 700;
-			color: var(--white);
-			letter-spacing: 1px;
-			text-transform: uppercase;
-			margin-bottom: 32px;
+		@media (max-width: 600px) {
+			.compare-inner {
+				grid-template-columns: 1fr;
+				gap: 16px;
+			}
+
+			.compare-vs {
+				font-size: 1.4rem;
+			}
+		}
+
+		/* Sketchfab embed */
+		.sketchfab-embed-wrapper {
+			width: 100%;
+			aspect-ratio: 16 / 9;
+			background: #111;
+			border-radius: var(--radius);
+			overflow: hidden;
+		}
+
+		.sketchfab-embed-wrapper iframe {
+			width: 100%;
+			height: 100%;
+			border: none;
+			display: block;
+		}
+
+		/* Miniaturas no modal */
+		.modal-thumbnails {
+			position: absolute;
+			bottom: 16px;
+			left: 50%;
+			transform: translateX(-50%);
+			display: flex;
+			gap: 8px;
+			z-index: 2;
+		}
+
+		.modal-thumb {
+			width: 52px;
+			height: 52px;
+			border-radius: 6px;
+			object-fit: cover;
+			border: 2px solid transparent;
+			cursor: pointer;
+			opacity: 0.55;
+			transition: all 0.2s ease;
+		}
+
+		.modal-thumb.active {
+			border-color: var(--red);
+			opacity: 1;
+		}
+
+		.modal-thumb:hover {
+			opacity: 0.85;
 		}
 	</style>
-
-	<script defer src="../../scripts/whatsapp-flutuante.js"></script>
 </head>
 
 <body>
 
-	<!-- MENU LATERAL (mantido intacto) -->
+	<!-- ══════════════════════════════════════════
+         MENU LATERAL
+    ══════════════════════════════════════════ -->
 	<button class="sidebar-toggle" onclick="toggleSidebar()" aria-label="Abrir menu lateral">
 		<img src="../../Imgs/favicon-32x32.png" alt="Logo Min">
 	</button>
@@ -235,7 +308,6 @@
 				</a>
 			</div>
 
-			<!-- Feature cards na base do hero -->
 			<div class="feature-cards">
 				<div class="feature-card">
 					<h3>Eficiência Energética</h3>
@@ -275,7 +347,7 @@
 					<div class="compare-side">
 						<div class="compare-label">Custo — sistema pneumático</div>
 						<div class="compare-value bad">8×</div>
-						<div class="compare-desc">mais caro para gerar 1 HP de força</div>
+						<div class="compare-desc">mais caro para gerar 1 HP de força útil</div>
 					</div>
 					<div class="compare-vs">VS</div>
 					<div class="compare-side">
@@ -297,11 +369,10 @@
 				<!-- Modelo 3D -->
 				<div class="model-box">
 					<div class="model-title">Modelo 3D</div>
-					<div class="model-placeholder">
-						<div id="stl-container" class="stl-viewer-container"></div>
-						<button id="start-viewer-btn" class="btn">
-							<i class="fas fa-cube"></i> Carregar Modelo 3D
-						</button>
+					<div class="sketchfab-embed-wrapper"
+						style="display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:var(--gray-100);border-radius:var(--radius);aspect-ratio:16/9;">
+						<i class="fas fa-cube" style="font-size:2.5rem;color:var(--gray-300);"></i>
+						<p style="font-size:.82rem;color:var(--gray-500);">Modelo 3D em breve</p>
 					</div>
 				</div>
 
@@ -311,23 +382,20 @@
 					<div class="gallery-box">
 						<div class="gallery-item" data-img="../../Imgs/maquinas-produtos/Empacotadeira/EVA10001.png">
 							<img src="../../Imgs/maquinas-produtos/Empacotadeira/EVA10001.png"
-								alt="EVANHe Vista Frontal">
+								alt="EVANHe Vista Frontal" loading="lazy">
 						</div>
 						<div class="gallery-item" data-img="../../Imgs/maquinas-produtos/Empacotadeira/EVA10002.png">
 							<img src="../../Imgs/maquinas-produtos/Empacotadeira/EVA10002.png"
-								alt="EVANHe Vista Lateral">
+								alt="EVANHe Vista Lateral" loading="lazy">
 						</div>
 					</div>
-					<button id="ver-mais-galeria"
-						style="display:none;margin-top:8px;width:100%;padding:6px;background:var(--gray-100);color:var(--gray-700);font-size:0.8rem;border:1px solid var(--gray-300);border-radius:6px;cursor:pointer;">
-						Ver mais fotos
-					</button>
 
 					<div class="video-box">
 						<div class="model-title" style="margin-top:20px;">Vídeo</div>
 						<div class="video-placeholder">
 							<video src="/Imgs/video/enf.mp4" controls preload="none"
-								poster="../../Imgs/maquinas-produtos/Empacotadeira/EVA10001.png"></video>
+								poster="../../Imgs/maquinas-produtos/Empacotadeira/EVA10001.png">
+							</video>
 						</div>
 					</div>
 				</div>
@@ -340,6 +408,7 @@
 				<button class="nav-btn prev-btn" id="modalPrev" aria-label="Anterior">&#10094;</button>
 				<img class="modal-content" id="modalImage" alt="Imagem ampliada">
 				<button class="nav-btn next-btn" id="modalNext" aria-label="Próximo">&#10095;</button>
+				<div class="modal-thumbnails" id="modalThumbs"></div>
 			</div>
 		</section>
 
@@ -355,7 +424,7 @@
 					<div class="tab" data-tab="tab3">Pedidos</div>
 				</div>
 
-				<!-- Características -->
+				<!-- TAB 1: Especificações técnicas -->
 				<div class="tab-content active" id="tab1">
 					<h2>Características Técnicas</h2>
 					<div class="specs-table-wrapper">
@@ -369,31 +438,31 @@
 							<tr>
 								<td>Altura máx. do pacote</td>
 								<td>280 mm</td>
-								<td>320 mm</td>
+								<td>A confirmar</td>
 								<td>A confirmar</td>
 							</tr>
 							<tr>
 								<td>Largura máx. do filme aberto</td>
 								<td>390 mm</td>
-								<td>480 mm</td>
+								<td>A confirmar</td>
 								<td>A confirmar</td>
 							</tr>
 							<tr>
 								<td>Largura da mordaça</td>
 								<td>180 mm</td>
-								<td>220 mm</td>
+								<td>A confirmar</td>
 								<td>A confirmar</td>
 							</tr>
 							<tr>
 								<td>Abertura da mordaça</td>
 								<td>200 mm</td>
-								<td>200 mm</td>
+								<td>A confirmar</td>
 								<td>A confirmar</td>
 							</tr>
 							<tr>
 								<td>Produção máxima</td>
 								<td>58 ppm</td>
-								<td>55 ppm</td>
+								<td>A confirmar</td>
 								<td>A confirmar</td>
 							</tr>
 						</table>
@@ -413,21 +482,21 @@
 								<td>A</td>
 								<td>Largura total</td>
 								<td>1225 mm</td>
-								<td>1225 mm</td>
+								<td>A confirmar</td>
 								<td>A confirmar</td>
 							</tr>
 							<tr>
 								<td>B</td>
 								<td>Profundidade total</td>
 								<td>1900 mm</td>
-								<td>1900 mm</td>
+								<td>A confirmar</td>
 								<td>A confirmar</td>
 							</tr>
 							<tr>
 								<td>C</td>
 								<td>Altura total</td>
 								<td>1590 mm</td>
-								<td>1690 mm</td>
+								<td>A confirmar</td>
 								<td>A confirmar</td>
 							</tr>
 						</table>
@@ -436,10 +505,10 @@
 					</p>
 
 					<img src="../../Imgs/maquinas-produtos/Empacotadeira/dimensoes.png" alt="Dimensões EVANHe"
-						class="dimensoes-img">
+						class="dimensoes-img" loading="lazy">
 				</div>
 
-				<!-- Downloads -->
+				<!-- TAB 2: Downloads -->
 				<div class="tab-content" id="tab2">
 					<h2>Downloads Disponíveis</h2>
 					<ul>
@@ -451,20 +520,15 @@
 					</ul>
 				</div>
 
-				<!-- Pedidos -->
+				<!-- TAB 3: Pedidos -->
 				<div class="tab-content" id="tab3">
 					<h2>Faça seu Pedido</h2>
 					<p style="margin-bottom:16px;color:var(--gray-500);font-size:.9rem;">
 						Entre em contato com nossa equipe comercial para solicitar um orçamento personalizado.
 					</p>
 					<div class="contact-info">
-						<p><a href="/cdn-cgi/l/email-protection#6214070c060311220c0a4c0b0c064c0010">
-								<i class="fas fa-envelope"></i> <span class="__cf_email__"
-									data-cfemail="bccad9d2d8ddcffcd2d492d5d2d892dece">[email&#160;protected]</span>
-							</a></p>
-						<p><a href="tel:+551934512822">
-								<i class="fas fa-phone"></i> +55 (19) 3451-2822
-							</a></p>
+						<p><a href="mailto:vendas@nh.ind.br"><i class="fas fa-envelope"></i> vendas@nh.ind.br</a></p>
+						<p><a href="tel:+551934512822"><i class="fas fa-phone"></i> +55 (19) 3451-2822</a></p>
 					</div>
 					<a href="../../contatos.html" class="btn" style="margin-top:24px;">
 						<i class="fas fa-paper-plane"></i> Solicitar Orçamento
@@ -483,7 +547,8 @@
 				<div class="package-grid">
 					<div class="package-item">
 						<div class="package-image">
-							<img src="../../Imgs/maquinas-produtos/Empacotadeira/fardo1.png" alt="Pacote Almofada">
+							<img src="../../Imgs/maquinas-produtos/Empacotadeira/fardo1.png" alt="Pacote Almofada"
+								loading="lazy">
 						</div>
 						<div class="package-content">
 							<h3>Almofada</h3>
@@ -493,7 +558,8 @@
 					</div>
 					<div class="package-item">
 						<div class="package-image">
-							<img src="../../Imgs/maquinas-produtos/Empacotadeira/fardo3.png" alt="Pacote Sanfonado">
+							<img src="../../Imgs/maquinas-produtos/Empacotadeira/fardo3.png" alt="Pacote Sanfonado"
+								loading="lazy">
 						</div>
 						<div class="package-content">
 							<h3>Sanfonada</h3>
@@ -502,7 +568,8 @@
 					</div>
 					<div class="package-item">
 						<div class="package-image">
-							<img src="../../Imgs/maquinas-produtos/Empacotadeira/fardo4.png" alt="Pacote Fundo Chato">
+							<img src="../../Imgs/maquinas-produtos/Empacotadeira/fardo4.png" alt="Pacote Fundo Chato"
+								loading="lazy">
 						</div>
 						<div class="package-content">
 							<h3>Fundo Chato</h3>
@@ -524,7 +591,7 @@
 					<div class="dosador-item">
 						<div class="dosador-image">
 							<img src="../../Imgs/maquinas-produtos/Empacotadeira/dosador/farinha.png"
-								alt="Dosador Açúcar/Farinha">
+								alt="Dosador Açúcar/Farinha" loading="lazy">
 						</div>
 						<div class="dosador-content">
 							<h3>Disco – Açúcar/Farinha</h3>
@@ -533,7 +600,8 @@
 					</div>
 					<div class="dosador-item">
 						<div class="dosador-image">
-							<img src="../../Imgs/maquinas-produtos/Empacotadeira/dosador/Fubá.png" alt="Dosador Fubá">
+							<img src="../../Imgs/maquinas-produtos/Empacotadeira/dosador/Fubá.png" alt="Dosador Fubá"
+								loading="lazy">
 						</div>
 						<div class="dosador-content">
 							<h3>Disco – Fubá</h3>
@@ -543,7 +611,7 @@
 					<div class="dosador-item">
 						<div class="dosador-image">
 							<img src="../../Imgs/maquinas-produtos/Empacotadeira/dosador/gaveta.png"
-								alt="Dosador Gaveta">
+								alt="Dosador Gaveta" loading="lazy">
 						</div>
 						<div class="dosador-content">
 							<h3>Gaveta – Granulados</h3>
@@ -565,7 +633,7 @@
 					<div class="dosador-item">
 						<div class="dosador-image">
 							<img src="../../Imgs/maquinas-produtos/Empacotadeira/datador/datador tto.png"
-								alt="Datador TTO">
+								alt="Datador TTO" loading="lazy">
 						</div>
 						<div class="dosador-content">
 							<h3>Datador TTO</h3>
@@ -579,7 +647,7 @@
 					<div class="dosador-item">
 						<div class="dosador-image">
 							<img src="../../Imgs/maquinas-produtos/Empacotadeira/barra anti estatica.png"
-								alt="Fonte Anti-Estática">
+								alt="Fonte Anti-Estática" loading="lazy">
 						</div>
 						<div class="dosador-content">
 							<h3>Fonte Anti-Estática</h3>
@@ -588,7 +656,7 @@
 					</div>
 					<div class="dosador-item">
 						<div class="dosador-image">
-							<img src="../../Imgs/modelo de esteira/layout.png" alt="Esteira Extra">
+							<img src="../../Imgs/modelo de esteira/layout.png" alt="Esteira Extra" loading="lazy">
 						</div>
 						<div class="dosador-content">
 							<h3>Esteira Extra</h3>
@@ -600,7 +668,9 @@
 		</section>
 
 
-		<!-- RODAPÉ -->
+		<!-- ══════════════════════════════════════════
+             RODAPÉ
+        ══════════════════════════════════════════ -->
 		<footer class="site-footer">
 			<div class="footer-main-content">
 				<div class="container">
@@ -624,19 +694,22 @@
 						<div class="footer-column">
 							<h5>Contato</h5>
 							<p><i class="fas fa-map-marker-alt"></i>
-								<a href="https://maps.google.com/?q=Rua+Dorival+Faveri,+214,+Limeira-SP" target="_blank" style="color:#f0f0f0;">
+								<a href="https://maps.google.com/?q=Rua+Dorival+Faveri,+214,+Limeira-SP" target="_blank"
+									style="color:#f0f0f0;">
 									Rua Dorival Faveri, 214<br>Jd. do Lago, Limeira-SP<br>CEP: 13481-604
 								</a>
 							</p>
 							<p><i class="fas fa-phone"></i> <a href="tel:+551934512822" style="color:#f0f0f0;">+55 (19)
 									3451-2822</a></p>
-							<p><i class="fas fa-envelope"></i> <a href="mailto:vendas@nh.ind.br" style="color:#f0f0f0;">vendas@nh.ind.br</a></p>
+							<p><i class="fas fa-envelope"></i> <a href="mailto:vendas@nh.ind.br"
+									style="color:#f0f0f0;">vendas@nh.ind.br</a></p>
 						</div>
 						<div class="footer-column">
 							<h5>Links Úteis</h5>
 							<ul class="footer-links">
 								<li><a href="../../index.html">Início</a></li>
 								<li><a href="../../sobre.html">Sobre Nós</a></li>
+								<li><a href="../../beneficiamento.html">Beneficiamento</a></li>
 								<li><a href="../../empacotamento.html">Empacotamento</a></li>
 								<li><a href="../../Reposicao/frontend/index.html">Catálogo de Peças</a></li>
 							</ul>
@@ -670,35 +743,58 @@
     ══════════════════════════════════════════ -->
 	<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
 
-	<!-- Three.js para viewer 3D (carregado sob demanda) -->
 	<script>
 		document.addEventListener('DOMContentLoaded', () => {
+
+			// ── ANO NO RODAPÉ ──────────────────────────────────────
 			document.getElementById('currentYear').textContent = new Date().getFullYear();
 
-			// ── TABS ────────────────────────────────────────────
-			const tabs = document.querySelectorAll('.tab');
-			const contents = document.querySelectorAll('.tab-content');
-
-			tabs.forEach(tab => {
+			// ── TABS ───────────────────────────────────────────────
+			document.querySelectorAll('.tab').forEach(tab => {
 				tab.addEventListener('click', () => {
-					tabs.forEach(t => t.classList.remove('active'));
-					contents.forEach(c => c.classList.remove('active'));
+					document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+					document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
 					tab.classList.add('active');
 					document.getElementById(tab.dataset.tab).classList.add('active');
 				});
 			});
 
-			// ── GALERIA + MODAL ──────────────────────────────────
-			const galleryItems = document.querySelectorAll('.gallery-item[data-img]');
+			// ── GALERIA + MODAL ────────────────────────────────────
+			const ALL_IMAGES = [
+				{ src: '../../Imgs/maquinas-produtos/Empacotadeira/EVA10001.png', alt: 'EVANHe Vista Frontal' },
+				{ src: '../../Imgs/maquinas-produtos/Empacotadeira/EVA10002.png', alt: 'EVANHe Vista Lateral' },
+			];
+
 			const modal = document.getElementById('imageModal');
 			const modalImg = document.getElementById('modalImage');
-
+			const thumbs = document.getElementById('modalThumbs');
 			let currentIdx = 0;
-			const imgList = Array.from(galleryItems).map(i => i.dataset.img);
+
+			function buildThumbs() {
+				thumbs.innerHTML = '';
+				ALL_IMAGES.forEach((img, i) => {
+					const t = document.createElement('img');
+					t.src = img.src;
+					t.alt = img.alt;
+					t.className = 'modal-thumb' + (i === 0 ? ' active' : '');
+					t.loading = 'lazy';
+					t.addEventListener('click', () => goTo(i));
+					thumbs.appendChild(t);
+				});
+			}
+
+			function goTo(idx) {
+				currentIdx = (idx + ALL_IMAGES.length) % ALL_IMAGES.length;
+				modalImg.src = ALL_IMAGES[currentIdx].src;
+				modalImg.alt = ALL_IMAGES[currentIdx].alt;
+				document.querySelectorAll('.modal-thumb').forEach((t, i) => {
+					t.classList.toggle('active', i === currentIdx);
+				});
+			}
 
 			function openModal(idx) {
-				currentIdx = idx;
-				modalImg.src = imgList[currentIdx];
+				buildThumbs();
+				goTo(idx);
 				modal.classList.add('active');
 				document.body.style.overflow = 'hidden';
 			}
@@ -708,47 +804,54 @@
 				document.body.style.overflow = '';
 			}
 
-			galleryItems.forEach((item, idx) => {
-				item.addEventListener('click', () => openModal(idx));
+			document.querySelectorAll('.gallery-item[data-img]').forEach((item) => {
+				item.addEventListener('click', () => {
+					const src = item.dataset.img;
+					const realIdx = ALL_IMAGES.findIndex(img => img.src === src);
+					openModal(realIdx >= 0 ? realIdx : 0);
+				});
 			});
 
 			document.getElementById('modalClose').addEventListener('click', closeModal);
-			document.getElementById('modalPrev').addEventListener('click', () => {
-				currentIdx = (currentIdx - 1 + imgList.length) % imgList.length;
-				modalImg.src = imgList[currentIdx];
-			});
-			document.getElementById('modalNext').addEventListener('click', () => {
-				currentIdx = (currentIdx + 1) % imgList.length;
-				modalImg.src = imgList[currentIdx];
-			});
-
+			document.getElementById('modalPrev').addEventListener('click', () => goTo(currentIdx - 1));
+			document.getElementById('modalNext').addEventListener('click', () => goTo(currentIdx + 1));
 			modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
 
 			document.addEventListener('keydown', e => {
 				if (!modal.classList.contains('active')) return;
 				if (e.key === 'Escape') closeModal();
-				if (e.key === 'ArrowLeft') document.getElementById('modalPrev').click();
-				if (e.key === 'ArrowRight') document.getElementById('modalNext').click();
+				if (e.key === 'ArrowLeft') goTo(currentIdx - 1);
+				if (e.key === 'ArrowRight') goTo(currentIdx + 1);
 			});
 
-			// ── DRAG SCROLL (dosadores + pacotes) ───────────────
+			// ── DRAG SCROLL (dosadores / pacotes) ─────────────────
 			document.querySelectorAll('.dosadores-grid, .package-grid').forEach(grid => {
 				let isDown = false, startX, scrollLeft;
 				grid.addEventListener('mousedown', e => {
-					isDown = true; grid.classList.add('dragging');
+					isDown = true;
+					grid.classList.add('dragging');
 					startX = e.pageX - grid.offsetLeft;
 					scrollLeft = grid.scrollLeft;
 				});
-				document.addEventListener('mouseup', () => { isDown = false; grid.classList.remove('dragging'); });
+				document.addEventListener('mouseup', () => {
+					isDown = false;
+					document.querySelectorAll('.dosadores-grid, .package-grid')
+						.forEach(g => g.classList.remove('dragging'));
+				});
 				grid.addEventListener('mousemove', e => {
 					if (!isDown) return;
 					e.preventDefault();
-					const x = e.pageX - grid.offsetLeft;
-					grid.scrollLeft = scrollLeft - (x - startX);
+					grid.scrollLeft = scrollLeft - (e.pageX - grid.offsetLeft - startX);
 				});
+				let touchX = 0;
+				grid.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+				grid.addEventListener('touchend', e => {
+					const diff = touchX - e.changedTouches[0].clientX;
+					if (Math.abs(diff) > 40) grid.scrollLeft += diff;
+				}, { passive: true });
 			});
 
-			// ── CARROSSEL DOS FEATURE CARDS (mobile) ─────────────
+			// ── CARROSSEL DOS FEATURE CARDS (mobile) ──────────────
 			const featureCards = document.querySelector('.feature-cards');
 			const dots = document.querySelectorAll('.carousel-indicators .dot');
 			if (featureCards && dots.length) {
@@ -766,65 +869,9 @@
 				});
 			}
 
-			// ── VIEWER 3D (carregado sob demanda) ───────────────
-			const btnViewer = document.getElementById('start-viewer-btn');
-			if (btnViewer) {
-				btnViewer.addEventListener('click', () => {
-					// Guard: evita carregar scripts duas vezes
-					if (window._stlViewerLoaded) return;
-					window._stlViewerLoaded = true;
-					btnViewer.disabled = true;
-					btnViewer.textContent = 'Carregando...';
-
-					// Carrega Three.js + todas as dependências necessárias
-					const scripts = [
-						'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',
-						'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/STLLoader.js',
-						'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js',
-						'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js',
-						'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js',
-						'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js',
-						'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js',
-						'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js',
-						'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js',
-						'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/OutlinePass.js',
-						'../3d/stl-viewer.js'
-					];
-
-					(async function loadScripts() {
-						try {
-							for (const src of scripts) {
-								await new Promise((resolve, reject) => {
-									const s = document.createElement('script');
-									s.src = src; s.onload = resolve; s.onerror = reject;
-									document.head.appendChild(s);
-								});
-							}
-							new STLViewer('stl-container', {
-								initialFile: '../../3d/modelos-stl/evae.STL'
-							});
-							btnViewer.style.display = 'none';
-						} catch (err) {
-							console.error('Erro ao carregar viewer 3D:', err);
-							btnViewer.disabled = false;
-							btnViewer.textContent = 'Tentar novamente';
-							window._stlViewerLoaded = false;
-						}
-					})();
-				});
-			}
-
-			const btnVerMais = document.getElementById('ver-mais-galeria');
-			if (btnVerMais) {
-				btnVerMais.addEventListener('click', () => {
-					document.querySelectorAll('.gallery-item.hidden')
-						.forEach(el => el.classList.remove('hidden'));
-					btnVerMais.remove();
-				});
-			}
-
 		});
 	</script>
+
 	<script src="../../menu/sidebar.js"></script>
 </body>
 
