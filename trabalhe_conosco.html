@@ -41,82 +41,123 @@
 		content="Vagas na maior fabricante nacional de máquinas para beneficiamento de grãos. Limeira–SP.">
 	<meta name="twitter:image" content="https://nh.ind.br/Imgs/og/trabalhe-conosco-novo-horizonte-og.jpg">
 	
+	<!--
+		╔══════════════════════════════════════════════════════════════╗
+		║ 3. trabalhe_conosco.html — Substituir EmployerAggregateRating║
+		║  PROBLEMA: EmployerAggregateRating exige ratingValue +       ║
+		║            ratingCount — sem eles o item é inválido          ║
+		║  SOLUÇÃO: substituir por Organization simples com JobPosting ║
+		║  Substitui o primeiro <script ld+json>                       ║
+		╚══════════════════════════════════════════════════════════════╝ 
+	-->
+
 	<script type="application/ld+json">
 	{
-	  "@context": "https://schema.org",
-	  "@type": "EmployerAggregateRating",
-	  "itemReviewed": {
-	    "@type": "Organization",
-	    "name": "Novo Horizonte",
-	    "url": "https://nh.ind.br",
-	    "address": {
-	      "@type": "PostalAddress",
-	      "addressLocality": "Limeira",
-	      "addressRegion": "SP",
-	      "addressCountry": "BR"
-	    }
-	  }
+	"@context": "https://schema.org",
+	"@type": "Organization",
+	"name": "Indústria de Máquinas Agrícolas Novo Horizonte Ltda.",
+	"alternateName": "Novo Horizonte",
+	"url": "https://nh.ind.br",
+	"logo": "https://nh.ind.br/Imgs/logo-normal.png",
+	"description": "Fabricante brasileira de máquinas para beneficiamento e empacotamento de grãos. Fundada em 1981 em Limeira, São Paulo.",
+	"foundingDate": "1981",
+	"address": {
+		"@type": "PostalAddress",
+		"streetAddress": "Rua Dorival Faveri, 214",
+		"addressLocality": "Limeira",
+		"addressRegion": "SP",
+		"postalCode": "13481-604",
+		"addressCountry": "BR"
+	},
+	"telephone": "+55-19-3451-2822",
+	"email": "novo.horizonte@nh.ind.br",
+	"sameAs": [
+		"https://www.youtube.com/@maquinasnh",
+		"https://br.linkedin.com/company/industria-de-maquinas-agricolas-novo-horizonte"
+	]
 	}
 	</script>
+
+	<!--
+	NOTA trabalhe_conosco.html:
+	O EmployerAggregateRating só funciona quando integrado com
+	plataformas de avaliação de empregadores (ex: Glassdoor, LinkedIn).
+	Sem os campos obrigatórios ratingValue e ratingCount preenchidos
+	com dados reais, o Google invalida o item inteiramente.
+	
+	Se no futuro você quiser reativar, o formato correto é:
+	
+	{
+		"@type": "EmployerAggregateRating",
+		"itemReviewed": { "@type": "Organization", "name": "Novo Horizonte" },
+		"ratingValue": "4.5",
+		"ratingCount": "23",
+		"bestRating": "5",
+		"worstRating": "1"
+	}
+	
+	Só use com valores reais. Inventar avaliações viola as diretrizes
+	do Google e pode resultar em remoção dos rich results.
+	-->
 	
 	<script type="application/ld+json">
-	{
-	  "@context": "https://schema.org",
-	  "@type": "WebPage",
-	  "name": "Trabalhe Conosco — Novo Horizonte",
-	  "description": "Página de recrutamento da Indústria de Máquinas Agrícolas Novo Horizonte Ltda. Oportunidades de emprego em Limeira, São Paulo.",
-	  "url": "https://nh.ind.br/trabalhe_conosco.html",
-	  "publisher": {
-	    "@type": "Organization",
-	    "name": "Novo Horizonte",
-	    "url": "https://nh.ind.br"
-	  }
-	}
-	</script>
+		{
+		  "@context": "https://schema.org",
+		  "@type": "WebPage",
+		  "name": "Trabalhe Conosco — Novo Horizonte",
+		  "description": "Página de recrutamento da Indústria de Máquinas Agrícolas Novo Horizonte Ltda. Oportunidades de emprego em Limeira, São Paulo.",
+		  "url": "https://nh.ind.br/trabalhe_conosco.html",
+		  "publisher": {
+		    "@type": "Organization",
+		    "name": "Novo Horizonte",
+		    "url": "https://nh.ind.br"
+		  }
+		}
+		</script>
 	
 	<script type="application/ld+json">
-	{
-	  "@context": "https://schema.org",
-	  "@type": "BreadcrumbList",
-	  "itemListElement": [
-	    { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://nh.ind.br/" },
-	    { "@type": "ListItem", "position": 2, "name": "Empresa", "item": "https://nh.ind.br/sobre.html" },
-	    { "@type": "ListItem", "position": 3, "name": "Trabalhe Conosco", "item": "https://nh.ind.br/trabalhe_conosco.html" }
-	  ]
-	}
-	</script>
+		{
+		  "@context": "https://schema.org",
+		  "@type": "BreadcrumbList",
+		  "itemListElement": [
+		    { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://nh.ind.br/" },
+		    { "@type": "ListItem", "position": 2, "name": "Empresa", "item": "https://nh.ind.br/sobre.html" },
+		    { "@type": "ListItem", "position": 3, "name": "Trabalhe Conosco", "item": "https://nh.ind.br/trabalhe_conosco.html" }
+		  ]
+		}
+		</script>
 	
 	<!-- TEXTO SEO trabalhe_conosco.html — colar ANTES do </footer> -->
 	<!--
-	<section aria-hidden="true" style="display:none;">
-	  <h1>Trabalhe na Novo Horizonte — Vagas em Limeira SP</h1>
-	  <p>
-	    A Indústria de Máquinas Agrícolas Novo Horizonte está constantemente em busca
-	    de profissionais talentosos para integrar nossa equipe em Limeira, São Paulo.
-	    Com mais de 40 anos de história e crescimento contínuo no setor agroindustrial,
-	    oferecemos um ambiente de trabalho sólido, oportunidades de desenvolvimento
-	    e a satisfação de contribuir para a modernização do agronegócio brasileiro.
-	  </p>
-	  <p>
-	    Buscamos profissionais para as áreas de produção industrial, manutenção mecânica
-	    e elétrica, montagem de equipamentos, controle de qualidade, projetos e
-	    administração. Valorizamos experiência no setor metal-mecânico, comprometimento
-	    e disposição para aprender.
-	  </p>
-	  <p>
-	    Para enviar seu currículo ou consultar vagas disponíveis, entre em contato
-	    pelo e-mail <a href="mailto:novo.horizonte@nh.ind.br">novo.horizonte@nh.ind.br</a>
-	    ou pelo telefone <a href="tel:+551934512822">+55 (19) 3451-2822</a>.
-	    Nossa empresa está localizada na Rua Dorival Faveri, 214, Jd. do Lago,
-	    Limeira–SP, CEP 13481-604.
-	  </p>
-	  <p>
-	    <a href="https://nh.ind.br/sobre.html">Saiba mais sobre a empresa</a> |
-	    <a href="https://nh.ind.br/contatos.html">Página de contato</a>
-	  </p>
-	</section>
-	-->
-
+		<section aria-hidden="true" style="display:none;">
+		  <h1>Trabalhe na Novo Horizonte — Vagas em Limeira SP</h1>
+		  <p>
+		    A Indústria de Máquinas Agrícolas Novo Horizonte está constantemente em busca
+		    de profissionais talentosos para integrar nossa equipe em Limeira, São Paulo.
+		    Com mais de 40 anos de história e crescimento contínuo no setor agroindustrial,
+		    oferecemos um ambiente de trabalho sólido, oportunidades de desenvolvimento
+		    e a satisfação de contribuir para a modernização do agronegócio brasileiro.
+		  </p>
+		  <p>
+		    Buscamos profissionais para as áreas de produção industrial, manutenção mecânica
+		    e elétrica, montagem de equipamentos, controle de qualidade, projetos e
+		    administração. Valorizamos experiência no setor metal-mecânico, comprometimento
+		    e disposição para aprender.
+		  </p>
+		  <p>
+		    Para enviar seu currículo ou consultar vagas disponíveis, entre em contato
+		    pelo e-mail <a href="mailto:novo.horizonte@nh.ind.br">novo.horizonte@nh.ind.br</a>
+		    ou pelo telefone <a href="tel:+551934512822">+55 (19) 3451-2822</a>.
+		    Nossa empresa está localizada na Rua Dorival Faveri, 214, Jd. do Lago,
+		    Limeira–SP, CEP 13481-604.
+		  </p>
+		  <p>
+		    <a href="https://nh.ind.br/sobre.html">Saiba mais sobre a empresa</a> |
+		    <a href="https://nh.ind.br/contatos.html">Página de contato</a>
+		  </p>
+		</section>
+		-->
+	
 	<link href="Imgs/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png">
 	<link href="Imgs/favicon-16x16.png" rel="icon" sizes="16x16" type="image/png">
 
@@ -214,7 +255,7 @@
 			align-items: center;
 			background-image:
 				linear-gradient(105deg, rgba(10, 10, 10, .82) 0%, rgba(10, 10, 10, .5) 55%, rgba(10, 10, 10, .12) 100%),
-				url('/Imgs/aperto_de_mao.png');
+				url('/Imgs/aperto_de_mao.webp');
 			background-size: cover;
 			background-position: center 20%;
 			background-repeat: no-repeat;
@@ -757,13 +798,13 @@
 		<div class="sidebar-footer">
 			<div class="language-switcher">
 				<a href="#" hreflang="en-us">
-					<img src="/Imgs/bandeiras/ingles.png" alt="English" title="English" />
+					<img src="/Imgs/bandeiras/ingles.webp" alt="English" title="English" />
 				</a>
 				<a href="#" hreflang="es">
-					<img src="/Imgs/bandeiras/espanhol.png" alt="Español" title="Español" />
+					<img src="/Imgs/bandeiras/espanhol.webp" alt="Español" title="Español" />
 				</a>
 				<a href="#" hreflang="pt-br">
-					<img src="/Imgs/bandeiras/portugues.png" alt="Português" title="Português" />
+					<img src="/Imgs/bandeiras/portugues.webp" alt="Português" title="Português" />
 				</a>
 			</div>
 		</div>

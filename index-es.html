@@ -58,6 +58,19 @@
         content="Proveedor brasileño líder de equipos agroindustriales para frijoles, arroz, maíz y cereales desde 1981.">
     <meta name="twitter:image" content="https://nh.ind.br/Imgs/og/novo-horizonte-maquinas-agricolas-og.jpg">
     
+    <!-- 
+    =======================================================
+    SCHEMA CORRIGIDO — index-es.html
+    =======================================================
+    INSTRUÇÃO: Substitua o PRIMEIRO bloco:
+      <script type="application/ld+json">
+      ...hasOfferCatalog com produtos sem offers...
+      </script>
+    
+    pelo bloco abaixo. O segundo <script> (WebSite) e o 
+    terceiro (Organization antigo) permanecem intactos.
+    =======================================================
+    -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -94,7 +107,11 @@
           "telephone": "+55-19-3451-2822",
           "contactType": "sales",
           "areaServed": "BR",
-          "availableLanguage": ["Portuguese", "English", "Spanish"]
+          "availableLanguage": [
+            "Portuguese",
+            "English",
+            "Spanish"
+          ]
         }
       ],
       "sameAs": [
@@ -103,14 +120,392 @@
       ],
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
-        "name": "Máquinas para Beneficiamento e Empacotamento de Grãos",
+        "name": "Maquinaria para Procesamiento y Envasado de Granos",
         "itemListElement": [
-          { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Mesa de gravedad MGNH" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Máquina de embalaje EVANHe" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Separador de piedras SPNH" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Elevador de cangilones ELNH" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Embaladora ENFNH" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Clasificador de columnas CCNH" } }
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Product",
+              "name": "Mesa de gravedad MGNH",
+              "image": "https://nh.ind.br/Imgs/og/mgnh-og.jpg",
+              "description": "Mesa de gravedad para separación de granos por densidad en el procesamiento de cereales.",
+              "brand": {
+                "@type": "Brand",
+                "name": "Novo Horizonte"
+              },
+              "offers": {
+                "@type": "Offer",
+                "priceCurrency": "BRL",
+                "price": "0",
+                "priceSpecification": {
+                  "@type": "UnitPriceSpecification",
+                  "priceCurrency": "BRL",
+                  "price": "0",
+                  "description": "Bajo consulta — solicite presupuesto en vendas@nh.ind.br"
+                },
+                
+                "availability": "https://schema.org/InStock",
+                "url": "https://nh.ind.br/maq/mgnh/mgnh.html",
+                "seller": {
+                  "@type": "Organization",
+                  "name": "Novo Horizonte",
+                  "url": "https://nh.ind.br"
+                },
+                "shippingDetails": {
+                  "@type": "OfferShippingDetails",
+                  "shippingRate": {
+                    "@type": "MonetaryAmount",
+                    "currency": "BRL",
+                    "value": "0"
+                  },
+                  "shippingDestination": {
+                    "@type": "DefinedRegion",
+                    "addressCountry": "BR"
+                  },
+                  "deliveryTime": {
+                    "@type": "ShippingDeliveryTime",
+                    "handlingTime": {
+                      "@type": "QuantitativeValue",
+                      "minValue": 15,
+                      "maxValue": 90,
+                      "unitCode": "DAY"
+                    },
+                    "transitTime": {
+                      "@type": "QuantitativeValue",
+                      "minValue": 1,
+                      "maxValue": 15,
+                      "unitCode": "DAY"
+                    }
+                  }
+                },
+                "hasMerchantReturnPolicy": {
+                  "@type": "MerchantReturnPolicy",
+                  "applicableCountry": "BR",
+                  "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"
+                }
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Product",
+              "name": "Máquina de embalaje EVANHe",
+              "image": "https://nh.ind.br/Imgs/og/evanhe-og.jpg",
+              "description": "Envasadora volumétrica eléctrica para frijol, arroz, azúcar y cereales. Hasta 58 paquetes/min sin compresor.",
+              "brand": {
+                "@type": "Brand",
+                "name": "Novo Horizonte"
+              },
+              "offers": {
+                "@type": "Offer",
+                "priceCurrency": "BRL",
+                "price": "0",
+                "priceSpecification": {
+                  "@type": "UnitPriceSpecification",
+                  "priceCurrency": "BRL",
+                  "price": "0",
+                  "description": "Bajo consulta — solicite presupuesto en vendas@nh.ind.br"
+                },
+                
+                "availability": "https://schema.org/InStock",
+                "url": "https://nh.ind.br/maq/evanh/evanh.html",
+                "seller": {
+                  "@type": "Organization",
+                  "name": "Novo Horizonte",
+                  "url": "https://nh.ind.br"
+                },
+                "shippingDetails": {
+                  "@type": "OfferShippingDetails",
+                  "shippingRate": {
+                    "@type": "MonetaryAmount",
+                    "currency": "BRL",
+                    "value": "0"
+                  },
+                  "shippingDestination": {
+                    "@type": "DefinedRegion",
+                    "addressCountry": "BR"
+                  },
+                  "deliveryTime": {
+                    "@type": "ShippingDeliveryTime",
+                    "handlingTime": {
+                      "@type": "QuantitativeValue",
+                      "minValue": 15,
+                      "maxValue": 90,
+                      "unitCode": "DAY"
+                    },
+                    "transitTime": {
+                      "@type": "QuantitativeValue",
+                      "minValue": 1,
+                      "maxValue": 15,
+                      "unitCode": "DAY"
+                    }
+                  }
+                },
+                "hasMerchantReturnPolicy": {
+                  "@type": "MerchantReturnPolicy",
+                  "applicableCountry": "BR",
+                  "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"
+                }
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Product",
+              "name": "Separador de piedras SPNH",
+              "image": "https://nh.ind.br/Imgs/og/spnh-og.jpg",
+              "description": "Separador de piedras e impurezas pesadas para procesamiento de frijol, arroz y maíz.",
+              "brand": {
+                "@type": "Brand",
+                "name": "Novo Horizonte"
+              },
+              "offers": {
+                "@type": "Offer",
+                "priceCurrency": "BRL",
+                "price": "0",
+                "priceSpecification": {
+                  "@type": "UnitPriceSpecification",
+                  "priceCurrency": "BRL",
+                  "price": "0",
+                  "description": "Bajo consulta — solicite presupuesto en vendas@nh.ind.br"
+                },
+                
+                "availability": "https://schema.org/InStock",
+                "url": "https://nh.ind.br/maq/spnh/spnh.html",
+                "seller": {
+                  "@type": "Organization",
+                  "name": "Novo Horizonte",
+                  "url": "https://nh.ind.br"
+                },
+                "shippingDetails": {
+                  "@type": "OfferShippingDetails",
+                  "shippingRate": {
+                    "@type": "MonetaryAmount",
+                    "currency": "BRL",
+                    "value": "0"
+                  },
+                  "shippingDestination": {
+                    "@type": "DefinedRegion",
+                    "addressCountry": "BR"
+                  },
+                  "deliveryTime": {
+                    "@type": "ShippingDeliveryTime",
+                    "handlingTime": {
+                      "@type": "QuantitativeValue",
+                      "minValue": 15,
+                      "maxValue": 90,
+                      "unitCode": "DAY"
+                    },
+                    "transitTime": {
+                      "@type": "QuantitativeValue",
+                      "minValue": 1,
+                      "maxValue": 15,
+                      "unitCode": "DAY"
+                    }
+                  }
+                },
+                "hasMerchantReturnPolicy": {
+                  "@type": "MerchantReturnPolicy",
+                  "applicableCountry": "BR",
+                  "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"
+                }
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Product",
+              "name": "Elevador de cangilones ELNH",
+              "image": "https://nh.ind.br/Imgs/og/elnh-og.jpg",
+              "description": "Elevador de cangilones para transporte vertical de granos. 60 a 350 sacos/h, hasta 20 metros.",
+              "brand": {
+                "@type": "Brand",
+                "name": "Novo Horizonte"
+              },
+              "offers": {
+                "@type": "Offer",
+                "priceCurrency": "BRL",
+                "price": "0",
+                "priceSpecification": {
+                  "@type": "UnitPriceSpecification",
+                  "priceCurrency": "BRL",
+                  "price": "0",
+                  "description": "Bajo consulta — solicite presupuesto en vendas@nh.ind.br"
+                },
+                
+                "availability": "https://schema.org/InStock",
+                "url": "https://nh.ind.br/maq/elnh/elnh.html",
+                "seller": {
+                  "@type": "Organization",
+                  "name": "Novo Horizonte",
+                  "url": "https://nh.ind.br"
+                },
+                "shippingDetails": {
+                  "@type": "OfferShippingDetails",
+                  "shippingRate": {
+                    "@type": "MonetaryAmount",
+                    "currency": "BRL",
+                    "value": "0"
+                  },
+                  "shippingDestination": {
+                    "@type": "DefinedRegion",
+                    "addressCountry": "BR"
+                  },
+                  "deliveryTime": {
+                    "@type": "ShippingDeliveryTime",
+                    "handlingTime": {
+                      "@type": "QuantitativeValue",
+                      "minValue": 15,
+                      "maxValue": 90,
+                      "unitCode": "DAY"
+                    },
+                    "transitTime": {
+                      "@type": "QuantitativeValue",
+                      "minValue": 1,
+                      "maxValue": 15,
+                      "unitCode": "DAY"
+                    }
+                  }
+                },
+                "hasMerchantReturnPolicy": {
+                  "@type": "MerchantReturnPolicy",
+                  "applicableCountry": "BR",
+                  "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"
+                }
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Product",
+              "name": "Embaladora ENFNH",
+              "image": "https://nh.ind.br/Imgs/og/enfnh-og.jpg",
+              "description": "Enfardadora automática para agrupamiento de paquetes en fardos de 1, 2 o 3 columnas.",
+              "brand": {
+                "@type": "Brand",
+                "name": "Novo Horizonte"
+              },
+              "offers": {
+                "@type": "Offer",
+                "priceCurrency": "BRL",
+                "price": "0",
+                "priceSpecification": {
+                  "@type": "UnitPriceSpecification",
+                  "priceCurrency": "BRL",
+                  "price": "0",
+                  "description": "Bajo consulta — solicite presupuesto en vendas@nh.ind.br"
+                },
+                
+                "availability": "https://schema.org/InStock",
+                "url": "https://nh.ind.br/maq/enfnh/enfnh.html",
+                "seller": {
+                  "@type": "Organization",
+                  "name": "Novo Horizonte",
+                  "url": "https://nh.ind.br"
+                },
+                "shippingDetails": {
+                  "@type": "OfferShippingDetails",
+                  "shippingRate": {
+                    "@type": "MonetaryAmount",
+                    "currency": "BRL",
+                    "value": "0"
+                  },
+                  "shippingDestination": {
+                    "@type": "DefinedRegion",
+                    "addressCountry": "BR"
+                  },
+                  "deliveryTime": {
+                    "@type": "ShippingDeliveryTime",
+                    "handlingTime": {
+                      "@type": "QuantitativeValue",
+                      "minValue": 15,
+                      "maxValue": 90,
+                      "unitCode": "DAY"
+                    },
+                    "transitTime": {
+                      "@type": "QuantitativeValue",
+                      "minValue": 1,
+                      "maxValue": 15,
+                      "unitCode": "DAY"
+                    }
+                  }
+                },
+                "hasMerchantReturnPolicy": {
+                  "@type": "MerchantReturnPolicy",
+                  "applicableCountry": "BR",
+                  "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"
+                }
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Product",
+              "name": "Clasificador de columnas CCNH",
+              "image": "https://nh.ind.br/Imgs/og/ccnh-og.jpg",
+              "description": "Clasificador de columna para clasificación granulométrica de frijol, arroz y cereales. 60 a 250 sacos/h.",
+              "brand": {
+                "@type": "Brand",
+                "name": "Novo Horizonte"
+              },
+              "offers": {
+                "@type": "Offer",
+                "priceCurrency": "BRL",
+                "price": "0",
+                "priceSpecification": {
+                  "@type": "UnitPriceSpecification",
+                  "priceCurrency": "BRL",
+                  "price": "0",
+                  "description": "Bajo consulta — solicite presupuesto en vendas@nh.ind.br"
+                },
+                
+                "availability": "https://schema.org/InStock",
+                "url": "https://nh.ind.br/maq/ccnh/ccnh.html",
+                "seller": {
+                  "@type": "Organization",
+                  "name": "Novo Horizonte",
+                  "url": "https://nh.ind.br"
+                },
+                "shippingDetails": {
+                  "@type": "OfferShippingDetails",
+                  "shippingRate": {
+                    "@type": "MonetaryAmount",
+                    "currency": "BRL",
+                    "value": "0"
+                  },
+                  "shippingDestination": {
+                    "@type": "DefinedRegion",
+                    "addressCountry": "BR"
+                  },
+                  "deliveryTime": {
+                    "@type": "ShippingDeliveryTime",
+                    "handlingTime": {
+                      "@type": "QuantitativeValue",
+                      "minValue": 15,
+                      "maxValue": 90,
+                      "unitCode": "DAY"
+                    },
+                    "transitTime": {
+                      "@type": "QuantitativeValue",
+                      "minValue": 1,
+                      "maxValue": 15,
+                      "unitCode": "DAY"
+                    }
+                  }
+                },
+                "hasMerchantReturnPolicy": {
+                  "@type": "MerchantReturnPolicy",
+                  "applicableCountry": "BR",
+                  "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"
+                }
+              }
+            }
+          }
         ]
       }
     }
@@ -184,8 +579,9 @@
     <link rel="stylesheet" href="/footer-rodape/footer.css">
     <link rel="stylesheet" href="css/whatsapp-flutuante.css">
 
-    <!-- jQuery -->
+    <!-- jQuery 
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    -->
 
     <script defer src="scripts/whatsapp-flutuante.js"></script>
     <script defer src="scripts/scroll_animations.js"></script>
@@ -216,7 +612,7 @@
 
     <style>
         /* ====================================================
-           DESIGN SYSTEM — VARIÁVEIS
+            DESIGN SYSTEM — VARIÁVEIS
         ==================================================== */
         :root {
             --red: #D52029;
@@ -1263,13 +1659,13 @@
         <div class="sidebar-footer">
             <div class="language-switcher">
                 <a href="index-en.html" hreflang="en-us">
-                    <img src="/Imgs/bandeiras/ingles.png" alt="English" title="English" />
+                    <img src="/Imgs/bandeiras/ingles.webp" alt="English" title="English" />
                 </a>
                 <a href="index-es.html" hreflang="es">
-                    <img src="/Imgs/bandeiras/espanhol.png" alt="Español" title="Español" />
+                    <img src="/Imgs/bandeiras/espanhol.webp" alt="Español" title="Español" />
                 </a>
                 <a href="index.html" hreflang="pt-br">
-                    <img src="/Imgs/bandeiras/portugues.png" alt="Português" title="Português" />
+                    <img src="/Imgs/bandeiras/portugues.webp" alt="Português" title="Português" />
                 </a>
             </div>
         </div>
@@ -1292,7 +1688,7 @@
                     <!-- Slide 1 -->
                     <div class="slide">
                         <section class="banner-principal-product-focused card-section"
-                            style="background-image: url('Imgs/bainer 16x9-3.jpeg');">
+                            style="background-image: url('Imgs/bainer\ 16x9-3.webp');">
                             <div class="container">
                                 <div class="banner-text">
                                     <span class="banner-eyebrow">Nueva línea eléctrica</span>
@@ -1322,7 +1718,7 @@
                     <!-- Slide 2 -->
                     <div class="slide">
                         <section class="banner-principal-product-focused card-section"
-                            style="background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.8)), url('Imgs/solucao_tecnologica1.png');">
+                            style="background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.8)), url('Imgs/solucao_tecnologica1.webp');">
                             <div class="container">
                                 <div class="banner-text">
                                     <span class="banner-eyebrow">Sistema digital</span>
@@ -1345,7 +1741,7 @@
                     <!-- Slide 3 -->
                     <div class="slide">
                         <section class="banner-principal-product-focused card-section"
-                            style="background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.4)), url('Imgs/graos.jpg');">
+                            style="background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.4)), url('Imgs/graos.webp');">
                             <div class="container">
                                 <div class="banner-text">
                                     <span class="banner-eyebrow">Gama completa de granos</span>
@@ -1371,7 +1767,7 @@
                     <!-- Slide 4 -->
                     <div class="slide">
                         <section class="banner-principal-product-focused card-section"
-                            style="background-image: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.45)), url('Imgs/feijao.jpg');">
+                            style="background-image: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.45)), url('Imgs/feijao.webp');">
                             <div class="container">
                                 <div class="banner-text">
                                     <span class="banner-eyebrow">Del campo al mercado.</span>
@@ -1500,7 +1896,7 @@
 
                     <div class="solucoes-grid">
                         <div class="solucao-card reveal reveal-delay-1"
-                            style="background-image: url('Imgs/beneficiamento.png');">
+                            style="background-image: url('Imgs/beneficiamento.webp');">
                             <div class="solucao-card-content">
                                 <h3>Beneficiación</h3>
                                 <a href="beneficiamento-es.html" class="btn-card">
@@ -1509,7 +1905,7 @@
                             </div>
                         </div>
                         <div class="solucao-card reveal reveal-delay-2"
-                            style="background-image: url('Imgs/empacotamento.png');">
+                            style="background-image: url('Imgs/empacotamento.webp');">
                             <div class="solucao-card-content">
                                 <h3>Empacotamento</h3>
                                 <a href="empacotamento-es.html" class="btn-card">
@@ -1611,7 +2007,7 @@
                 <div class="container">
                     <div class="footer-content">
                         <div class="footer-column">
-                            <img src="/imgs/logo-white.png" alt="Logo Novo Horizonte" class="footer-logo">
+                            <img src="Imgs/logo-white.png" alt="Logo Novo Horizonte" class="footer-logo">
                             <p>Desde 1981, transformando la agroindustria con tecnología 100% brasileña.</p>
                             <div class="social-icons">
                                 <a href="#" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>

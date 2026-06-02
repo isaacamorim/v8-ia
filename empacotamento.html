@@ -44,6 +44,19 @@
         content="Empacotadeiras elétricas, enfardadeiras automáticas e datadores. Até 58 pacotes por minuto. Tecnologia 100% nacional.">
     <meta name="twitter:image" content="https://nh.ind.br/Imgs/og/empacotamento-graos-novo-horizonte-og.jpg">
     
+    <!-- 
+    =======================================================
+    SCHEMA CORRIGIDO — empacotamento.html
+    =======================================================
+    INSTRUÇÃO: Substitua o PRIMEIRO bloco:
+      <script type="application/ld+json">
+      { "@type": "CollectionPage", "hasPart": [...] }
+      </script>
+    
+    pelo bloco abaixo. Os outros dois scripts 
+    (BreadcrumbList e FAQPage) permanecem intactos.
+    =======================================================
+    -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -57,12 +70,378 @@
         "url": "https://nh.ind.br"
       },
       "hasPart": [
-        { "@type": "Product", "name": "EVANHe – Empacotadeira Volumétrica Elétrica", "url": "https://nh.ind.br/maq/evanh/evanh.html" },
-        { "@type": "Product", "name": "EVANH – Empacotadeira Volumétrica", "url": "https://nh.ind.br/maq/evanh/evanh-old.html" },
-        { "@type": "Product", "name": "EMA – Empacotadeira Mesa Fixa", "url": "https://nh.ind.br/maq/ema/ema.html" },
-        { "@type": "Product", "name": "ENFNH – Enfardadeira Automática", "url": "https://nh.ind.br/maq/enfnh/enfnh.html" },
-        { "@type": "Product", "name": "CKNH – Check Peso", "url": "https://nh.ind.br/maq/cknh/cknh.html" },
-        { "@type": "Product", "name": "TTO NH – Datador por Transferência Térmica", "url": "https://nh.ind.br/maq/dtnh/tto.html" }
+        {
+          "@type": "Product",
+          "name": "EVANHe – Empacotadeira Volumétrica Elétrica",
+          "image": "https://nh.ind.br/Imgs/og/evanhe-og.jpg",
+          "description": "Empacotadeira elétrica automática para feijão, arroz, açúcar e cereais. Até 58 pacotes/min sem compressor.",
+          "brand": {
+            "@type": "Brand",
+            "name": "Novo Horizonte"
+          },
+          "url": "https://nh.ind.br/maq/evanh/evanh.html",
+          "offers": {
+            "@type": "Offer",
+            "priceCurrency": "BRL",
+            "price": "0",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "priceCurrency": "BRL",
+              "price": "0",
+              "description": "Sob consulta — solicite orçamento em vendas@nh.ind.br"
+            },
+              
+            "availability": "https://schema.org/InStock",
+            "url": "https://nh.ind.br/contatos.html",
+            "seller": {
+              "@type": "Organization",
+              "name": "Novo Horizonte",
+              "url": "https://nh.ind.br"
+            },
+            "shippingDetails": {
+              "@type": "OfferShippingDetails",
+              "shippingRate": {
+                "@type": "MonetaryAmount",
+                "currency": "BRL",
+                "value": "0"
+              },
+              "shippingDestination": {
+                "@type": "DefinedRegion",
+                "addressCountry": "BR"
+              },
+              "deliveryTime": {
+                "@type": "ShippingDeliveryTime",
+                "handlingTime": {
+                  "@type": "QuantitativeValue",
+                  "minValue": 15,
+                  "maxValue": 90,
+                  "unitCode": "DAY"
+                },
+                "transitTime": {
+                  "@type": "QuantitativeValue",
+                  "minValue": 1,
+                  "maxValue": 15,
+                  "unitCode": "DAY"
+                }
+              }
+            },
+            "hasMerchantReturnPolicy": {
+              "@type": "MerchantReturnPolicy",
+              "applicableCountry": "BR",
+              "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"
+            }
+          }
+        },
+        {
+          "@type": "Product",
+          "name": "EVANH – Empacotadeira Volumétrica",
+          "image": "https://nh.ind.br/Imgs/og/novo-horizonte-maquinas-agricolas-og.jpg",
+          "description": "Empacotadeira volumétrica pneumática para feijão, arroz e cereais.",
+          "brand": {
+            "@type": "Brand",
+            "name": "Novo Horizonte"
+          },
+          "url": "https://nh.ind.br/maq/evanh/evanh.html",
+          "offers": {
+            "@type": "Offer",
+            "priceCurrency": "BRL",
+            "price": "0",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "priceCurrency": "BRL",
+              "price": "0",
+              "description": "Sob consulta — solicite orçamento em vendas@nh.ind.br"
+            },
+              
+            "availability": "https://schema.org/InStock",
+            "url": "https://nh.ind.br/contatos.html",
+            "seller": {
+              "@type": "Organization",
+              "name": "Novo Horizonte",
+              "url": "https://nh.ind.br"
+            },
+            "shippingDetails": {
+              "@type": "OfferShippingDetails",
+              "shippingRate": {
+                "@type": "MonetaryAmount",
+                "currency": "BRL",
+                "value": "0"
+              },
+              "shippingDestination": {
+                "@type": "DefinedRegion",
+                "addressCountry": "BR"
+              },
+              "deliveryTime": {
+                "@type": "ShippingDeliveryTime",
+                "handlingTime": {
+                  "@type": "QuantitativeValue",
+                  "minValue": 15,
+                  "maxValue": 90,
+                  "unitCode": "DAY"
+                },
+                "transitTime": {
+                  "@type": "QuantitativeValue",
+                  "minValue": 1,
+                  "maxValue": 15,
+                  "unitCode": "DAY"
+                }
+              }
+            },
+            "hasMerchantReturnPolicy": {
+              "@type": "MerchantReturnPolicy",
+              "applicableCountry": "BR",
+              "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"
+            }
+          }
+        },
+        {
+          "@type": "Product",
+          "name": "EMA – Empacotadeira Mesa Fixa",
+          "image": "https://nh.ind.br/Imgs/og/novo-horizonte-maquinas-agricolas-og.jpg",
+          "description": "Empacotadeira de mesa fixa para arroz, feijão e farináceos. Até 75 pacotes/min.",
+          "brand": {
+            "@type": "Brand",
+            "name": "Novo Horizonte"
+          },
+          "url": "https://nh.ind.br/maq/ema/ema.html",
+          "offers": {
+            "@type": "Offer",
+            "priceCurrency": "BRL",
+            "price": "0",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "priceCurrency": "BRL",
+              "price": "0",
+              "description": "Sob consulta — solicite orçamento em vendas@nh.ind.br"
+            },
+              
+            "availability": "https://schema.org/InStock",
+            "url": "https://nh.ind.br/contatos.html",
+            "seller": {
+              "@type": "Organization",
+              "name": "Novo Horizonte",
+              "url": "https://nh.ind.br"
+            },
+            "shippingDetails": {
+              "@type": "OfferShippingDetails",
+              "shippingRate": {
+                "@type": "MonetaryAmount",
+                "currency": "BRL",
+                "value": "0"
+              },
+              "shippingDestination": {
+                "@type": "DefinedRegion",
+                "addressCountry": "BR"
+              },
+              "deliveryTime": {
+                "@type": "ShippingDeliveryTime",
+                "handlingTime": {
+                  "@type": "QuantitativeValue",
+                  "minValue": 15,
+                  "maxValue": 90,
+                  "unitCode": "DAY"
+                },
+                "transitTime": {
+                  "@type": "QuantitativeValue",
+                  "minValue": 1,
+                  "maxValue": 15,
+                  "unitCode": "DAY"
+                }
+              }
+            },
+            "hasMerchantReturnPolicy": {
+              "@type": "MerchantReturnPolicy",
+              "applicableCountry": "BR",
+              "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"
+            }
+          }
+        },
+        {
+          "@type": "Product",
+          "name": "ENFNH – Enfardadeira Automática",
+          "image": "https://nh.ind.br/Imgs/og/enfnh-og.jpg",
+          "description": "Enfardadeira automática para agrupamento de pacotes em fardos de 1, 2 ou 3 colunas. Atende até 2 empacotadeiras simultâneas.",
+          "brand": {
+            "@type": "Brand",
+            "name": "Novo Horizonte"
+          },
+          "url": "https://nh.ind.br/maq/enfnh/enfnh.html",
+          "offers": {
+            "@type": "Offer",
+            "priceCurrency": "BRL",
+            "price": "0",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "priceCurrency": "BRL",
+              "price": "0",
+              "description": "Sob consulta — solicite orçamento em vendas@nh.ind.br"
+            },
+              
+            "availability": "https://schema.org/InStock",
+            "url": "https://nh.ind.br/contatos.html",
+            "seller": {
+              "@type": "Organization",
+              "name": "Novo Horizonte",
+              "url": "https://nh.ind.br"
+            },
+            "shippingDetails": {
+              "@type": "OfferShippingDetails",
+              "shippingRate": {
+                "@type": "MonetaryAmount",
+                "currency": "BRL",
+                "value": "0"
+              },
+              "shippingDestination": {
+                "@type": "DefinedRegion",
+                "addressCountry": "BR"
+              },
+              "deliveryTime": {
+                "@type": "ShippingDeliveryTime",
+                "handlingTime": {
+                  "@type": "QuantitativeValue",
+                  "minValue": 15,
+                  "maxValue": 90,
+                  "unitCode": "DAY"
+                },
+                "transitTime": {
+                  "@type": "QuantitativeValue",
+                  "minValue": 1,
+                  "maxValue": 15,
+                  "unitCode": "DAY"
+                }
+              }
+            },
+            "hasMerchantReturnPolicy": {
+              "@type": "MerchantReturnPolicy",
+              "applicableCountry": "BR",
+              "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"
+            }
+          }
+        },
+        {
+          "@type": "Product",
+          "name": "CKNH – Check Peso",
+          "image": "https://nh.ind.br/Imgs/og/cknh-og.jpg",
+          "description": "Verificador gravimétrico de pacotes em linha de produção. Rejeição automática de pacotes fora da tolerância. Dimensões compactas 700×476×730 mm.",
+          "brand": {
+            "@type": "Brand",
+            "name": "Novo Horizonte"
+          },
+          "url": "https://nh.ind.br/maq/cknh/cknh.html",
+          "offers": {
+            "@type": "Offer",
+            "priceCurrency": "BRL",
+            "price": "0",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "priceCurrency": "BRL",
+              "price": "0",
+              "description": "Sob consulta — solicite orçamento em vendas@nh.ind.br"
+            },
+              
+            "availability": "https://schema.org/InStock",
+            "url": "https://nh.ind.br/contatos.html",
+            "seller": {
+              "@type": "Organization",
+              "name": "Novo Horizonte",
+              "url": "https://nh.ind.br"
+            },
+            "shippingDetails": {
+              "@type": "OfferShippingDetails",
+              "shippingRate": {
+                "@type": "MonetaryAmount",
+                "currency": "BRL",
+                "value": "0"
+              },
+              "shippingDestination": {
+                "@type": "DefinedRegion",
+                "addressCountry": "BR"
+              },
+              "deliveryTime": {
+                "@type": "ShippingDeliveryTime",
+                "handlingTime": {
+                  "@type": "QuantitativeValue",
+                  "minValue": 15,
+                  "maxValue": 90,
+                  "unitCode": "DAY"
+                },
+                "transitTime": {
+                  "@type": "QuantitativeValue",
+                  "minValue": 1,
+                  "maxValue": 15,
+                  "unitCode": "DAY"
+                }
+              }
+            },
+            "hasMerchantReturnPolicy": {
+              "@type": "MerchantReturnPolicy",
+              "applicableCountry": "BR",
+              "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"
+            }
+          }
+        },
+        {
+          "@type": "Product",
+          "name": "TTO NH – Datador por Transferência Térmica",
+          "image": "https://nh.ind.br/Imgs/og/novo-horizonte-maquinas-agricolas-og.jpg",
+          "description": "Datador por transferência térmica para impressão de validade, lote e código de barras em embalagens. Compatível com até 58 pacotes/min.",
+          "brand": {
+            "@type": "Brand",
+            "name": "Novo Horizonte"
+          },
+          "url": "https://nh.ind.br/maq/dtnh/tto.html",
+          "offers": {
+            "@type": "Offer",
+            "priceCurrency": "BRL",
+            "price": "0",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "priceCurrency": "BRL",
+              "price": "0",
+              "description": "Sob consulta — solicite orçamento em vendas@nh.ind.br"
+            },
+              
+            "availability": "https://schema.org/InStock",
+            "url": "https://nh.ind.br/contatos.html",
+            "seller": {
+              "@type": "Organization",
+              "name": "Novo Horizonte",
+              "url": "https://nh.ind.br"
+            },
+            "shippingDetails": {
+              "@type": "OfferShippingDetails",
+              "shippingRate": {
+                "@type": "MonetaryAmount",
+                "currency": "BRL",
+                "value": "0"
+              },
+              "shippingDestination": {
+                "@type": "DefinedRegion",
+                "addressCountry": "BR"
+              },
+              "deliveryTime": {
+                "@type": "ShippingDeliveryTime",
+                "handlingTime": {
+                  "@type": "QuantitativeValue",
+                  "minValue": 15,
+                  "maxValue": 90,
+                  "unitCode": "DAY"
+                },
+                "transitTime": {
+                  "@type": "QuantitativeValue",
+                  "minValue": 1,
+                  "maxValue": 15,
+                  "unitCode": "DAY"
+                }
+              }
+            },
+            "hasMerchantReturnPolicy": {
+              "@type": "MerchantReturnPolicy",
+              "applicableCountry": "BR",
+              "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"
+            }
+          }
+        }
       ]
     }
     </script>
@@ -247,7 +626,7 @@
             align-items: center;
             background-image:
                 linear-gradient(105deg, rgba(10, 10, 10, .85) 0%, rgba(10, 10, 10, .5) 55%, rgba(10, 10, 10, .1) 100%),
-                url('/Imgs/pacote de feijao novo horizonte.png');
+                url('/Imgs/pacote de feijao novo horizonte.webp');
             background-size: cover;
             background-position: center 37%;
             background-repeat: no-repeat;
@@ -755,13 +1134,13 @@
         <div class="sidebar-footer">
             <div class="language-switcher">
                 <a href="empacotamento-en.html" hreflang="en-us">
-                    <img src="/Imgs/bandeiras/ingles.png" alt="English" title="English" />
+                    <img src="/Imgs/bandeiras/ingles.webp" alt="English" title="English" />
                 </a>
                 <a href="empacotamento-es.html" hreflang="es">
-                    <img src="/Imgs/bandeiras/espanhol.png" alt="Español" title="Español" />
+                    <img src="/Imgs/bandeiras/espanhol.webp" alt="Español" title="Español" />
                 </a>
                 <a href="empacotamento.html" hreflang="pt-br">
-                    <img src="/Imgs/bandeiras/portugues.png" alt="Português" title="Português" />
+                    <img src="/Imgs/bandeiras/portugues.webp" alt="Português" title="Português" />
                 </a>
             </div>
         </div>
@@ -998,7 +1377,7 @@
                 <div class="container">
                     <div class="footer-content">
                         <div class="footer-column">
-                            <img src="/imgs/logo-white.png" alt="Logo Novo Horizonte" class="footer-logo">
+                            <img src="imgs/logo-white.png" alt="Logo Novo Horizonte" class="footer-logo">
                             <p>Desde 1981, transformando o agronegócio com tecnologia 100% nacional.</p>
                             <div class="social-icons">
                                 <a href="#" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>

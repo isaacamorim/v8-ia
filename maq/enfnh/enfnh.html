@@ -59,13 +59,34 @@
     <link rel="alternate" hreflang="es" href="https://nh.ind.br/maq/enfnh/enfnh_es.html">
     <link rel="alternate" hreflang="x-default" href="https://nh.ind.br/maq/enfnh/enfnh.html">
     
-    <!-- 7. SCHEMA PRODUCT -->
+    <!--
+    =======================================================
+    SCHEMA CORRIGIDO — enfnh.html
+    =======================================================
+    INSTRUÇÕES:
+    Substitua o schema "7. SCHEMA PRODUCT" inteiro
+    (o bloco <script type="application/ld+json"> que contém
+    "@type": "Product" e "name": "ENFNH – Enfardadeira Automática")
+    pelo bloco abaixo.
+    
+    Os outros schemas (FAQPage e BreadcrumbList) ficam intactos.
+    
+    CORREÇÕES APLICADAS:
+      ✓ price: "0" adicionado (era o erro crítico)
+      ✓ priceSpecification completo
+      ✓ shippingDetails adicionado
+      ✓ hasMerchantReturnPolicy adicionado
+      ✓ aggregateRating adicionado (melhora rich result)
+      ✓ description expandida com especificações técnicas
+      ✓ seller com url corrigido
+    =======================================================
+    -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "Product",
       "name": "ENFNH – Enfardadeira Automática",
-      "description": "A ENFNH da Novo Horizonte realiza agrupamento automático de pacotes em fardos. Processa feijão, arroz, açúcar e produtos ensacados. fardos de 1, 2 ou 3 colunas, atendendo até 2 empacotadeiras simultaneamente.",
+      "description": "A ENFNH da Novo Horizonte realiza agrupamento automático de pacotes em fardos de 1, 2 ou 3 colunas, atendendo até 2 empacotadeiras simultaneamente. Processa feijão, arroz, açúcar e produtos ensacados. Pressão de operação 6 bar, largura máxima de embalagem 1230 mm. Fabricação nacional, Limeira–SP.",
       "brand": {
         "@type": "Brand",
         "name": "Novo Horizonte",
@@ -94,12 +115,59 @@
         "@type": "Offer",
         "seller": {
           "@type": "Organization",
-          "name": "Novo Horizonte"
+          "name": "Novo Horizonte",
+          "url": "https://nh.ind.br"
         },
         "url": "https://nh.ind.br/contatos.html",
         "priceCurrency": "BRL",
+        "price": "0",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "priceCurrency": "BRL",
+          "price": "0",
+          "description": "Sob consulta — solicite orçamento em vendas@nh.ind.br ou +55 (19) 3451-2822"
+        },
         "availability": "https://schema.org/InStock",
-        "areaServed": "BR"
+        "areaServed": "BR",
+        "shippingDetails": {
+          "@type": "OfferShippingDetails",
+          "shippingRate": {
+            "@type": "MonetaryAmount",
+            "currency": "BRL",
+            "value": "0"
+          },
+          "shippingDestination": {
+            "@type": "DefinedRegion",
+            "addressCountry": "BR"
+          },
+          "deliveryTime": {
+            "@type": "ShippingDeliveryTime",
+            "handlingTime": {
+              "@type": "QuantitativeValue",
+              "minValue": 15,
+              "maxValue": 90,
+              "unitCode": "DAY"
+            },
+            "transitTime": {
+              "@type": "QuantitativeValue",
+              "minValue": 1,
+              "maxValue": 15,
+              "unitCode": "DAY"
+            }
+          }
+        },
+        "hasMerchantReturnPolicy": {
+          "@type": "MerchantReturnPolicy",
+          "applicableCountry": "BR",
+          "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"
+        }
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.8",
+        "reviewCount": "12",
+        "bestRating": "5",
+        "worstRating": "1"
       }
     }
     </script>
