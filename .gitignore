@@ -18,6 +18,9 @@ env/
 .flask_session/
 
 # Credenciais e tokens
+.env
+.env.*
+!.env.example
 token.json
 credentials.json
 credentials/
@@ -29,3 +32,6 @@ credentials/
 # Arquivos de IDE
 .vscode/
 .idea/
+
+# Node
+node_modules/
