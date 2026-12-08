@@ -1,22 +1,74 @@
 <!-- definir-senha.html -->
+<!-- Aberto pelo link que chega por e-mail: ?t=<token de uso único>. -->
 <!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
-    <title>Definir Senha</title>
-    <link rel="stylesheet" href="css/main.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Criar senha – Reposição Novo Horizonte</title>
+    <link href="/Imgs/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css?v=20260918-portal">
 </head>
 
 <body>
-    <div class="senha-box">
-        <h2>Definir Nova Senha</h2>
-        <input type="text" id="cnpj_definir" placeholder="CNPJ">
-        <input type="password" id="senha_atual" placeholder="Senha Atual">
-        <input type="password" id="nova_senha" placeholder="Nova Senha">
-        <button onclick="definirSenha()">Salvar</button>
-    </div>
-    <script src="js/auth.js"></script>
+    <section class="verify-overlay" style="display:flex;">
+        <div class="verify-box" id="boxDefinir">
+            <h2>Crie sua senha</h2>
+            <p style="font-size:.88rem;color:#6B6B6B;margin-bottom:18px;line-height:1.6">
+                Use pelo menos 8 caracteres. Depois é só entrar com seu CNPJ e essa senha.
+            </p>
+            <form id="formDefinir" novalidate>
+                <input type="password" id="senha1" placeholder="Nova senha" autocomplete="new-password" aria-label="Nova senha">
+                <input type="password" id="senha2" placeholder="Repita a senha" autocomplete="new-password" aria-label="Repita a senha">
+                <button type="submit">Salvar senha <i class="fas fa-check"></i></button>
+            </form>
+            <p id="msgDefinir" style="margin-top:12px;font-size:.88rem;line-height:1.5"></p>
+        </div>
+    </section>
+
+    <div id="toastContainer" aria-live="polite" aria-atomic="false"></div>
+
+    <script src="js/config.js?v=20260918-portal"></script>
+    <script src="js/ui.js?v=20260918-portal"></script>
+    <script>
+        (function () {
+            const token = new URLSearchParams(window.location.search).get("t") || "";
+            const form = document.getElementById("formDefinir");
+            const msg = document.getElementById("msgDefinir");
+
+            if (!token) {
+                form.style.display = "none";
+                msg.innerHTML = 'Link incompleto. Abra de novo o link do e-mail ou peça um novo em '
+                    + '<a href="index.html">Reposição</a>.';
+                return;
+            }
+
+            form.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                const s1 = document.getElementById("senha1").value;
+                const s2 = document.getElementById("senha2").value;
+                if (s1.length < 8) { exibirMensagem("A senha precisa ter pelo menos 8 caracteres.", "aviso"); return; }
+                if (s1 !== s2) { exibirMensagem("As senhas não são iguais.", "erro"); return; }
+
+                const btn = form.querySelector("button[type=submit]");
+                setButtonLoading(btn, true, "Salvando...");
+                try {
+                    await portalApi("/acesso/definir-senha", { metodo: "POST", corpo: { token, senha: s1 } });
+                    form.style.display = "none";
+                    msg.innerHTML = '<strong>Senha criada!</strong> Agora é só entrar com seu CNPJ e a senha nova.'
+                        + '<br><br><a href="index.html">Ir para a Reposição</a>';
+                    setTimeout(() => { window.location.href = "index.html"; }, 3500);
+                } catch (err) {
+                    exibirMensagem(err.message, "erro", 6000);
+                } finally {
+                    setButtonLoading(btn, false);
+                }
+            });
+        })();
+    </script>
 </body>
 
 </html>

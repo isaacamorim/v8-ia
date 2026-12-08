@@ -50,6 +50,32 @@ ExpiresDefault "access 1 month"
 # Replace 'www.example.com' with your domain name
 # (as it appears on your SSL certificate)
 RewriteEngine On
+
+# SEO: permanent redirects for URLs published before the multilingual file
+# names were standardized with hyphens. Keep these rules before the HTTPS rule.
+RewriteRule ^index\.html$ https://nh.ind.br/ [R=301,L,NE]
+RewriteRule ^index_(en|es)\.html$ https://nh.ind.br/index-$1.html [R=301,L,NE]
+RewriteRule ^Reposicao/frontend/index-en\.html$ https://nh.ind.br/Reposicao/frontend/index.html [R=301,L,NE]
+RewriteRule ^Reposicao/frontend/index-es\.html$ https://nh.ind.br/Reposicao/frontend/index.html [R=301,L,NE]
+RewriteRule ^maq/crnh/\.crnh-(en|es)\.html$ https://nh.ind.br/maq/crnh/crnh-$1.html [R=301,L,NE]
+RewriteRule ^maq/bsnh/bsnh\.html$ https://nh.ind.br/maq/bsnh/pnh60.html [R=301,L,NE]
+RewriteRule ^maq/bsnh/bsnh_(en|es)\.html$ https://nh.ind.br/maq/bsnh/pnh60-$1.html [R=301,L,NE]
+RewriteRule ^maq/pnh60/pnh60\.html$ https://nh.ind.br/maq/bsnh/pnh60.html [R=301,L,NE]
+RewriteRule ^maq/bsnh/pnh60_(en|es)\.html$ https://nh.ind.br/maq/bsnh/pnh60-$1.html [R=301,L,NE]
+RewriteRule ^maq/ema/emanh\.html$ https://nh.ind.br/maq/emanh/emanh.html [R=301,L,NE]
+RewriteRule ^maq/ema/ema_(en|es)\.html$ https://nh.ind.br/maq/emanh/emanh-$1.html [R=301,L,NE]
+RewriteRule ^maq/evanh/evanh-old_(en|es)\.html$ https://nh.ind.br/maq/evanh/evanh-$1.html [R=301,L,NE]
+RewriteRule ^maq/ccnh/ccnh\.html$ https://nh.ind.br/maq/dsnh/ccnh.html [R=301,L,NE]
+RewriteRule ^maq/ccnh/ccnh-(en|es)\.html$ https://nh.ind.br/maq/dsnh/ccnh-$1.html [R=301,L,NE]
+RewriteRule ^maq/snh/snh\.html$ https://nh.ind.br/maq/snh/smnh.html [R=301,L,NE]
+RewriteRule ^maq/smnh/smnh\.html$ https://nh.ind.br/maq/snh/smnh.html [R=301,L,NE]
+RewriteRule ^maq/snh/snh-(en|es)\.html$ https://nh.ind.br/maq/snh/smnh-$1.html [R=301,L,NE]
+RewriteRule ^maq/spnh/csnh-(en|es)\.html$ https://nh.ind.br/maq/csnh/csnh-$1.html [R=301,L,NE]
+RewriteRule ^maq/dtnh/tto_(en|es)\.html$ https://nh.ind.br/maq/dtnh/tto-$1.html [R=301,L,NE]
+RewriteRule ^maq/pnh/pnh400-en\.html$ https://nh.ind.br/maq/pnh400/pnh400-en.html [R=301,L,NE]
+RewriteRule ^maq/pnh/pnh400-es\.html$ https://nh.ind.br/maq/pnh400/pnh400-es.html [R=301,L,NE]
+RewriteRule ^maq/snh/smnh_(en|es)\.html$ https://nh.ind.br/maq/snh/smnh-$1.html [R=301,L,NE]
+RewriteRule ^maq/(bjnh|cknh|crnh|csnh|enfnh|mgnh|pnh400|ptnh|spnh|tcnh|ttnh)/\1_(en|es)\.html$ https://nh.ind.br/maq/$1/$1-$2.html [R=301,L,NE]
 RewriteCond %{SERVER_PORT} 80
 RewriteCond %{REQUEST_URI} !^/\.well-known/acme-challenge/[0-9a-zA-Z_-]+$
 RewriteCond %{REQUEST_URI} !^/\.well-known/cpanel-dcv/[0-9a-zA-Z_-]+$

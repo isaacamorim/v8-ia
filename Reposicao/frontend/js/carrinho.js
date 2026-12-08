@@ -1,11 +1,8 @@
 // js/carrinho.js
 // ─────────────────────────────────────────────────────────────
-// Responsabilidades:
-//   • Estado do carrinho (array em memória)
-//   • Adicionar / remover / alterar quantidade
-//   • Sincronizar com servidor
-//   • Renderizar sidebar do carrinho
-//   • Animação de badge
+// Carrinho do portal. O servidor (nh-platform, /api/portal/carrinho) é a fonte
+// da verdade: cada mudança devolve o carrinho inteiro e a tela redesenha a
+// partir dele. Um produto = uma linha (definir a quantidade não duplica).
 //
 // Depende de: config.js, ui.js
 // ─────────────────────────────────────────────────────────────
@@ -13,88 +10,90 @@
 /* ── Estado ─────────────────────────────────────────────────── */
 let carrinho = [];
 
-/* ── Utilitários ────────────────────────────────────────────── */
-function obterSessionId() {
-    let sid = localStorage.getItem("session_id");
-    if (!sid) {
-        sid = `sess_${Date.now()}_${Math.floor(Math.random() * 1e5)}`;
-        localStorage.setItem("session_id", sid);
-    }
-    return sid;
+function emailValido(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
-function obterCNPJLogado() {
-    return localStorage.getItem("cnpj_logado") || "";
+/** Resposta do servidor → formato usado pela tela. */
+function aplicarCarrinhoDoServidor(itens) {
+    carrinho = (itens || []).map(i => ({
+        id: i.id,
+        descricao: i.descricao,
+        qtd: i.quantidade,
+        cod: i.cod,
+        unidade: i.unidade,
+        imagem: portalImagem(i.imagem_url),
+        qtd_minima: i.minima || 1,
+        passo_qtd: i.passo || 1,
+    }));
+    atualizarBadgeCarrinho();
+    renderizarCarrinhoSidebar();
 }
 
 /* ── Badge ──────────────────────────────────────────────────── */
 function atualizarBadgeCarrinho() {
     const count = document.getElementById("cartCount");
     if (!count) return;
-    const total = new Set(carrinho.map(p => p.id)).size;
-    count.textContent = total;
+    count.textContent = carrinho.length;
     animarBadgeCarrinho(); // definido em ui.js
 }
 
-/* ── Adicionar ──────────────────────────────────────────────── */
-function adicionarAoCarrinho(id, descricao, qtd, cod, imagem, qtdMin = 1, passoQtd = 1) {
-    id = parseInt(id);
-    qtd = parseInt(qtd);
-
-    const existente = carrinho.find(i => i.id === id);
-
-    if (existente) {
-        existente.qtd = qtd;
-        existente.qtd_minima = qtdMin;
-        existente.passo_qtd = passoQtd;
-        exibirMensagem(`Quantidade atualizada: ${descricao.substring(0, 30)}`, "aviso");
-        atualizarQuantidadeNoServidor(id, qtd);
-    } else {
-        carrinho.push({ id, descricao, qtd, cod, imagem, qtd_minima: qtdMin, passo_qtd: passoQtd });
-        exibirMensagem(`✓ Adicionado: ${descricao.substring(0, 30)}`, "sucesso");
-        salvarNoServidor({ id, qtd });
+/* ── Adicionar (define a quantidade do item) ────────────────── */
+async function adicionarAoCarrinho(id, descricao, qtd) {
+    const existia = carrinho.some(i => i.id === parseInt(id));
+    try {
+        const r = await portalApi("/carrinho", {
+            metodo: "PUT", corpo: { produto_id: parseInt(id), quantidade: parseFloat(qtd) },
+        });
+        aplicarCarrinhoDoServidor(r.itens);
+        exibirMensagem(existia ? `Quantidade atualizada: ${descricao.substring(0, 30)}`
+            : `✓ Adicionado: ${descricao.substring(0, 30)}`, existia ? "aviso" : "sucesso");
+        return true;
+    } catch (err) {
+        exibirMensagem(err.message, "erro", 5000);
+        return false;
     }
-
-    atualizarBadgeCarrinho();
-    renderizarCarrinhoSidebar();
 }
 window.adicionarAoCarrinho = adicionarAoCarrinho;
 
 /* ── Remover ────────────────────────────────────────────────── */
-function removerDoCarrinho(id) {
-    const idx = carrinho.findIndex(i => i.id === parseInt(id));
-    if (idx === -1) return;
-    const nome = carrinho[idx].descricao;
-    carrinho.splice(idx, 1);
-    exibirMensagem(`Removido: ${nome.substring(0, 30)}`, "info");
-    atualizarBadgeCarrinho();
-    renderizarCarrinhoSidebar();
-    marcarExcluidoNoServidor(id);
+async function removerDoCarrinho(id) {
+    const item = carrinho.find(i => i.id === parseInt(id));
+    try {
+        const r = await portalApi("/carrinho", {
+            metodo: "PUT", corpo: { produto_id: parseInt(id), quantidade: 0 },
+        });
+        aplicarCarrinhoDoServidor(r.itens);
+        if (item) exibirMensagem(`Removido: ${item.descricao.substring(0, 30)}`, "info");
+    } catch (err) {
+        exibirMensagem(err.message, "erro", 5000);
+    }
 }
 
 /* ── Alterar quantidade ─────────────────────────────────────── */
-function alterarQuantidade(id, novaQtd) {
-    novaQtd = parseInt(novaQtd);
+async function alterarQuantidade(id, novaQtd) {
     const item = carrinho.find(i => i.id === parseInt(id));
     if (!item) return;
-
+    novaQtd = parseFloat(novaQtd);
     if (isNaN(novaQtd) || novaQtd < item.qtd_minima) novaQtd = item.qtd_minima;
-    if (novaQtd % item.passo_qtd !== 0) {
-        novaQtd = Math.ceil(novaQtd / item.passo_qtd) * item.passo_qtd;
+    const passo = item.passo_qtd;
+    novaQtd = Math.ceil(novaQtd / passo - 1e-9) * passo;
+    try {
+        const r = await portalApi("/carrinho", {
+            metodo: "PUT", corpo: { produto_id: item.id, quantidade: novaQtd },
+        });
+        aplicarCarrinhoDoServidor(r.itens);
+    } catch (err) {
+        exibirMensagem(err.message, "erro", 5000);
+        renderizarCarrinhoSidebar();   // volta o campo para o valor salvo
     }
-
-    item.qtd = novaQtd;
-    atualizarBadgeCarrinho();
-    renderizarCarrinhoSidebar();
-    atualizarQuantidadeNoServidor(id, novaQtd);
 }
 
 /* ── Renderizar sidebar ─────────────────────────────────────── */
 function renderizarCarrinhoSidebar() {
     const container = document.querySelector(".cart-items");
     if (!container) return;
-
-    container.innerHTML = "";
+    const btnEnviar = document.getElementById("enviar-pedido");
 
     if (!carrinho.length) {
         container.innerHTML = `
@@ -102,50 +101,27 @@ function renderizarCarrinhoSidebar() {
                 <i class="fas fa-shopping-cart"></i>
                 <p>Seu carrinho está vazio.</p>
             </div>`;
-        const btnEnviar = document.getElementById("enviar-pedido");
         if (btnEnviar) btnEnviar.disabled = true;
         return;
     }
 
-    const fragment = document.createDocumentFragment();
-
-    carrinho.forEach(p => {
-        const imgSrc = p.imagem
-            ? (p.imagem.startsWith("data:") ? p.imagem : `data:image/jpeg;base64,${p.imagem}`)
-            : "img/sem-imagem.jpg";
-
-        const el = document.createElement("div");
-        el.classList.add("cart-item");
-        el.innerHTML = `
-            <img src="${imgSrc}"
-                 class="cart-item-image"
-                 alt="${p.descricao}"
-                 loading="lazy"
-                 onerror="this.src='img/sem-imagem.jpg'">
+    container.innerHTML = carrinho.map(p => `
+        <div class="cart-item">
+            <img src="${esc(p.imagem)}" class="cart-item-image" alt="${esc(p.descricao)}"
+                 loading="lazy" onerror="this.src='img/sem-imagem.jpg'">
             <div class="cart-item-info">
-                <div class="cart-item-title">${p.descricao}</div>
-                <small class="cart-item-code">${p.cod || ""}</small>
+                <div class="cart-item-title">${esc(p.descricao)}</div>
+                <small class="cart-item-code">${esc(p.cod)}${p.unidade ? ` · ${esc(p.unidade)}` : ""}</small>
             </div>
             <div class="cart-item-controls">
-                <input
-                    type="number"
-                    class="qtd-input"
-                    value="${p.qtd}"
-                    min="${p.qtd_minima}"
-                    step="${p.passo_qtd}"
-                    data-id="${p.id}"
-                    aria-label="Quantidade">
+                <input type="number" class="qtd-input" value="${p.qtd}" min="${p.qtd_minima}"
+                       step="${p.passo_qtd}" data-id="${p.id}" aria-label="Quantidade">
                 <button class="btn-remove" data-id="${p.id}" aria-label="Remover item">
                     <i class="fas fa-trash-alt"></i>
                 </button>
             </div>
-        `;
-        fragment.appendChild(el);
-    });
+        </div>`).join("");
 
-    container.appendChild(fragment);
-
-    // Eventos
     container.querySelectorAll(".qtd-input").forEach(input => {
         input.addEventListener("change", () => alterarQuantidade(input.dataset.id, input.value));
     });
@@ -153,52 +129,57 @@ function renderizarCarrinhoSidebar() {
         btn.addEventListener("click", () => removerDoCarrinho(btn.dataset.id));
     });
 
-    // Habilitar botão de envio
-    const btnEnviar = document.getElementById("enviar-pedido");
     if (btnEnviar) btnEnviar.disabled = false;
 }
 
-/* ── Enviar pedido ──────────────────────────────────────────── */
+/* ── Enviar pedido de orçamento ─────────────────────────────── */
 document.addEventListener("DOMContentLoaded", () => {
     const btnEnviar = document.getElementById("enviar-pedido");
+    const emailCopiaInput = document.getElementById("emailCopiaPedido");
+    const obsInput = document.getElementById("obsPedido");
     if (!btnEnviar) return;
 
-    btnEnviar.addEventListener("click", async () => {
-        const cnpj = obterCNPJLogado();
-        const sessionId = obterSessionId();
+    if (emailCopiaInput) {
+        try { emailCopiaInput.value = localStorage.getItem("email_copia_pedido") || emailCopiaInput.value; } catch { /* ok */ }
+        emailCopiaInput.addEventListener("input", () => {
+            try { localStorage.setItem("email_copia_pedido", emailCopiaInput.value.trim()); } catch { /* ok */ }
+        });
+    }
 
-        if (!cnpj || !sessionId || !carrinho.length) {
+    btnEnviar.addEventListener("click", async () => {
+        const emailCliente = emailCopiaInput?.value.trim() || "";
+        if (!carrinho.length) {
             exibirMensagem("Adicione produtos ao carrinho antes de enviar.", "aviso");
             return;
         }
+        if (emailCliente && !emailValido(emailCliente)) {
+            exibirMensagem("O e-mail para cópia parece errado. Confira.", "aviso", 5000);
+            emailCopiaInput?.focus();
+            return;
+        }
 
-        setButtonLoading(btnEnviar, true, "Enviando pedido...");
-
+        setButtonLoading(btnEnviar, true, "Enviando...");
         try {
-            const res = await fetch(`${API_URL}/enviar-pedido`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ cnpj, session_id: sessionId }),
+            // Só limpa o carrinho depois que o servidor confirmou e gravou.
+            const r = await portalApi("/solicitacoes", {
+                metodo: "POST",
+                corpo: { email_copia: emailCliente, obs: obsInput?.value.trim() || "" },
             });
-            const data = await res.json();
-
-            if (res.ok && data.success) {
-                mostrarAnimacaoPedidoSucesso();
-                exibirMensagem("✅ Pedido enviado! Em breve entraremos em contato.", "sucesso", 5000);
-
-                // Limpar carrinho
-                carrinho = [];
-                atualizarBadgeCarrinho();
-                renderizarCarrinhoSidebar();
-                // Fechar sidebar se estiver aberta
-                document.querySelector(".cart-sidebar")?.classList.remove("active");
-
-            } else {
-                exibirMensagem(data.error || "Falha ao enviar pedido.", "erro", 4000);
+            const texto = document.getElementById("pedidoSucessoTexto");
+            if (texto) {
+                texto.innerHTML = `Pedido de orçamento <strong>${esc(r.numero)}</strong> enviado!`
+                    + `<br><small>Nosso comercial vai mandar o orçamento em breve.</small>`;
             }
-
-        } catch {
-            exibirMensagem("Erro de conexão. Verifique a rede e tente novamente.", "erro", 4000);
+            mostrarAnimacaoPedidoSucesso();
+            exibirMensagem(r.email_copia && r.email_copia_ok
+                ? `Orçamento ${r.numero} enviado. Mandamos uma cópia para ${r.email_copia}.`
+                : `Orçamento ${r.numero} enviado. Guarde esse número para falar com a gente.`,
+                "sucesso", 7000);
+            if (obsInput) obsInput.value = "";
+            aplicarCarrinhoDoServidor([]);
+            document.querySelector(".cart-sidebar")?.classList.remove("active");
+        } catch (err) {
+            exibirMensagem(`${err.message} Seu carrinho continua salvo.`, "erro", 7000);
         } finally {
             setButtonLoading(btnEnviar, false);
         }
@@ -207,88 +188,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
 /* ── Carregar carrinho do servidor ──────────────────────────── */
 async function carregarCarrinhoDoServidor() {
-    const cnpj = obterCNPJLogado();
-    if (!cnpj) return;
-
+    if (!portalToken()) return;
     try {
-        const res = await fetch(`${API_URL}/api/carrinho/${cnpj}`);
-        if (!res.ok) return;
-
-        const dados = await res.json();
-        if (!Array.isArray(dados)) return;
-
-        carrinho = dados
-            .filter(i => i.status === "ATIVO")
-            .map(i => ({
-                id: i.produto_id,
-                descricao: i.descricao,
-                qtd: i.quantidade,
-                cod: i.codigo,
-                imagem: i.imagem,
-                qtd_minima: i.qtd_minima || 1,
-                passo_qtd: i.passo_qtd || 1,
-            }));
-
-        atualizarBadgeCarrinho();
-        renderizarCarrinhoSidebar();
-
+        const r = await portalApi("/carrinho");
+        aplicarCarrinhoDoServidor(r.itens);
     } catch (err) {
         console.warn("[carrinho] Erro ao carregar do servidor:", err);
     }
 }
 window.carregarCarrinhoDoServidor = carregarCarrinhoDoServidor;
-
-/* ── Trocar cliente (admin) ─────────────────────────────────── */
-function trocarCliente(cnpj) {
-    localStorage.setItem("cnpj_logado", cnpj);
-    carrinho = [];
-    atualizarBadgeCarrinho();
-    renderizarCarrinhoSidebar();
-    carregarCarrinhoDoServidor();
-}
-window.trocarCliente = trocarCliente;
-
-/* ── API helpers ─────────────────────────────────────────────── */
-function salvarNoServidor(item, callback) {
-    fetch(`${API_URL}/api/carrinho/adicionar`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-            session_id: obterSessionId(),
-            produto_id: parseInt(item.id),
-            quantidade: parseInt(item.qtd),
-            cnpj_temp: obterCNPJLogado(),
-        }),
-    })
-        .then(res => { if (res.ok && typeof callback === "function") callback(); })
-        .catch(() => console.warn("[carrinho] Erro ao salvar no servidor."));
-}
-
-function atualizarQuantidadeNoServidor(id, novaQtd) {
-    fetch(`${API_URL}/api/carrinho/quantidade`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-            session_id: obterSessionId(),
-            produto_id: parseInt(id),
-            quantidade: parseInt(novaQtd),
-            cnpj_temp: obterCNPJLogado(),
-        }),
-    }).catch(() => console.warn("[carrinho] Erro ao atualizar quantidade."));
-}
-
-function marcarExcluidoNoServidor(id) {
-    fetch(`${API_URL}/api/carrinho/status`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-            session_id: obterSessionId(),
-            produto_id: id,
-            cnpj_temp: obterCNPJLogado(),
-            status: "EXCLUIDO",
-        }),
-    }).catch(() => console.warn("[carrinho] Erro ao marcar excluído."));
-}
 
 /* ── Sidebar toggle ─────────────────────────────────────────── */
 document.addEventListener("DOMContentLoaded", () => {
@@ -296,7 +204,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const sidebar = document.querySelector(".cart-sidebar");
     if (!cartIcon || !sidebar) return;
 
-    cartIcon.addEventListener("click", () => sidebar.classList.toggle("active"));
+    cartIcon.addEventListener("click", () => {
+        document.getElementById("orcamentosSidebar")?.classList.remove("active");
+        sidebar.classList.toggle("active");
+    });
 
     document.addEventListener("click", (e) => {
         if (!sidebar.contains(e.target) && !e.target.closest(".cart-icon")) {

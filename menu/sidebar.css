@@ -1,5 +1,44 @@
 /* sidebar.css */
 
+/* Reboot safety net — substitui o normalize/reboot do Bootstrap (removido).
+   Cobre só o que o reset próprio do site nao garante, sem impacto visual. */
+img,
+svg {
+    vertical-align: middle;
+}
+button,
+input,
+optgroup,
+select,
+textarea {
+    font-family: inherit;
+    font-size: 100%;
+    line-height: inherit;
+    margin: 0;
+}
+button,
+[type="button"],
+[type="reset"],
+[type="submit"] {
+    -webkit-appearance: button;
+}
+button {
+    text-transform: none;
+    cursor: pointer;
+}
+[hidden] {
+    display: none !important;
+}
+
+/* Mobile: font-size >=16px nos campos evita o zoom automático do iOS ao focar */
+@media (max-width: 767px) {
+    input,
+    textarea,
+    select {
+        font-size: 16px !important;
+    }
+}
+
 :root {
     --primary-color: #d52029;
     --secondary-color: #B4252C;
@@ -53,8 +92,9 @@ body {
     display: none;
     /* Transições suaves para todas as propriedades */
     transition: background 0.3s ease;
-    transform 0.3s ease;
-    box-shadow 0.3s ease;
+    /* NOTA: linhas malformadas removidas (o navegador já as ignorava):
+       "transform 0.3s ease;" e "box-shadow 0.3s ease;" — sem a propriedade
+       "transition:", eram no-op. Mantido o comportamento atual. */
 }
     
         /* Transição suave para a imagem também */
@@ -161,7 +201,9 @@ body {
     color: var(--primary-color);
     font-size: 24px;
     cursor: pointer;
-    padding: 5px;
+    padding: 8px;
+    min-width: 44px;
+    min-height: 44px;
     border-radius: 4px;
     transition: background 0.3s ease;
     display: none;
@@ -289,6 +331,12 @@ body {
     padding: 20px;
     border-top: 1px solid var(--border-color);
     background: var(--light-bg);
+}
+
+.language-switcher a {
+    display: inline-block;
+    padding: 12px 8px;
+    line-height: 0;
 }
 
 .language-switcher img {

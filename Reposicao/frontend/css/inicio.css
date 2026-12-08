@@ -1,0 +1,569 @@
+/* css/inicio.css
+   ─────────────────────────────────────────────────────────────
+   Página inicial do portal: áreas de peças, cartão de máquinas, painel
+   Tenho / Não tenho mais e seletor do representante.
+   Usa as variáveis e os cards de main.css (mesma identidade visual).
+   ──────────────────────────────────────────────────────────── */
+
+.inicio-portal [hidden],
+.inicio-portal[hidden],
+.maq-fundo [hidden],
+.maq-fundo[hidden] {
+    display: none !important;
+}
+
+.inicio-portal {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 12px 16px 0 calc(var(--sidebar-nav) + 16px);
+}
+
+/* ── Botões grandes (toque confortável) ─────────────────────── */
+.inicio-btn,
+.inicio-link {
+    min-height: 48px;
+    padding: 0 20px;
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: var(--transition);
+}
+
+.inicio-btn {
+    background: var(--white);
+    color: var(--red);
+    border: 2px solid var(--red);
+}
+
+.inicio-btn:hover {
+    background: var(--red-light);
+}
+
+.inicio-btn-principal {
+    background: var(--red);
+    color: var(--white);
+}
+
+.inicio-btn-principal:hover {
+    background: var(--red-hover);
+}
+
+.inicio-btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.inicio-link {
+    background: var(--white);
+    color: var(--gray-700);
+    border: 1.5px solid var(--gray-300);
+}
+
+.inicio-link:hover {
+    border-color: var(--red);
+    color: var(--red);
+}
+
+.inicio-btn:focus-visible,
+.inicio-link:focus-visible,
+.maq-btn:focus-visible,
+.maq-fechar:focus-visible,
+.inicio-select:focus-visible,
+.maq-busca-campo:focus-visible {
+    outline: 3px solid var(--dark);
+    outline-offset: 2px;
+}
+
+/* ── Topo: representante + Minhas máquinas ──────────────────── */
+.inicio-topo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.inicio-rep {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    flex: 1 1 280px;
+    min-width: 0;
+}
+
+.inicio-rep label {
+    font-weight: 700;
+    color: var(--dark);
+    font-size: 1rem;
+}
+
+.inicio-select {
+    flex: 1 1 220px;
+    min-width: 0;
+    min-height: 48px;
+    padding: 0 12px;
+    border: 2px solid var(--gray-300);
+    border-radius: var(--radius-md);
+    background: var(--white);
+    color: var(--dark);
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: inherit;
+}
+
+.inicio-select:focus {
+    border-color: var(--red);
+}
+
+/* ── Cartão "Confirme as máquinas" ──────────────────────────── */
+.inicio-aviso {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 16px;
+    padding: 16px;
+    margin-bottom: 18px;
+    background: var(--white);
+    border: 2px solid var(--red);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.inicio-aviso-icone {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--red-light);
+    color: var(--red);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+}
+
+.inicio-aviso-texto {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 200px;
+    min-width: 0;
+    color: var(--dark);
+}
+
+.inicio-aviso-texto strong {
+    font-size: 1.05rem;
+    line-height: 1.3;
+}
+
+.inicio-aviso-texto span {
+    color: var(--gray-500);
+    font-size: 0.9rem;
+}
+
+/* ── Áreas de peças ─────────────────────────────────────────── */
+.inicio-secao {
+    margin-bottom: 26px;
+}
+
+.inicio-secao-titulo,
+.inicio-catalogo-titulo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--dark);
+    line-height: 1.3;
+}
+
+.inicio-secao-titulo i {
+    color: var(--red);
+}
+
+.inicio-catalogo-titulo {
+    margin: 8px 0 0;
+    padding-top: 18px;
+    border-top: 2px solid var(--gray-300);
+}
+
+.inicio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 12px;
+}
+
+@media (min-width: 600px) {
+    .inicio-grid {
+        grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    }
+}
+
+@media (min-width: 900px) {
+    .inicio-grid {
+        grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    }
+}
+
+/* o botão longo cabe em duas linhas e o campo de quantidade fica por cima */
+.inicio-grid .product-actions {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.inicio-grid .qtd-input {
+    width: 100%;
+    min-height: 44px;
+    font-size: 1rem;
+}
+
+.inicio-grid .btn-add-cart {
+    min-height: 48px;
+    font-size: 0.88rem;
+    line-height: 1.2;
+    text-align: center;
+}
+
+.inicio-grid .product-card[hidden] {
+    display: none !important;
+}
+
+.inicio-vermais {
+    display: flex;
+    margin: 14px auto 0;
+    min-height: 48px;
+    min-width: 200px;
+    padding: 0 24px;
+    align-items: center;
+    justify-content: center;
+    background: var(--white);
+    color: var(--red);
+    border: 2px solid var(--red);
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    font-weight: 700;
+    transition: var(--transition);
+}
+
+.inicio-vermais:hover {
+    background: var(--red-light);
+}
+
+.inicio-vermais:focus-visible {
+    outline: 3px solid var(--dark);
+    outline-offset: 2px;
+}
+
+/* ── Painel de máquinas ─────────────────────────────────────── */
+body.inicio-modal-aberto {
+    overflow: hidden;
+}
+
+.maq-fundo {
+    position: fixed;
+    inset: 0;
+    z-index: 9200;
+    background: rgba(15, 23, 42, 0.6);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+@media (min-width: 700px) {
+    .maq-fundo {
+        align-items: center;
+        padding: 20px;
+    }
+}
+
+.maq-painel {
+    width: 100%;
+    max-width: 640px;
+    max-height: 92vh;
+    background: var(--white);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    flex-direction: column;
+    outline: none;
+}
+
+@media (min-width: 700px) {
+    .maq-painel {
+        border-radius: var(--radius-lg);
+    }
+}
+
+.maq-cab {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 16px 12px;
+    border-bottom: 1px solid var(--gray-300);
+}
+
+.maq-cab h2 {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--dark);
+    line-height: 1.3;
+}
+
+.maq-fechar {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--gray-100);
+    color: var(--gray-700);
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.maq-fechar:hover {
+    background: var(--gray-300);
+}
+
+.maq-corpo {
+    padding: 12px 16px;
+    overflow-y: auto;
+    flex: 1;
+    -webkit-overflow-scrolling: touch;
+}
+
+.maq-item {
+    padding: 14px;
+    margin-bottom: 12px;
+    border: 1.5px solid var(--gray-300);
+    border-radius: var(--radius-md);
+    background: var(--white);
+}
+
+.maq-st-pendente {
+    border-color: var(--red);
+}
+
+.maq-st-nao_possui {
+    background: var(--gray-100);
+}
+
+.maq-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-bottom: 12px;
+}
+
+.maq-nome {
+    font-size: 1.05rem;
+    color: var(--dark);
+    line-height: 1.3;
+}
+
+.maq-ano {
+    font-size: 0.9rem;
+    color: var(--gray-500);
+}
+
+.maq-status {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--gray-700);
+}
+
+.maq-st-pendente .maq-status {
+    color: var(--red);
+}
+
+.maq-st-confirmada .maq-status {
+    color: var(--green);
+}
+
+.maq-botoes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.maq-btn {
+    min-height: 52px;
+    padding: 0 10px;
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    line-height: 1.2;
+    text-align: center;
+    border: 2px solid transparent;
+    transition: var(--transition);
+}
+
+.maq-btn-sim {
+    background: var(--green);
+    color: var(--white);
+}
+
+.maq-btn-sim:hover {
+    background: #167f32;
+}
+
+.maq-btn-nao {
+    background: var(--white);
+    color: var(--gray-700);
+    border-color: var(--gray-500);
+}
+
+.maq-btn-nao:hover {
+    background: var(--gray-100);
+}
+
+.maq-btn[aria-pressed="true"] {
+    box-shadow: 0 0 0 3px var(--dark);
+}
+
+.maq-btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.maq-erro {
+    margin-top: 10px;
+    color: var(--red);
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.maq-vazio {
+    text-align: center;
+    padding: 28px 12px;
+    color: var(--gray-500);
+}
+
+.maq-vazio i {
+    display: block;
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.maq-vazio p {
+    margin-bottom: 12px;
+    font-size: 1rem;
+}
+
+#maqVerTodas {
+    width: 100%;
+    margin-top: 4px;
+}
+
+.maq-rodape {
+    padding: 12px 16px 16px;
+    border-top: 1px solid var(--gray-300);
+}
+
+.maq-nao-achou {
+    width: 100%;
+    min-height: 48px;
+    background: var(--gray-100);
+    color: var(--dark);
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.maq-nao-achou:hover {
+    background: var(--gray-300);
+}
+
+.maq-nao-achou:focus-visible {
+    outline: 3px solid var(--dark);
+    outline-offset: 2px;
+}
+
+.maq-busca-campo {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 10px;
+    padding: 0 14px;
+    border: 2px solid var(--gray-300);
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+}
+
+.maq-busca-campo:focus {
+    border-color: var(--red);
+}
+
+#maqModelos {
+    max-height: 30vh;
+    overflow-y: auto;
+}
+
+.maq-modelo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--gray-100);
+}
+
+.maq-modelo-nome {
+    flex: 1 1 180px;
+    min-width: 0;
+    font-weight: 600;
+    color: var(--dark);
+}
+
+.maq-dica {
+    margin-top: 10px;
+    color: var(--gray-500);
+    font-size: 0.9rem;
+}
+
+.maq-ok {
+    color: var(--green);
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+/* ── Telefone ───────────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .inicio-portal {
+        padding-left: 16px;
+    }
+
+    .inicio-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .inicio-aviso .inicio-btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 360px) {
+    .inicio-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .maq-botoes {
+        grid-template-columns: 1fr;
+    }
+}

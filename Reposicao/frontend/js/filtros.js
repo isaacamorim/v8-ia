@@ -66,10 +66,7 @@ async function carregarTagsDaAPI() {
     if (!filtroContainer) return;
 
     try {
-        const res = await fetch(`${API_URL}/api/produtos/reposicao`);
-        if (!res.ok) return;
-
-        const produtos = await res.json();
+        const produtos = (await portalApi("/produtos")).itens;
         const todasTags = new Set();
 
         produtos.forEach(p => {

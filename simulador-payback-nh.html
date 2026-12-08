@@ -283,7 +283,8 @@
     }
 
     .nav-brand img {
-      height: 38px
+      height: 38px;
+      width: auto
     }
 
     .nav-brand-text {
@@ -2447,8 +2448,8 @@
 
   <!-- NAV -->
   <nav class="site-nav">
-    <a class="nav-brand" href="https://nh.ind.br" target="_blank">
-      <img src="https://nh.ind.br/Imgs/logo-normal.png" alt="Novo Horizonte" onerror="this.style.display='none'">
+    <a class="nav-brand" href="https://nh.ind.br" aria-label="Novo Horizonte — página inicial">
+      <img src="Imgs/logo-normal.png" alt="Novo Horizonte">
       <!--
       <div class="nav-brand-text">Novo<br><span>Horizonte</span></div>
     -->
@@ -2595,6 +2596,16 @@
               </div>
             </div>
 
+            <!-- PRESSÃO (avançado) -->
+            <div class="field adv-only">
+              <div class="field-top">
+                <span class="field-label">Pressão de Operação</span>
+                <span class="field-value" id="v_bar">8,0 <span>bar</span></span>
+              </div>
+              <input type="range" id="s_bar" min="5" max="12" step="0.5" value="8"
+                style="accent-color:var(--blue)">
+            </div>
+
             <!-- ENERGIA -->
             <div class="field">
               <div class="field-top">
@@ -2662,6 +2673,14 @@
           <!-- MENSAGEM DINÂMICA -->
           <div id="painel-mensagem" style="margin-bottom:16px;display:none">
             <div id="msg-container"></div>
+          </div>
+
+          <!-- NOTA — validação em campo -->
+          <div class="msg-item info" style="margin-bottom:16px">
+            <span class="msg-icon">ℹ</span>
+            <span>Os parâmetros deste simulador foram validados em teste real realizado na NH. Ainda assim, cada
+              caso deve ser estudado individualmente, de acordo com as necessidades e as condições de cada
+              operação.</span>
           </div>
 
           <!-- IDs ocultos — calculados no JS, usados em tooltips e mensagens -->
@@ -3164,7 +3183,8 @@
       // constantes fixas — não expostas ao usuário
       const maq = 3;      // 3 máquinas no compressor
       const ef = 0.70;   // 70% eficiência do sistema
-      const bar = 10;     // 10 bar de operação
+      // pressão: padrão 8 bar; configurável apenas no modo avançado
+      const bar = currentMode === 'avancado' ? (+document.getElementById('s_bar').value || 8) : 8;
       const arM3h = 60;     // 60 m³/h consumo de ar
       const felet = 0.08;   // reservado — elétrico agora usa base própria (10% do compressor)
       const mar = 8400;   // R$ 8.400/ano manutenção pneumática
@@ -3179,13 +3199,20 @@
       const capexPneu = hasComp ? 0 : capexTotal;
 
       // CAPEX mensal dividido por máquinas (coerente com rateio)
+      // usa capexPneu (não capexTotal): se já possui compressor e rede, não há
+      // infraestrutura a amortizar — o custo já foi pago
       const taxaCapex = 0.02;
-      const capexMensal = capexTotal * taxaCapex;
+      const capexMensal = capexPneu * taxaCapex;
       const capexPorMaquina = capexMensal / maq;
 
-      // diferença líquida de investimento (elétrico vs pneumático)
+      // CAPEX evitado rateado por máquina — o compressor/rede atende as 3 máquinas,
+      // e todo o resto do simulador (economia, custos) trabalha por máquina
+      const capexPneuMaq = capexPneu / maq;
+
+      // diferença líquida de investimento (elétrico vs pneumático) — POR MÁQUINA
       // positivo = elétrica custa mais | negativo = elétrica já é mais barata considerando CAPEX evitado
-      const diferenca = invest - capexPneu;
+      // só no avançado: o modo simples não conhece CAPEX, então a diferença é o próprio investimento
+      const diferenca = currentMode === 'avancado' ? invest - capexPneuMaq : invest;
       const investLiquido = diferenca; // pode ser negativo (ganho imediato)
 
       // para o payback usamos Math.max(0, ...) — se negativo não tem payback, já se pagou
@@ -3261,13 +3288,13 @@
             elInvest.textContent = fmtBRL(valorAbsoluto);
             elInvest.style.color = 'var(--green)';
             if (elLabel) elLabel.textContent = '💰 Ganho Imediato';
-            if (elSub) elSub.textContent = 'A troca já se paga antes mesmo de operar';
+            if (elSub) elSub.textContent = `por máquina — CAPEX pneumático dividido entre ${maq} máquinas`;
           } else if (diferenca > 500) {
             // precisa de investimento adicional
             elInvest.textContent = fmtBRL(valorAbsoluto);
             elInvest.style.color = 'var(--blue)';
             if (elLabel) elLabel.textContent = 'Investimento Necessário';
-            if (elSub) elSub.textContent = 'passe o mouse para ver o detalhamento';
+            if (elSub) elSub.textContent = `por máquina — CAPEX pneumático dividido entre ${maq} máquinas`;
           } else {
             elInvest.textContent = 'Equivalentes';
             elInvest.style.color = 'var(--gray-500)';
@@ -3277,8 +3304,8 @@
           elInvest.classList.remove('updating');
         }, 80);
       }
-      animUpdate('r_capex_evitado', fmtBRL(capexPneu));
-      animUpdate('r_capex_mensal', currentMode === 'avancado' && capexTotal > 0
+      animUpdate('r_capex_evitado', fmtBRL(currentMode === 'avancado' ? capexPneuMaq : 0));
+      animUpdate('r_capex_mensal', currentMode === 'avancado' && capexPneu > 0
         ? `${fmtBRL(capexPorMaquina)}/mês` : '—');
 
       // ── CUSTO OCULTO ──
@@ -3385,11 +3412,13 @@
         economiaAno: economiaAnual,
         // investimento
         investBruto: invest,
-        capexEvitado: capexPneu,
+        capexEvitado: capexPneuMaq,
         diferenca: diferenca,
-        compressor: capexComp,
-        secador: capexSec,
-        rede: capexRede,
+        maq: maq,
+        // CAPEX detalhado também rateado por máquina (coerente com o total evitado)
+        compressor: hasComp ? 0 : capexComp / maq,
+        secador: hasComp ? 0 : capexSec / maq,
+        rede: hasComp ? 0 : capexRede / maq,
       });
     }
 
@@ -3442,13 +3471,13 @@
       // INVESTIMENTO ADICIONAL — breakdown completo com cálculo
       const absInvest = Math.abs(d.diferenca);
       const resultadoTxt = d.diferenca < -500
-        ? `Você economiza ${fmtBRL(absInvest)} já na instalação`
+        ? `Você economiza ${fmtBRL(absInvest)} por máquina já na instalação — o CAPEX pneumático foi dividido entre ${d.maq} máquinas`
         : d.diferenca > 500
           ? `Investimento extra necessário para a troca`
           : `Custos de instalação praticamente equivalentes`;
       let htmlInv = `<div class="tt-row"><span>Investimento elétrico</span><span>${fmtBRL(d.investBruto)}</span></div>`;
       if (d.capexEvitado > 0)
-        htmlInv += `<div class="tt-row"><span>CAPEX pneum. evitado</span><span>− ${fmtBRL(d.capexEvitado)}</span></div>`;
+        htmlInv += `<div class="tt-row"><span>CAPEX pneum. evitado <span class="tt-pct">(÷ ${d.maq} máq.)</span></span><span>− ${fmtBRL(d.capexEvitado)}</span></div>`;
       htmlInv += `<div class="tt-row total"><span>${d.diferenca < -500 ? 'Ganho imediato' : 'Diferença líquida'}</span><span>${fmtBRL(absInvest)}</span></div>`;
       htmlInv += `<div style="margin-top:6px;font-size:.65rem;color:rgba(255,255,255,.45);font-style:italic">${resultadoTxt}</div>`;
       setTooltip('tt_invest', htmlInv);
@@ -3458,7 +3487,7 @@
         let htmlCap = ttRow('Compressor', d.compressor, d.capexEvitado);
         htmlCap += ttRow('Secador + filtros', d.secador, d.capexEvitado);
         htmlCap += ttRow('Rede + instalação', d.rede, d.capexEvitado);
-        htmlCap += ttRow('Total evitado', d.capexEvitado, d.capexEvitado, true);
+        htmlCap += ttRow('Total evitado por máquina', d.capexEvitado, d.capexEvitado, true);
         setTooltip('tt_capex', htmlCap);
       }
     }
@@ -3488,8 +3517,6 @@
       // CUSTO OCULTO
       if (desperdicio > 1000) {
         msgs.push({ tipo: 'danger', icon: '💸', texto: `R$ ${fmtNum(Math.round(desperdicio))}/mês estão sendo perdidos sem gerar produção — energia que o compressor consome mas não converte em trabalho útil.` });
-      } else if (desperdicio > 300) {
-        msgs.push({ tipo: 'warning', icon: '⚠', texto: `Você está perdendo R$ ${fmtNum(Math.round(desperdicio))}/mês em energia desperdiçada pelo sistema pneumático.` });
       }
 
       // INVESTIMENTO
@@ -3497,12 +3524,6 @@
         msgs.push({ tipo: 'success', icon: '🟢', texto: 'Considerando o CAPEX evitado, o sistema elétrico já gera economia imediata — sem período de retorno a aguardar.' });
       } else if (diferenca > 0 && payback <= 18) {
         msgs.push({ tipo: 'info', icon: '✔', texto: 'O investimento adicional é recuperado rapidamente pela economia mensal gerada.' });
-      }
-
-      // PRESSÃO
-      if (bar > 7.4) {
-        const pct = Math.round((bar - 7) * 7.5);
-        msgs.push({ tipo: 'warning', icon: '⚠', texto: `Pressão ${bar.toFixed(1)} bar está aumentando seu consumo em +${pct}% desnecessariamente. Reduzir para 7 bar pode reduzir o custo energético.` });
       }
 
       // renderizar
@@ -3529,6 +3550,8 @@
       document.getElementById('v_hp').innerHTML = `${hp} <span>HP (${kW} kW)</span>`;
       document.getElementById('v_horas').innerHTML = `${horas} <span>h/dia</span>`;
       document.getElementById('v_dias').innerHTML = `${dias} <span>dias/mês</span>`;
+      const barVal = +document.getElementById('s_bar').value;
+      document.getElementById('v_bar').innerHTML = `${barVal.toFixed(1).replace('.', ',')} <span>bar</span>`;
       document.getElementById('v_capex_comp').textContent = fmtBRL(capexComp);
       document.getElementById('v_capex_sec').textContent = fmtBRL(capexSec);
       document.getElementById('v_capex_rede').textContent = fmtBRL(capexRede);
@@ -3543,7 +3566,7 @@
     }
 
     // ─── BIND ───
-    const allSliders = ['s_invest', 's_kwh', 's_hp', 's_horas', 's_dias', 's_capex_comp', 's_capex_sec', 's_capex_rede'];
+    const allSliders = ['s_invest', 's_kwh', 's_hp', 's_horas', 's_dias', 's_capex_comp', 's_capex_sec', 's_capex_rede', 's_bar'];
     allSliders.forEach(id => {
       const el = document.getElementById(id);
       if (el) el.addEventListener('input', () => { updateLabels(); calc(); });

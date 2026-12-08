@@ -27,6 +27,9 @@
   </url>
   <url>
     <loc>https://nh.ind.br/empacotamento.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://nh.ind.br/empacotamento.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nh.ind.br/empacotamento-en.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://nh.ind.br/empacotamento-es.html"/>
     <lastmod>2026-04-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -274,5 +277,254 @@
         hreflang="es"
         href="https://nh.ind.br/maq/bsnh/pnh60-es.html"/>
 
+  </url>
+  <url>
+    <loc>https://nh.ind.br/empacotamento-en.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://nh.ind.br/empacotamento.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nh.ind.br/empacotamento-en.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://nh.ind.br/empacotamento-es.html"/>
+  </url>
+  <url>
+    <loc>https://nh.ind.br/empacotamento-es.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://nh.ind.br/empacotamento.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nh.ind.br/empacotamento-en.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://nh.ind.br/empacotamento-es.html"/>
+  </url>  <url>
+    <loc>https://nh.ind.br/maq/evanh/evanh-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://nh.ind.br/maq/evanh/evanh.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nh.ind.br/maq/evanh/evanh-en.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://nh.ind.br/maq/evanh/evanh-es.html"/>
+  </url>
+  <url>
+    <loc>https://nh.ind.br/maq/evanh/evanh-es.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://nh.ind.br/maq/evanh/evanh.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nh.ind.br/maq/evanh/evanh-en.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://nh.ind.br/maq/evanh/evanh-es.html"/>
+  </url>
+  <url>
+    <loc>https://nh.ind.br/maq/emanh/emanh-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://nh.ind.br/maq/emanh/emanh.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nh.ind.br/maq/emanh/emanh-en.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://nh.ind.br/maq/emanh/emanh-es.html"/>
+  </url>
+  <url>
+    <loc>https://nh.ind.br/maq/emanh/emanh-es.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://nh.ind.br/maq/emanh/emanh.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nh.ind.br/maq/emanh/emanh-en.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://nh.ind.br/maq/emanh/emanh-es.html"/>
+  </url>
+  <url>
+    <loc>https://nh.ind.br/maq/enfnh/enfnh-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://nh.ind.br/maq/enfnh/enfnh.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nh.ind.br/maq/enfnh/enfnh-en.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://nh.ind.br/maq/enfnh/enfnh-es.html"/>
+  </url>
+  <url>
+    <loc>https://nh.ind.br/maq/enfnh/enfnh-es.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://nh.ind.br/maq/enfnh/enfnh.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nh.ind.br/maq/enfnh/enfnh-en.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://nh.ind.br/maq/enfnh/enfnh-es.html"/>
+  </url>
+  <url>
+    <loc>https://nh.ind.br/maq/cknh/cknh-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://nh.ind.br/maq/cknh/cknh.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nh.ind.br/maq/cknh/cknh-en.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://nh.ind.br/maq/cknh/cknh-es.html"/>
+  </url>
+  <url>
+    <loc>https://nh.ind.br/maq/cknh/cknh-es.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://nh.ind.br/maq/cknh/cknh.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nh.ind.br/maq/cknh/cknh-en.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://nh.ind.br/maq/cknh/cknh-es.html"/>
+  </url>
+  <url>
+    <loc>https://nh.ind.br/maq/dtnh/tto-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://nh.ind.br/maq/dtnh/tto.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nh.ind.br/maq/dtnh/tto-en.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://nh.ind.br/maq/dtnh/tto-es.html"/>
+  </url>
+  <url>
+    <loc>https://nh.ind.br/maq/dtnh/tto-es.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://nh.ind.br/maq/dtnh/tto.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nh.ind.br/maq/dtnh/tto-en.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://nh.ind.br/maq/dtnh/tto-es.html"/>
+  </url>
+  <url>
+    <loc>https://nh.ind.br/maq/mgnh/mgnh-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://nh.ind.br/maq/mgnh/mgnh.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nh.ind.br/maq/mgnh/mgnh-en.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://nh.ind.br/maq/mgnh/mgnh-es.html"/>
+  </url>
+  <url>
+    <loc>https://nh.ind.br/maq/mgnh/mgnh-es.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://nh.ind.br/maq/mgnh/mgnh.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nh.ind.br/maq/mgnh/mgnh-en.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://nh.ind.br/maq/mgnh/mgnh-es.html"/>
+  </url>
+  <url>
+    <loc>https://nh.ind.br/maq/spnh/spnh-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://nh.ind.br/maq/spnh/spnh.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nh.ind.br/maq/spnh/spnh-en.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://nh.ind.br/maq/spnh/spnh-es.html"/>
+  </url>
+  <url>
+    <loc>https://nh.ind.br/maq/spnh/spnh-es.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://nh.ind.br/maq/spnh/spnh.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nh.ind.br/maq/spnh/spnh-en.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://nh.ind.br/maq/spnh/spnh-es.html"/>
+  </url>
+  <url>
+    <loc>https://nh.ind.br/maq/dsnh/ccnh-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://nh.ind.br/maq/dsnh/ccnh.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nh.ind.br/maq/dsnh/ccnh-en.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://nh.ind.br/maq/dsnh/ccnh-es.html"/>
+  </url>
+  <url>
+    <loc>https://nh.ind.br/maq/dsnh/ccnh-es.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://nh.ind.br/maq/dsnh/ccnh.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nh.ind.br/maq/dsnh/ccnh-en.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://nh.ind.br/maq/dsnh/ccnh-es.html"/>
+  </url>
+  <url>
+    <loc>https://nh.ind.br/maq/elnh/elnh-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://nh.ind.br/maq/elnh/elnh.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nh.ind.br/maq/elnh/elnh-en.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://nh.ind.br/maq/elnh/elnh-es.html"/>
+  </url>
+  <url>
+    <loc>https://nh.ind.br/maq/elnh/elnh-es.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://nh.ind.br/maq/elnh/elnh.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nh.ind.br/maq/elnh/elnh-en.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://nh.ind.br/maq/elnh/elnh-es.html"/>
+  </url>
+  <url>
+    <loc>https://nh.ind.br/maq/bjnh/bjnh-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://nh.ind.br/maq/bjnh/bjnh.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nh.ind.br/maq/bjnh/bjnh-en.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://nh.ind.br/maq/bjnh/bjnh-es.html"/>
+  </url>
+  <url>
+    <loc>https://nh.ind.br/maq/bjnh/bjnh-es.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://nh.ind.br/maq/bjnh/bjnh.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nh.ind.br/maq/bjnh/bjnh-en.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://nh.ind.br/maq/bjnh/bjnh-es.html"/>
+  </url>
+  <url>
+    <loc>https://nh.ind.br/maq/crnh/crnh-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://nh.ind.br/maq/crnh/crnh.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nh.ind.br/maq/crnh/crnh-en.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://nh.ind.br/maq/crnh/crnh-es.html"/>
+  </url>
+  <url>
+    <loc>https://nh.ind.br/maq/crnh/crnh-es.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://nh.ind.br/maq/crnh/crnh.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nh.ind.br/maq/crnh/crnh-en.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://nh.ind.br/maq/crnh/crnh-es.html"/>
+  </url>
+  <url>
+    <loc>https://nh.ind.br/maq/ptnh/ptnh-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://nh.ind.br/maq/ptnh/ptnh.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nh.ind.br/maq/ptnh/ptnh-en.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://nh.ind.br/maq/ptnh/ptnh-es.html"/>
+  </url>
+  <url>
+    <loc>https://nh.ind.br/maq/ptnh/ptnh-es.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://nh.ind.br/maq/ptnh/ptnh.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nh.ind.br/maq/ptnh/ptnh-en.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://nh.ind.br/maq/ptnh/ptnh-es.html"/>
+  </url>
+  <url>
+    <loc>https://nh.ind.br/maq/pnh400/pnh400-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://nh.ind.br/maq/pnh400/pnh400.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nh.ind.br/maq/pnh400/pnh400-en.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://nh.ind.br/maq/pnh400/pnh400-es.html"/>
+  </url>
+  <url>
+    <loc>https://nh.ind.br/maq/pnh400/pnh400-es.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://nh.ind.br/maq/pnh400/pnh400.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nh.ind.br/maq/pnh400/pnh400-en.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://nh.ind.br/maq/pnh400/pnh400-es.html"/>
+  </url>
+  <url>
+    <loc>https://nh.ind.br/maq/snh/smnh-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://nh.ind.br/maq/snh/smnh.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nh.ind.br/maq/snh/smnh-en.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://nh.ind.br/maq/snh/smnh-es.html"/>
+  </url>
+  <url>
+    <loc>https://nh.ind.br/maq/snh/smnh-es.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://nh.ind.br/maq/snh/smnh.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nh.ind.br/maq/snh/smnh-en.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://nh.ind.br/maq/snh/smnh-es.html"/>
+  </url>
+  <url>
+    <loc>https://nh.ind.br/maq/csnh/csnh-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://nh.ind.br/maq/csnh/csnh.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nh.ind.br/maq/csnh/csnh-en.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://nh.ind.br/maq/csnh/csnh-es.html"/>
+  </url>
+  <url>
+    <loc>https://nh.ind.br/maq/csnh/csnh-es.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://nh.ind.br/maq/csnh/csnh.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nh.ind.br/maq/csnh/csnh-en.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://nh.ind.br/maq/csnh/csnh-es.html"/>
+  </url>
+  <url>
+    <loc>https://nh.ind.br/maq/tcnh/tcnh-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://nh.ind.br/maq/tcnh/tcnh.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nh.ind.br/maq/tcnh/tcnh-en.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://nh.ind.br/maq/tcnh/tcnh-es.html"/>
+  </url>
+  <url>
+    <loc>https://nh.ind.br/maq/tcnh/tcnh-es.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://nh.ind.br/maq/tcnh/tcnh.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nh.ind.br/maq/tcnh/tcnh-en.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://nh.ind.br/maq/tcnh/tcnh-es.html"/>
+  </url>
+  <url>
+    <loc>https://nh.ind.br/maq/ttnh/ttnh-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://nh.ind.br/maq/ttnh/ttnh.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nh.ind.br/maq/ttnh/ttnh-en.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://nh.ind.br/maq/ttnh/ttnh-es.html"/>
+  </url>
+  <url>
+    <loc>https://nh.ind.br/maq/ttnh/ttnh-es.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://nh.ind.br/maq/ttnh/ttnh.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nh.ind.br/maq/ttnh/ttnh-en.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://nh.ind.br/maq/ttnh/ttnh-es.html"/>
+  </url>
+  <url>
+    <loc>https://nh.ind.br/maq/bsnh/pnh60-en.html</loc>
+    <xhtml:link
+        rel="alternate"
+        hreflang="pt-br"
+        href="https://nh.ind.br/maq/bsnh/pnh60.html"/>
+    <xhtml:link
+        rel="alternate"
+        hreflang="en"
+        href="https://nh.ind.br/maq/bsnh/pnh60-en.html"/>
+    <xhtml:link
+        rel="alternate"
+        hreflang="es"
+        href="https://nh.ind.br/maq/bsnh/pnh60-es.html"/>
+  </url>
+  <url>
+    <loc>https://nh.ind.br/maq/bsnh/pnh60-es.html</loc>
+    <xhtml:link
+        rel="alternate"
+        hreflang="pt-br"
+        href="https://nh.ind.br/maq/bsnh/pnh60.html"/>
+    <xhtml:link
+        rel="alternate"
+        hreflang="en"
+        href="https://nh.ind.br/maq/bsnh/pnh60-en.html"/>
+    <xhtml:link
+        rel="alternate"
+        hreflang="es"
+        href="https://nh.ind.br/maq/bsnh/pnh60-es.html"/>
   </url>
 </urlset>

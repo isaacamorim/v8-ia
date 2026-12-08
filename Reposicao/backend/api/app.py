@@ -6,7 +6,6 @@ from flask_cors import CORS
 
 def create_app():
     app = Flask(__name__)
-    CORS(app)
     app.config.from_object(Config)
 
     # Inicializar extensões
@@ -17,7 +16,7 @@ def create_app():
     # Configurar CORS
     CORS(
         app,
-        resources={r"/api/*": {"origins": "http://127.0.0.1:5500"}},
+        resources={r"/*": {"origins": app.config["CORS_ORIGINS"]}},
         supports_credentials=True,
         allow_headers=["Content-Type", "Authorization"],
     )

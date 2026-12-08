@@ -18,6 +18,7 @@ def get_carrinho_por_cnpj(cnpj_temp):
             db.session.query(CarrinhoTemp, Produto)
             .join(Produto, CarrinhoTemp.JCT_PROID == Produto.JRO_PROID)
             .filter(CarrinhoTemp.JCT_CNPJ_TEMP == cnpj_temp)
+            .order_by(CarrinhoTemp.JCT_ID.asc())
             .all()
         )
 
@@ -33,6 +34,7 @@ def get_carrinho_por_cnpj(cnpj_temp):
             resultado.append(
                 {
                     "produto_id": item.JCT_PROID,
+                    "carrinho_id": item.JCT_ID,
                     "quantidade": item.JCT_QUANTIDADE,
                     "status": item.JCT_STATUS,
                     "descricao": produto.JRO_DESCRI,
@@ -73,17 +75,35 @@ def adicionar_item():
         except ValueError:
             return jsonify({"erro": "IDs e quantidades precisam ser inteiros"}), 400
 
-        item = CarrinhoTemp(
-            JCT_SESSION_ID=session_id,
-            JCT_PROID=produto_id,
-            JCT_QUANTIDADE=quantidade,
-            JCT_STATUS="ATIVO",
-            JCT_CNPJ_TEMP=cnpj_temp,
+        item = (
+            CarrinhoTemp.query.filter_by(
+                JCT_PROID=produto_id,
+                JCT_CNPJ_TEMP=cnpj_temp,
+                JCT_STATUS="ATIVO",
+            )
+            .order_by(CarrinhoTemp.JCT_ID.desc())
+            .first()
         )
 
-        db.session.add(item)
+        if item:
+            item.JCT_SESSION_ID = session_id
+            item.JCT_QUANTIDADE = quantidade
+            status_code = 200
+            mensagem = "Carrinho atualizado."
+        else:
+            item = CarrinhoTemp(
+                JCT_SESSION_ID=session_id,
+                JCT_PROID=produto_id,
+                JCT_QUANTIDADE=quantidade,
+                JCT_STATUS="ATIVO",
+                JCT_CNPJ_TEMP=cnpj_temp,
+            )
+            db.session.add(item)
+            status_code = 201
+            mensagem = "Adicionado ao carrinho."
+
         db.session.commit()
-        return jsonify({"message": "Adicionado ao carrinho."}), 201
+        return jsonify({"message": mensagem}), status_code
 
     except Exception as e:
         import traceback

@@ -222,6 +222,22 @@ footer.site-footer {
         margin: 0 8px 10px 0;
     }
 
+    /* Alvos de toque maiores no mobile (>=44px) */
+    .footer-links li {
+        margin-bottom: 2px;
+    }
+
+    .footer-links li a {
+        display: block;
+        padding: 11px 8px;
+        min-height: 44px;
+    }
+
+    .footer-column p a {
+        display: inline-block;
+        padding: 8px 4px;
+    }
+
     .financiadores-logos {
         gap: 15px;
     }

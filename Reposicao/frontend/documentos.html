@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meus Documentos - Novo Horizonte</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link href="images/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/documentos.css">
+</head>
+
+<body class="pagina-documentos">
+    <header id="appHeader" role="banner">
+        <div class="client-status">
+            <span class="client-name" id="clientName"></span>
+            <span class="client-doc" id="clientDoc"></span>
+        </div>
+        <div class="header-actions">
+            <a class="logout-btn" href="index.html" aria-label="Voltar para a reposição">
+                <i class="fas fa-arrow-left"></i><span>Reposição</span>
+            </a>
+            <a class="logout-btn ativo" href="documentos.html" aria-current="page">
+                <i class="fas fa-folder-open"></i><span>Meus Documentos</span>
+            </a>
+            <button class="logout-btn" type="button" id="btnSair" aria-label="Sair do portal">
+                <i class="fas fa-sign-out-alt"></i><span>Sair</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="doc-container" role="main">
+        <h1 class="doc-titulo">Meus Documentos</h1>
+        <p class="doc-sub">Contratos e documentos dos seus pedidos.</p>
+
+        <section class="doc-indicadores" id="indicadores" aria-label="Resumo"></section>
+
+        <section class="doc-filtros" aria-label="Filtros">
+            <div class="doc-chips" id="chips" role="group" aria-label="Situação">
+                <button type="button" class="chip ativo" data-status="">Todos</button>
+                <button type="button" class="chip" data-status="PENDENTE">Pendentes</button>
+                <button type="button" class="chip" data-status="ASSINADO">Assinados</button>
+                <button type="button" class="chip" data-status="CANCELADO">Cancelados</button>
+            </div>
+            <div class="doc-campos">
+                <label>Tipo
+                    <select id="fTipo"><option value="">Todos</option></select>
+                </label>
+                <label>De
+                    <input type="date" id="fDe">
+                </label>
+                <label>Até
+                    <input type="date" id="fAte">
+                </label>
+                <label class="campo-busca">Pedido
+                    <input type="search" id="fBusca" placeholder="Número do pedido" inputmode="numeric">
+                </label>
+            </div>
+        </section>
+
+        <section id="lista" class="doc-lista" aria-live="polite"></section>
+    </main>
+
+    <!-- Detalhe -->
+    <div class="doc-modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitulo">
+        <div class="doc-modal-caixa">
+            <div class="doc-modal-topo">
+                <h2 id="mTitulo">Documento</h2>
+                <button type="button" class="doc-fechar" id="mFechar" aria-label="Fechar">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                </button>
+            </div>
+            <div class="doc-modal-corpo" id="mCorpo"></div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="js/config.js?v=20261203-portal"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/documentos.js?v=20261203-portal"></script>
+</body>
+
+</html>

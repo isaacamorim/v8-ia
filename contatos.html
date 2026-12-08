@@ -23,9 +23,10 @@
 	<meta name="geo.placename" content="Limeira-SP">
 	<meta name="geo.region" content="SP-BR">
 	<link rel="canonical" href="https://nh.ind.br/contatos.html">
-	<link rel="alternate" hreflang="pt-br" href="https://nh.ind.br/contatos.html">
+	<link rel="alternate" hreflang="pt-BR" href="https://nh.ind.br/contatos.html">
 	<link rel="alternate" hreflang="en" href="https://nh.ind.br/contatos-en.html">
 	<link rel="alternate" hreflang="es" href="https://nh.ind.br/contatos-es.html">
+	<link rel="alternate" hreflang="x-default" href="https://nh.ind.br/contatos.html">
 
 	<link href="Imgs/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png">
 	<link href="Imgs/favicon-16x16.png" rel="icon" sizes="16x16" type="image/png">
@@ -35,10 +36,9 @@
 		href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@300;400;500;600&display=swap"
 		rel="stylesheet">
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-	<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
-	<link rel="stylesheet" href="menu/sidebar.css">
-	<link rel="stylesheet" href="footer-rodape/footer.css">
-	<link rel="stylesheet" href="css/whatsapp-flutuante.css">
+	<link rel="stylesheet" href="menu/sidebar.min.css">
+	<link rel="stylesheet" href="footer-rodape/footer.min.css">
+	<link rel="stylesheet" href="css/whatsapp-flutuante.min.css">
 	<script defer src="scripts/whatsapp-flutuante.js"></script>
 
 	<style>
@@ -486,11 +486,11 @@
 
 	<aside id="sidebar" class="sidebar-container">
 		<div class="sidebar-header">
-			<a href="index.html" class="logo-icon default-logo"><img src="Imgs/favicon-32x32.png" alt="Logo Min"></a>
-			<h2 class="expanded-logo"><a href="index.html"><img src="Imgs/logo-normal.png" alt="Logo Completa"></a></h2>
+			<a href="/" class="logo-icon default-logo"><img src="Imgs/favicon-32x32.png" alt="Logo Min"></a>
+			<h2 class="expanded-logo"><a href="/"><img src="Imgs/logo-normal.png" alt="Logo Completa"></a></h2>
 		</div>
 		<nav class="sidebar-nav">
-			<div class="nav-item"><a href="index.html" class="nav-link" title="Início"><span class="nav-icon"><i
+			<div class="nav-item"><a href="/" class="nav-link" title="Início"><span class="nav-icon"><i
 							class="fa-solid fa-house"></i></span><span class="nav-text">Início</span></a></div>
 			<div class="nav-item has-submenu">
 				<a href="javascript:void(0)" class="nav-link" onclick="toggleSubmenu(this)" title="Produtos"><span
@@ -572,8 +572,8 @@
 								<div class="contact-card-icon"><i class="fab fa-whatsapp"></i></div>
 								<div class="contact-card-body">
 									<strong>WhatsApp</strong>
-									<a href="https://api.whatsapp.com/send?phone=5519981069440" target="_blank">+55 (19)
-										98106-9440</a>
+									<a href="https://api.whatsapp.com/send?phone=551934512822" target="_blank">+55 (19)
+										3451-2822</a>
 								</div>
 							</div>
 							<div class="contact-card">
@@ -592,7 +592,7 @@
 
 						<div class="hours-block">
 							<strong>Horário de Atendimento</strong>
-							<p>Segunda a Sexta: 08h00 às 18h00<br>Sábados, Domingos e Feriados: fechado</p>
+							<p>Segunda a Sexta: 07h00 às 18h00<br>Sábados, Domingos e Feriados: fechado</p>
 						</div>
 					</div>
 
@@ -690,7 +690,7 @@
 				<div class="container">
 					<div class="footer-content">
 						<div class="footer-column">
-							<img src="imgs/logo-white.png" alt="Logo Novo Horizonte" class="footer-logo">
+							<img src="Imgs/logo-white.png" alt="Logo Novo Horizonte" class="footer-logo">
 							<p>Desde 1981, transformando o agronegócio com tecnologia 100% nacional.</p>
 							<div class="social-icons">
 								<a href="#" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
@@ -717,7 +717,7 @@
 						<div class="footer-column">
 							<h5>Links Úteis</h5>
 							<ul class="footer-links">
-								<li><a href="index.html">Início</a></li>
+								<li><a href="/">Início</a></li>
 								<li><a href="sobre.html">Sobre Nós</a></li>
 								<li><a href="beneficiamento.html">Beneficiamento</a></li>
 								<li><a href="empacotamento.html">Empacotamento</a></li>
@@ -747,7 +747,6 @@
 
 	</div>
 
-	<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
 	<script>
 		document.getElementById('currentYear').textContent = new Date().getFullYear();
 	</script>
