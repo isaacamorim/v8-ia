@@ -1,0 +1,13 @@
+# Portal de Reposição: o HTML nunca fica em cache (senão o cliente continua
+# vendo a página antiga por até 30 dias depois de cada atualização).
+# CSS/JS podem ficar em cache: a página já pede com ?v=<versão>.
+<IfModule mod_headers.c>
+    <FilesMatch "\.html?$">
+        Header set Cache-Control "no-cache, must-revalidate"
+    </FilesMatch>
+</IfModule>
+<IfModule mod_expires.c>
+    <FilesMatch "\.html?$">
+        ExpiresActive Off
+    </FilesMatch>
+</IfModule>

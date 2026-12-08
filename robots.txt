@@ -16,14 +16,21 @@ Disallow: /*.php$
 
 # Crawl-delay para bots menos importantes (Bing, etc.)
 User-agent: Bingbot
+Disallow: /Reposicao/
+Disallow: /php/
+Disallow: /scripts/whatsapp-flutuante.php
+Disallow: /cdn-cgi/
+Disallow: /*.php$
 Crawl-delay: 5
 
 User-agent: Yandex
+Disallow: /Reposicao/
+Disallow: /php/
+Disallow: /scripts/whatsapp-flutuante.php
+Disallow: /cdn-cgi/
+Disallow: /*.php$
 Crawl-delay: 10
 
-# Google pode rastrear tudo
-User-agent: Googlebot
-Allow: /
 
 # Sitemap
 Sitemap: https://nh.ind.br/sitemap.xml

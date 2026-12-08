@@ -42,12 +42,12 @@
        5. CANONICAL + HREFLANG
        Rule: canonical points to this EN version.
        x-default points to the pt-BR root (main audience is BR).
-       Confirm /index_en.html and /index_es.html return HTTP 200.
+       Confirm /index-en.html and /index-es.html return HTTP 200.
        ────────────────────────────────────────────────────────────── -->
-	<link rel="canonical" href="https://nh.ind.br/index_en.html">
+	<link rel="canonical" href="https://nh.ind.br/index-en.html">
 	<link rel="alternate" hreflang="pt-BR" href="https://nh.ind.br/">
-	<link rel="alternate" hreflang="en" href="https://nh.ind.br/index_en.html">
-	<link rel="alternate" hreflang="es" href="https://nh.ind.br/index_es.html">
+	<link rel="alternate" hreflang="en" href="https://nh.ind.br/index-en.html">
+	<link rel="alternate" hreflang="es" href="https://nh.ind.br/index-es.html">
 	<link rel="alternate" hreflang="x-default" href="https://nh.ind.br/">
 
 	<!-- ──────────────────────────────────────────────────────────────
@@ -57,7 +57,7 @@
 	<meta property="og:site_name" content="Novo Horizonte — Agricultural Machines">
 	<meta property="og:locale" content="en_US">
 	<meta property="og:locale:alternate" content="pt_BR">
-	<meta property="og:url" content="https://nh.ind.br/index_en.html">
+	<meta property="og:url" content="https://nh.ind.br/index-en.html">
 	<meta property="og:title" content="Novo Horizonte — Grain Processing and Packaging Machines">
 	<meta property="og:description"
 		content="Brazilian leader in agroindustrial equipment for beans, rice, corn and cereals. Over 40 years of 100% national technology.">
@@ -162,7 +162,7 @@
   }
   </script>
 
-	<!-- SCHEMA 2/3 — WebSite + SearchAction -->
+	<!-- SCHEMA 2/3 — WebSite -->
 	<script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -174,15 +174,7 @@
     "publisher": {
       "@id": "https://nh.ind.br/#organization"
     },
-    "inLanguage": ["pt-BR", "en", "es"],
-    "potentialAction": {
-      "@type": "SearchAction",
-      "target": {
-        "@type": "EntryPoint",
-        "urlTemplate": "https://nh.ind.br/?s={search_term_string}"
-      },
-      "query-input": "required name=search_term_string"
-    }
+    "inLanguage": ["pt-BR", "en", "es"]
   }
   </script>
 
@@ -196,7 +188,7 @@
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "https://nh.ind.br/index_en.html"
+        "item": "https://nh.ind.br/index-en.html"
       }
     ]
   }
@@ -207,13 +199,13 @@
   IMPLEMENTATION NOTES
   ════════════════════════════════════════════════════════════════════
  
-  ① CANONICAL: points to /index_en.html (this page), not root /.
+  ① CANONICAL: points to /index-en.html (this page), not root /.
     Root canonical is reserved for the pt-BR version.
  
   ② HREFLANG x-default: points to / (pt-BR root) because the
     primary market and main audience is Brazil.
     If you prefer EN as default for international traffic,
-    change x-default to https://nh.ind.br/index_en.html.
+    change x-default to https://nh.ind.br/index-en.html.
  
   ③ @id "https://nh.ind.br/#organization" is THE SAME as in pt-BR.
     Schema @id nodes are global per domain — all language versions
@@ -241,8 +233,8 @@
       </section>
  
   ⑦ Confirm these URLs return HTTP 200 before publishing:
-    https://nh.ind.br/index_en.html  ← this file
-    https://nh.ind.br/index_es.html  ← Spanish version
+    https://nh.ind.br/index-en.html  ← this file
+    https://nh.ind.br/index-es.html  ← Spanish version
  
   ════════════════════════════════════════════════════════════════════
   EXPECTED RESULT IN GOOGLE SEARCH CONSOLE (after next crawl):
@@ -268,21 +260,19 @@
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
 	<!-- Bootstrap -->
-	<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
 
 	<!--CSS do menu lateral-->
-	<link rel="stylesheet" href="menu/sidebar.css">
+	<link rel="stylesheet" href="menu/sidebar.min.css">
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 	<script src="menu/sidebar.js"></script>
 
 	<!-- CSS originais do site (mantidos) -->
-	<link href="css/redesign_style.css" rel="stylesheet">
-	<link href="css/animations_on_scroll.css" rel="stylesheet">
-	<link rel="stylesheet" href="/footer-rodape/footer.css">
-	<link rel="stylesheet" href="css/whatsapp-flutuante.css">
+	<link href="css/redesign_style.min.css" rel="stylesheet">
+	<link href="css/animations_on_scroll.min.css" rel="stylesheet">
+	<link rel="stylesheet" href="/footer-rodape/footer.min.css">
+	<link rel="stylesheet" href="css/whatsapp-flutuante.min.css">
 
 	<!-- jQuery 
-	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
 	-->
 
 	<script defer src="scripts/whatsapp-flutuante.js"></script>
@@ -1191,19 +1181,29 @@
 				margin-left: 0;
 			}
 
-			.slide {
+			.carrossel-container,
+			.carrossel {
+				height: auto;
 				min-height: 100svh;
 			}
 
-			.banner-principal-product-focused {
+			.slide {
+				height: auto;
 				min-height: 100svh;
+				align-items: stretch;
+			}
+
+			.banner-principal-product-focused {
+				height: auto;
+				min-height: 100svh;
+				overflow: visible;
 			}
 
 			.banner-principal-product-focused .container {
 				flex-direction: column;
 				text-align: center;
-				padding: 90px 20px 60px;
-				gap: 24px;
+				padding: 76px 20px 48px;
+				gap: 20px;
 			}
 
 			.banner-text {
@@ -1249,16 +1249,25 @@
 				grid-template-columns: 1fr;
 			}
 
-			.carrossel-btn {
-				width: 36px;
-				height: 36px;
-				font-size: 0.9rem;
-				margin: 0 8px;
+			.carrossel-nav {
+				display: none;
 			}
 
 			.carrossel-indicators {
-				right: 14px;
-				bottom: 18px;
+				right: 0;
+				left: 0;
+				justify-content: center;
+				bottom: 20px;
+				gap: 12px;
+			}
+
+			.indicator {
+				width: 14px;
+				height: 14px;
+			}
+
+			.indicator.active {
+				width: 34px;
 			}
 
 			.banner-principal-product-focused .banner-text h1 {
@@ -1322,7 +1331,7 @@
 				</a>
 				<div class="submenu">
 					<a href="/sobre-en.html" class="nav-link">About Us</a>
-					<a href="/trabalhe_conosco-en.html" class="nav-link">Work With Us</a>
+					<a href="/trabalhe_conosco.html" class="nav-link">Work With Us</a>
 				</div>
 			</div>
 
@@ -1342,7 +1351,7 @@
 				<a href="index-es.html" hreflang="es">
 					<img src="/Imgs/bandeiras/espanhol.webp" alt="Español" title="Español" />
 				</a>
-				<a href="index.html" hreflang="pt-br">
+				<a href="/" hreflang="pt-BR">
 					<img src="/Imgs/bandeiras/portugues.webp" alt="Português" title="Português" />
 				</a>
 			</div>
@@ -1404,7 +1413,7 @@
 									<h1>Replacement in the Palm of Your Hand</h1>
 									<p>Request replacement parts quickly and easily. Your production line will never stop due to a lack of parts.</p>
 									<div class="hero-ctas">
-										<a href="/Reposicao/frontend/index-en.html" class="btn-hero-primary">
+										<a href="/Reposicao/frontend/index.html" class="btn-hero-primary">
 											Access System <i class="fas fa-arrow-right"></i>
 										</a>
 									</div>
@@ -1760,7 +1769,6 @@
 	</a>
 
 	<!-- Bootstrap JS -->
-	<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
 
 	<script>
 		// ============================================

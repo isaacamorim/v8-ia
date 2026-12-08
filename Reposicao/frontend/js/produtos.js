@@ -27,16 +27,12 @@ async function _fetchProdutos(filtros = {}) {
         return _cacheProdutos;
     }
 
-    let url = `${API_URL}/api/produtos/reposicao`;
     const params = new URLSearchParams();
     if (filtros.palavras_chave?.length) params.set("tags", filtros.palavras_chave.join(","));
     if (filtros.busca?.trim()) params.set("q", filtros.busca.trim());
-    if ([...params].length) url += "?" + params;
+    const qs = [...params].length ? `?${params}` : "";
 
-    const res = await fetch(url);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-
-    const produtos = await res.json();
+    const produtos = (await portalApi(`/produtos${qs}`)).itens;
 
     // Só armazena no cache quando não há filtros ativos
     if (!temFiltros) {
@@ -52,6 +48,7 @@ function invalidarCacheProdutos() {
     _cacheProdutos = null;
     _cacheTimestamp = 0;
 }
+
 
 /* ── Carregar e renderizar produtos ─────────────────────────── */
 async function carregarProdutos(filtros = {}) {
@@ -95,38 +92,49 @@ async function carregarProdutos(filtros = {}) {
 }
 
 /* ── Criar card ─────────────────────────────────────────────── */
-function criarCardProduto(produto) {
+/**
+ * Card de produto (catálogo e seções da página inicial: mesmo card, mesmo carrinho).
+ * opcoes (todas opcionais):
+ *   rotuloBotao  texto do botão (padrão "Adicionar")
+ *   usarCurta    mostra descricao_curta no lugar da descricao, se vier
+ *   detalhe      linha extra pequena abaixo do código (ex.: "Comprado em 03/2026")
+ */
+function criarCardProduto(produto, opcoes = {}) {
+    const rotulo = opcoes.rotuloBotao || "Adicionar";
+    const titulo = (opcoes.usarCurta && produto.descricao_curta) || produto.descricao || "";
+    const minima = Number(produto.minima) > 0 ? Number(produto.minima) : 1;
+    const passo = Number(produto.passo) > 0 ? Number(produto.passo) : 1;
+
     const card = document.createElement("div");
     card.classList.add("product-card");
     card.dataset.id = produto.id;
 
-    const imgSrc = produto.imagem
-        ? `data:image/jpeg;base64,${produto.imagem}`
-        : "img/sem-imagem.jpg";
+    const imgSrc = portalImagem(produto.imagem_url);
 
     card.innerHTML = `
         <div class="product-image-wrap">
-            <img src="${imgSrc}"
-                 alt="${produto.descricao}"
+            <img src="${esc(imgSrc)}"
+                 alt="${esc(titulo)}"
                  class="product-image"
                  loading="lazy"
                  onerror="this.src='img/sem-imagem.jpg'">
         </div>
         <div class="product-info">
-            <h4 class="product-title">${produto.descricao}</h4>
-            <p class="product-code">Cód: ${produto.cod || produto.codigo || "—"}</p>
+            <h4 class="product-title">${esc(titulo)}</h4>
+            <p class="product-code">Cód: ${esc(produto.cod || "-")}${produto.unidade ? ` · ${esc(produto.unidade)}` : ""}</p>
+            ${opcoes.detalhe ? `<p class="product-code product-detalhe">${esc(opcoes.detalhe)}</p>` : ""}
         </div>
         <div class="product-actions">
             <input
                 type="number"
                 class="qtd-input"
-                value="${produto.minima || 1}"
-                min="${produto.minima || 1}"
-                step="${produto.passo || 1}"
+                value="${minima}"
+                min="${minima}"
+                step="${passo}"
                 aria-label="Quantidade">
-            <button class="btn-add-cart" aria-label="Adicionar ao carrinho">
+            <button class="btn-add-cart" aria-label="${esc(rotulo)}: ${esc(titulo)}">
                 <i class="fas fa-cart-plus"></i>
-                <span>Adicionar</span>
+                <span>${esc(rotulo)}</span>
             </button>
         </div>
     `;
@@ -134,28 +142,26 @@ function criarCardProduto(produto) {
     const input = card.querySelector(".qtd-input");
     const btn = card.querySelector(".btn-add-cart");
 
-    btn.addEventListener("click", () => {
-        const qtd = parseInt(input.value) || produto.minima || 1;
-        adicionarAoCarrinho(
-            produto.id,
-            produto.descricao,
-            qtd,
-            produto.cod || produto.codigo,
-            imgSrc,
-            produto.minima || 1,
-            produto.passo || 1
-        );
+    btn.addEventListener("click", async () => {
+        // respeita a quantidade mínima e o passo, como o carrinho já faz
+        let qtd = parseFloat(input.value);
+        if (isNaN(qtd) || qtd < minima) qtd = minima;
+        qtd = Number((Math.ceil(qtd / passo - 1e-9) * passo).toFixed(6));
+        input.value = qtd;
+        const ok = await adicionarAoCarrinho(produto.id, produto.descricao || titulo, qtd);
+        if (!ok) return;
         // Feedback visual no botão
         btn.classList.add("added");
         btn.innerHTML = `<i class="fas fa-check"></i> <span>Adicionado</span>`;
         setTimeout(() => {
             btn.classList.remove("added");
-            btn.innerHTML = `<i class="fas fa-cart-plus"></i> <span>Adicionar</span>`;
+            btn.innerHTML = `<i class="fas fa-cart-plus"></i> <span>${esc(rotulo)}</span>`;
         }, 1800);
     });
 
     return card;
 }
+window.criarCardProduto = criarCardProduto;
 
 /* ── Barra de busca ─────────────────────────────────────────── */
 let _debounceTimer = null;

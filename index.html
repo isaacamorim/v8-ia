@@ -43,12 +43,12 @@
        5. CANONICAL + HREFLANG
        REGRA: canonical aponta para a versão pt-BR (default).
        hreflang e x-default apontam para a mesma URL base.
-       Confirmar que /index_en.html e /index_es.html existem no servidor.
+       Confirmar que /index-en.html e /index-es.html existem no servidor.
        ────────────────────────────────────────────────────────────── -->
     <link rel="canonical" href="https://nh.ind.br/">
     <link rel="alternate" hreflang="pt-BR" href="https://nh.ind.br/">
-    <link rel="alternate" hreflang="en" href="https://nh.ind.br/index_en.html">
-    <link rel="alternate" hreflang="es" href="https://nh.ind.br/index_es.html">
+    <link rel="alternate" hreflang="en" href="https://nh.ind.br/index-en.html">
+    <link rel="alternate" hreflang="es" href="https://nh.ind.br/index-es.html">
     <link rel="alternate" hreflang="x-default" href="https://nh.ind.br/">
 
     <!-- ──────────────────────────────────────────────────────────────
@@ -163,7 +163,7 @@
   </script>
 
     <!-- ─────────────────────────────────────────────────
-       8-B. WebSite + SearchAction (Sitelinks Searchbox)
+       8-B. WebSite
        ───────────────────────────────────────────────── -->
     <script type="application/ld+json">
   {
@@ -176,15 +176,7 @@
     "publisher": {
       "@id": "https://nh.ind.br/#organization"
     },
-    "inLanguage": ["pt-BR", "en", "es"],
-    "potentialAction": {
-      "@type": "SearchAction",
-      "target": {
-        "@type": "EntryPoint",
-        "urlTemplate": "https://nh.ind.br/?s={search_term_string}"
-      },
-      "query-input": "required name=search_term_string"
-    }
+    "inLanguage": ["pt-BR", "en", "es"]
   }
   </script>
 
@@ -260,8 +252,8 @@
     na página pt-BR.
 
     ⑤ hreflang: confirmar que as URLs existem no servidor:
-    - https://nh.ind.br/index_en.html ← deve retornar 200
-    - https://nh.ind.br/index_es.html ← deve retornar 200
+    - https://nh.ind.br/index-en.html ← deve retornar 200
+    - https://nh.ind.br/index-es.html ← deve retornar 200
     Se retornarem 404, remover as linhas hreflang correspondentes.
 
     ⑥ Schema @id com fragmentos (#organization, #website, #offerCatalog):
@@ -360,15 +352,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@400;700;900&display=swap" rel="stylesheet">
 
-    <!-- Bootstrap -->
-    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" as="style"
-        onload="this.onload=null;this.rel='stylesheet'">
-    <noscript>
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
-    </noscript>
 
     <!--CSS do menu lateral-->
-    <link rel="preload" href="menu/sidebar.css" as="style" onload="
+    <link rel="preload" href="menu/sidebar.min.css" as="style" onload="
     this.onload=null;
     this.rel='stylesheet'
     ">
@@ -382,28 +368,27 @@
     <script defer src="menu/sidebar.js"></script>
 
     <!-- CSS originais do site (mantidos) -->
-    <link rel="preload" href="css/redesign_style.css" as="style" onload="
+    <link rel="preload" href="css/redesign_style.min.css" as="style" onload="
     this.onload=null;
     this.rel='stylesheet'
     ">
 
-    <link rel="preload" href="css/animations_on_scroll.css" as="style" onload="
+    <link rel="preload" href="css/animations_on_scroll.min.css" as="style" onload="
     this.onload=null;
     this.rel='stylesheet'
     ">
     
-    <link rel="preload" href="/footer-rodape/footer.css" as="style" onload="
+    <link rel="preload" href="/footer-rodape/footer.min.css" as="style" onload="
         this.onload=null;
         this.rel='stylesheet'
         ">
 
-    <link rel="preload" href="css/whatsapp-flutuante.css" as="style" onload="
+    <link rel="preload" href="css/whatsapp-flutuante.min.css" as="style" onload="
     this.onload=null;
     this.rel='stylesheet'
     ">
 
     <!-- jQuery 
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
     -->
 
     <script defer src="scripts/whatsapp-flutuante.js"></script>
@@ -1332,19 +1317,31 @@
                 margin-left: 0;
             }
 
-            .slide {
+            /* Deixa o hero crescer com o conteúdo (piso = tela cheia) em vez de
+               travar em 100svh e CORTAR o texto/CTA no celular. */
+            .carrossel-container,
+            .carrossel {
+                height: auto;
                 min-height: 100svh;
             }
 
-            .banner-principal-product-focused {
+            .slide {
+                height: auto;
                 min-height: 100svh;
+                align-items: stretch;
+            }
+
+            .banner-principal-product-focused {
+                height: auto;
+                min-height: 100svh;
+                overflow: visible;
             }
 
             .banner-principal-product-focused .container {
                 flex-direction: column;
                 text-align: center;
-                padding: 90px 20px 60px;
-                gap: 24px;
+                padding: 76px 20px 48px;
+                gap: 20px;
             }
 
             .banner-text {
@@ -1390,16 +1387,27 @@
                 grid-template-columns: 1fr;
             }
 
-            .carrossel-btn {
-                width: 36px;
-                height: 36px;
-                font-size: 0.9rem;
-                margin: 0 8px;
+            /* No celular: navegação por swipe + dots (setas laterais escondidas
+               p/ não cobrir o título). Dots viram o controle principal. */
+            .carrossel-nav {
+                display: none;
             }
 
             .carrossel-indicators {
-                right: 14px;
-                bottom: 18px;
+                right: 0;
+                left: 0;
+                justify-content: center;
+                bottom: 20px;
+                gap: 12px;
+            }
+
+            .indicator {
+                width: 14px;
+                height: 14px;
+            }
+
+            .indicator.active {
+                width: 34px;
             }
 
             .banner-principal-product-focused .banner-text h1 {
@@ -1422,13 +1430,13 @@
     <aside id="sidebar" class="sidebar-container">
         <div class="sidebar-header">
             <!-- Logo miniatura (sempre visível quando menu recolhido) -->
-            <a href="/index.html" class="logo-icon default-logo">
+            <a href="/" class="logo-icon default-logo">
                 <img src="/Imgs/favicon-32x32.png" width="32" height="32" alt="Logo Min">
             </a>
     
             <!-- Logo completa (visível apenas quando menu expandido) -->
             <h2 class="expanded-logo">
-                <a href="/index.html">
+                <a href="/">
                     <img src="/Imgs/logo-normal.png" width="200" height="60" alt="Logo Completa">
                 </a>
             </h2>
@@ -1436,7 +1444,7 @@
     
         <nav class="sidebar-nav">
             <div class="nav-item">
-                <a href="/index.html" class="nav-link active" title="Início">
+                <a href="/" class="nav-link active" title="Início">
                     <span class="nav-icon"><i class="fa-solid fa-house"></i></span>
                     <span class="nav-text">Início</span>
                 </a>
@@ -1483,7 +1491,7 @@
                 <a href="index-es.html" hreflang="es">
                     <img src="/Imgs/bandeiras/espanhol.webp" width="24" height="24" alt="Español" title="Español" />
                 </a>
-                <a href="index.html" hreflang="pt-br">
+                <a href="/" hreflang="pt-br">
                     <img src="/Imgs/bandeiras/portugues.webp" width="24" height="24" alt="Português" title="Português" />
                 </a>
             </div>
@@ -1867,7 +1875,7 @@
                         <div class="footer-column">
                             <h5>Links Úteis</h5>
                             <ul class="footer-links">
-                                <li><a href="/index.html">Início</a></li>
+                                <li><a href="/">Início</a></li>
                                 <li><a href="/sobre.html">Sobre Nós</a></li>
                                 <li><a href="/beneficiamento.html">Beneficiamento</a></li>
                                 <li><a href="/empacotamento.html">Empacotamento</a></li>
@@ -1906,7 +1914,6 @@
     </a>
 
     <!-- Bootstrap JS -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
 
     <script>
         // ============================================

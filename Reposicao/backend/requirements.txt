@@ -2,6 +2,9 @@ Flask
 Flask_SQLAlchemy
 Flask_Bcrypt
 Flask-Session
+Flask-Cors
+oracledb>=3,<4
+python-dotenv
 pywhatkit
 google-api-python-client
 google-auth-httplib2

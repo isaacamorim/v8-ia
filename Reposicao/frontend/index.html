@@ -1,556 +1,35 @@
+<!-- frontend/index.html - portal de reposição (backend: nh-platform /api/portal) -->
 <!DOCTYPE html>
 <html lang="pt-br">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reposição de Peças – Em Breve | Novo Horizonte</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Reposição de Peças – Novo Horizonte</title>
+    <meta name="description" content="Sistema de reposição de peças Novo Horizonte – exclusivo para clientes.">
     <meta name="robots" content="noindex, nofollow">
 
     <link href="/Imgs/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@300;400;500;600&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="../../menu/sidebar.css">
+    <link href="/Imgs/favicon-16x16.png" rel="icon" sizes="16x16" type="image/png">
 
-    <style>
-        :root {
-            --red: #D52029;
-            --red-dark: #A8181F;
-            --red-light: #FF3B45;
-            --black: #111111;
-            --dark: #1A1A1A;
-            --gray-700: #373637;
-            --gray-500: #6B6B6B;
-            --gray-300: #CACACA;
-            --gray-100: #F4F4F4;
-            --white: #FFFFFF;
-            --font-head: 'Barlow Condensed', sans-serif;
-            --font-body: 'Barlow', sans-serif;
-        }
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 
-        *,
-        *::before,
-        *::after {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+    <!-- Estilos do site (menu lateral + rodapé) -->
+    <link rel="stylesheet" href="../../menu/sidebar.css?v=20260918-portal">
+    <link rel="stylesheet" href="../../footer-rodape/footer.css?v=20260918-portal">
 
-        body {
-            font-family: var(--font-body);
-            background: var(--gray-100);
-            color: var(--gray-700);
-            display: flex;
-            min-height: 100vh;
-            overflow-x: hidden;
-        }
-
-        /* ── SIDEBAR PLACEHOLDER ── */
-        .main-content-wrapper {
-            flex: 1;
-            min-width: 0;
-            margin-left: 80px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-            position: relative;
-            padding: 40px 0;
-        }
-
-        @media (max-width: 768px) {
-            .main-content-wrapper {
-                margin-left: 0;
-            }
-        }
-
-        /* ── BACKGROUND TEXTURE ── */
-        .bg-texture {
-            position: fixed;
-            inset: 0;
-            z-index: 0;
-            overflow: hidden;
-            pointer-events: none;
-        }
-
-        /* grade de pontos sutis */
-        .bg-texture::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background-image: radial-gradient(circle, rgba(213, 32, 41, 0.08) 1px, transparent 1px);
-            background-size: 36px 36px;
-        }
-
-        /* vinheta clara nas bordas */
-        .bg-texture::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(ellipse at center, transparent 50%, rgba(230, 230, 230, 0.6) 100%);
-        }
-
-        /* círculos decorativos */
-        .circle-1,
-        .circle-2,
-        .circle-3 {
-            position: absolute;
-            border-radius: 50%;
-            border: 1px solid rgba(213, 32, 41, 0.10);
-        }
-
-        .circle-1 {
-            width: 600px;
-            height: 600px;
-            top: -200px;
-            right: -200px;
-        }
-
-        .circle-2 {
-            width: 400px;
-            height: 400px;
-            bottom: -150px;
-            left: -100px;
-            border-color: rgba(213, 32, 41, 0.06);
-        }
-
-        .circle-3 {
-            width: 220px;
-            height: 220px;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            border-color: rgba(213, 32, 41, 0.15);
-            animation: pulse-ring 4s ease-in-out infinite;
-        }
-
-        @keyframes pulse-ring {
-
-            0%,
-            100% {
-                transform: translate(-50%, -50%) scale(1);
-                opacity: 0.15;
-            }
-
-            50% {
-                transform: translate(-50%, -50%) scale(1.12);
-                opacity: 0.4;
-            }
-        }
-
-        /* linha vermelha de acento no topo */
-        .accent-bar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: var(--red);
-            z-index: 100;
-        }
-
-        /* ── CARD CENTRAL ── */
-        .card-center {
-            position: relative;
-            z-index: 10;
-            width: 90%;
-            max-width: 680px;
-            padding: 64px 56px 56px;
-            background: var(--white);
-            border: 1px solid var(--gray-300);
-            border-top: 3px solid var(--red);
-            border-radius: 8px;
-            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.08);
-            text-align: center;
-            animation: fadeSlideUp 0.7s cubic-bezier(0.4, 0, 0.2, 1) both;
-        }
-
-        @keyframes fadeSlideUp {
-            from {
-                opacity: 0;
-                transform: translateY(32px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* ── ÍCONE CENTRAL ── */
-        .icon-wrap {
-            width: 88px;
-            height: 88px;
-            border-radius: 50%;
-            background: rgba(213, 32, 41, 0.07);
-            border: 1px solid rgba(213, 32, 41, 0.2);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 32px;
-            font-size: 2rem;
-            color: var(--red);
-            animation: icon-pulse 3s ease-in-out infinite;
-        }
-
-        @keyframes icon-pulse {
-
-            0%,
-            100% {
-                box-shadow: 0 0 0 0 rgba(213, 32, 41, 0);
-            }
-
-            50% {
-                box-shadow: 0 0 0 14px rgba(213, 32, 41, 0.06);
-            }
-        }
-
-        /* ── BADGE ── */
-        .badge-eyebrow {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-family: var(--font-head);
-            font-size: 0.68rem;
-            font-weight: 700;
-            letter-spacing: 4px;
-            text-transform: uppercase;
-            color: var(--red-dark);
-            background: rgba(213, 32, 41, 0.07);
-            border: 1px solid rgba(213, 32, 41, 0.22);
-            padding: 5px 14px;
-            border-radius: 50px;
-            margin-bottom: 22px;
-        }
-
-        .badge-dot {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: var(--red);
-            animation: blink 1.4s ease-in-out infinite;
-        }
-
-        @keyframes blink {
-
-            0%,
-            100% {
-                opacity: 1;
-            }
-
-            50% {
-                opacity: 0.2;
-            }
-        }
-
-        /* ── TÍTULO ── */
-        .card-center h1 {
-            font-family: var(--font-head);
-            font-size: clamp(2.2rem, 5vw, 3.4rem);
-            font-weight: 900;
-            text-transform: uppercase;
-            line-height: 1.0;
-            letter-spacing: -0.5px;
-            margin-bottom: 8px;
-            color: var(--dark);
-        }
-
-        .card-center h1 span {
-            color: var(--red);
-            display: block;
-        }
-
-        /* ── SUBTÍTULO ── */
-        .card-center .subtitle {
-            font-family: var(--font-body);
-            font-size: 1rem;
-            font-weight: 400;
-            color: var(--gray-500);
-            line-height: 1.75;
-            max-width: 480px;
-            margin: 0 auto 40px;
-        }
-
-        /* ── DIVISOR ── */
-        .divider {
-            width: 48px;
-            height: 3px;
-            background: var(--red);
-            margin: 18px auto 28px;
-            border-radius: 2px;
-        }
-
-        /* ── CARDS DE STATUS ── */
-        .status-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 14px;
-            margin-bottom: 40px;
-        }
-
-        .status-card {
-            padding: 18px 14px;
-            background: var(--gray-100);
-            border: 1px solid var(--gray-300);
-            border-radius: 6px;
-            transition: all 0.3s ease;
-        }
-
-        .status-card:hover {
-            border-color: rgba(213, 32, 41, 0.35);
-            background: rgba(213, 32, 41, 0.04);
-            box-shadow: 0 4px 16px rgba(213, 32, 41, 0.08);
-        }
-
-        .status-card-icon {
-            font-size: 1.2rem;
-            color: var(--red);
-            margin-bottom: 8px;
-        }
-
-        .status-card h4 {
-            font-family: var(--font-head);
-            font-size: 0.78rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            color: var(--dark);
-            margin-bottom: 4px;
-        }
-
-        .status-card p {
-            font-size: 0.76rem;
-            color: var(--gray-500);
-            line-height: 1.5;
-            margin: 0;
-        }
-
-        /* ── BARRA DE PROGRESSO ── */
-        .progress-section {
-            margin-bottom: 40px;
-            text-align: left;
-        }
-
-        .progress-label {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 10px;
-        }
-
-        .progress-label span:first-child {
-            font-family: var(--font-head);
-            font-size: 0.72rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 2.5px;
-            color: var(--gray-500);
-        }
-
-        .progress-label span:last-child {
-            font-family: var(--font-head);
-            font-size: 0.88rem;
-            font-weight: 700;
-            color: var(--red);
-        }
-
-        .progress-track {
-            height: 4px;
-            background: var(--gray-300);
-            border-radius: 2px;
-            overflow: hidden;
-        }
-
-        .progress-fill {
-            height: 100%;
-            width: 72%;
-            background: linear-gradient(90deg, var(--red-dark), var(--red-light));
-            border-radius: 2px;
-            position: relative;
-            animation: progress-grow 1.4s cubic-bezier(0.4, 0, 0.2, 1) both 0.3s;
-        }
-
-        @keyframes progress-grow {
-            from {
-                width: 0;
-            }
-
-            to {
-                width: 72%;
-            }
-        }
-
-        .progress-fill::after {
-            content: '';
-            position: absolute;
-            right: 0;
-            top: 0;
-            bottom: 0;
-            width: 24px;
-            background: linear-gradient(90deg, transparent, rgba(255, 100, 80, 0.6));
-            animation: shimmer 2s ease-in-out infinite 1.7s;
-        }
-
-        @keyframes shimmer {
-
-            0%,
-            100% {
-                opacity: 0;
-            }
-
-            50% {
-                opacity: 1;
-            }
-        }
-
-        /* ── SEGURANÇA ── */
-        .security-banner {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            padding: 16px 20px;
-            background: rgba(213, 32, 41, 0.04);
-            border: 1px solid rgba(213, 32, 41, 0.18);
-            border-left: 3px solid var(--red);
-            border-radius: 6px;
-            margin-bottom: 36px;
-            text-align: left;
-        }
-
-        .security-banner i {
-            font-size: 1.4rem;
-            color: var(--red);
-            flex-shrink: 0;
-        }
-
-        .security-banner p {
-            font-size: 0.85rem;
-            line-height: 1.55;
-            color: var(--gray-500);
-            margin: 0;
-        }
-
-        .security-banner strong {
-            display: block;
-            font-family: var(--font-head);
-            font-size: 0.78rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            color: var(--dark);
-            margin-bottom: 3px;
-        }
-
-        /* ── CTA ── */
-        .cta-row {
-            display: flex;
-            gap: 12px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .btn-primary {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 13px 28px;
-            background: var(--red);
-            color: var(--white);
-            font-family: var(--font-head);
-            font-size: 0.85rem;
-            font-weight: 700;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            border-radius: 6px;
-            text-decoration: none;
-            border: 2px solid var(--red);
-            transition: all 0.3s ease;
-            cursor: pointer;
-        }
-
-        .btn-primary:hover {
-            background: var(--red-dark);
-            border-color: var(--red-dark);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 24px rgba(213, 32, 41, 0.35);
-            color: var(--white);
-        }
-
-        .btn-secondary {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 13px 24px;
-            background: transparent;
-            color: var(--gray-700);
-            font-family: var(--font-head);
-            font-size: 0.85rem;
-            font-weight: 600;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            border-radius: 6px;
-            text-decoration: none;
-            border: 2px solid var(--gray-300);
-            transition: all 0.3s ease;
-        }
-
-        .btn-secondary:hover {
-            border-color: var(--gray-500);
-            color: var(--dark);
-        }
-
-        /* ── RODAPÉ MINI ── */
-        .card-footer-mini {
-            margin-top: 36px;
-            padding-top: 24px;
-            border-top: 1px solid var(--gray-300);
-            font-family: var(--font-head);
-            font-size: 0.68rem;
-            font-weight: 600;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            color: var(--gray-300);
-        }
-
-        /* ── RESPONSIVE ── */
-        @media (max-width: 600px) {
-            .card-center {
-                padding: 44px 28px 40px;
-            }
-
-            .status-grid {
-                grid-template-columns: 1fr;
-                gap: 10px;
-            }
-
-            .cta-row {
-                flex-direction: column;
-            }
-
-            .btn-primary,
-            .btn-secondary {
-                justify-content: center;
-            }
-        }
-    </style>
+    <!-- CSS do sistema de Reposição -->
+    <link rel="stylesheet" href="css/main.css?v=20260918-ajuda3">
+    <link rel="stylesheet" href="css/inicio.css?v=20261203-portal">
 </head>
 
 <body>
 
-    <div class="accent-bar"></div>
-
-    <!-- Fundo decorativo -->
-    <div class="bg-texture">
-        <div class="circle-1"></div>
-        <div class="circle-2"></div>
-        <div class="circle-3"></div>
-    </div>
-
-    <!-- Menu lateral do site principal -->
+    <!-- ═══════════════════════════════════════════════════════
+         MENU LATERAL (site principal — mantido intacto)
+    ═══════════════════════════════════════════════════════ -->
     <button class="sidebar-toggle" onclick="toggleSidebar()" aria-label="Abrir menu lateral">
         <img src="../../Imgs/favicon-32x32.png" alt="Logo Min">
     </button>
@@ -558,11 +37,11 @@
 
     <aside id="sidebar" class="sidebar-container">
         <div class="sidebar-header">
-            <a href="../../index.html" class="logo-icon default-logo">
+            <a href="/" class="logo-icon default-logo">
                 <img src="../../Imgs/favicon-32x32.png" alt="Logo Min">
             </a>
             <h2 class="expanded-logo">
-                <a href="../../index.html">
+                <a href="/">
                     <img src="../../Imgs/logo-normal.png" alt="Novo Horizonte">
                 </a>
             </h2>
@@ -570,7 +49,7 @@
 
         <nav class="sidebar-nav">
             <div class="nav-item">
-                <a href="../../index.html" class="nav-link" title="Início">
+                <a href="/" class="nav-link" title="Início">
                     <span class="nav-icon"><i class="fa-solid fa-house"></i></span>
                     <span class="nav-text">Início</span>
                 </a>
@@ -598,7 +77,7 @@
                 </div>
             </div>
             <div class="nav-item">
-                <a href="index.html" class="nav-link active" title="Reposição">
+                <a href="../../Reposicao/frontend/index.html" class="nav-link active" title="Reposição">
                     <span class="nav-icon"><i class="fas fa-tools"></i></span>
                     <span class="nav-text">Reposição</span>
                 </a>
@@ -607,106 +86,328 @@
 
         <div class="sidebar-footer">
             <div class="language-switcher">
-                <a href="#" hreflang="en-us"><img src="../../Imgs/bandeiras/ingles.png" alt="English"></a>
-                <a href="#" hreflang="es"><img src="../../Imgs/bandeiras/espanhol.png" alt="Español"></a>
-                <a href="#" hreflang="pt-br"><img src="../../Imgs/bandeiras/portugues.png" alt="Português"></a>
+                <a href="contatos-en.html" hreflang="en-us">
+                    <img src="../../Imgs/bandeiras/ingles.webp" alt="English">
+                </a>
+                <a href="contatos-es.html" hreflang="es">
+                    <img src="../../Imgs/bandeiras/espanhol.webp" alt="Español">
+                </a>
+                <a href="contatos.html" hreflang="pt-br">
+                    <img src="../../Imgs/bandeiras/portugues.webp" alt="Português">
+                </a>
             </div>
         </div>
 
         <button class="close-btn" onclick="closeSidebar()" aria-label="Fechar menu">✕</button>
     </aside>
 
-    <!-- ── CONTEÚDO PRINCIPAL ── -->
-    <div class="main-content-wrapper">
-        <div class="card-center">
 
-            <!-- ícone -->
-            <div class="icon-wrap">
-                <i class="fas fa-shield-alt"></i>
-            </div>
+    <!-- ═══════════════════════════════════════════════════════
+         OVERLAY DE VERIFICAÇÃO / LOGIN
+    ═══════════════════════════════════════════════════════ -->
+    <section class="verify-overlay" id="verifyOverlay">
 
-            <!-- badge -->
-            <div class="badge-eyebrow">
-                <span class="badge-dot"></span>
-                Em desenvolvimento
-            </div>
-
-            <!-- título -->
-            <h1>
-                Sistema de Reposição
-                <span>Em Breve</span>
-            </h1>
-
-            <div class="divider"></div>
-
-            <!-- subtítulo -->
-            <p class="subtitle">
-                Estamos finalizando o sistema de reposição de peças exclusivo para nossos clientes.
-                A plataforma será lançada em breve, com mais segurança e praticidade para a sua operação.
+        <!-- Login: CNPJ + senha -->
+        <div class="verify-box" id="boxVerificacao">
+            <img src="../../Imgs/logo-normal.png" alt="Novo Horizonte - Indústria de Máquinas Agrícolas" style="width:220px;max-width:80%;height:auto;margin:0 auto 22px;display:block;">
+            <h2>Acesso ao Sistema</h2>
+            <p id="verifyDesc" style="font-size:.88rem;color:#6B6B6B;margin-bottom:18px;line-height:1.6">
+                Entre com o CNPJ da sua empresa e sua senha.
             </p>
+            <form id="verificacaoRapida" novalidate>
+                <input type="text" id="docQuick" placeholder="00.000.000/0001-00" autocomplete="username"
+                    inputmode="numeric" aria-label="CNPJ ou CPF">
+                <input type="password" id="senhaLogin" placeholder="Sua senha" autocomplete="current-password"
+                    aria-label="Senha">
+                <button type="submit">
+                    Entrar <i class="fas fa-sign-in-alt"></i>
+                </button>
+            </form>
+            <button type="button" class="link-acesso" onclick="abrirPrimeiroAcesso()"
+                style="margin-top:8px;">
+                Primeiro acesso ou esqueci minha senha
+            </button>
+            <button type="button" class="link-acesso" onclick="abrirAjuda('entrar')" style="margin-top:4px;">
+                <i class="fas fa-circle-question"></i> Precisa de ajuda para entrar?
+            </button>
+        </div>
 
-            <!-- progresso -->
-            <div class="progress-section">
-                <div class="progress-label">
-                    <span>Progresso de desenvolvimento</span>
-                    <span>72%</span>
+        <!-- Primeiro acesso / esqueci a senha -->
+        <div class="verify-box" id="boxAcesso" style="display:none;">
+            <img src="../../Imgs/logo-normal.png" alt="Novo Horizonte - Indústria de Máquinas Agrícolas" style="width:220px;max-width:80%;height:auto;margin:0 auto 22px;display:block;">
+            <h2>Primeiro acesso</h2>
+            <p id="acessoDesc" style="font-size:.88rem;color:#6B6B6B;margin-bottom:18px;line-height:1.6">
+                Informe o CNPJ da empresa. Vamos mandar um link para criar a senha
+                no e-mail que já está no nosso cadastro.
+            </p>
+            <form id="formAcesso" novalidate>
+                <input type="text" id="docAcesso" placeholder="00.000.000/0001-00" inputmode="numeric"
+                    aria-label="CNPJ ou CPF">
+                <div id="grupoContato" style="display:none;">
+                    <input type="text" id="contatoNome" placeholder="Seu nome" autocomplete="name" aria-label="Nome">
+                    <input type="email" id="contatoEmail" placeholder="Seu e-mail" autocomplete="email" aria-label="E-mail">
+                    <input type="tel" id="contatoTelefone" placeholder="Telefone com DDD" autocomplete="tel"
+                        aria-label="Telefone">
                 </div>
-                <div class="progress-track">
-                    <div class="progress-fill"></div>
+                <button type="submit" id="btnAcesso">Enviar <i class="fas fa-paper-plane"></i></button>
+            </form>
+            <button type="button" class="link-acesso" id="btnEmailMudou" onclick="emailDoCadastroMudou()"
+                style="margin-top:8px;display:none;">
+                Não tenho mais acesso a esse e-mail
+            </button>
+            <div id="acessoResultado" style="display:none;font-size:.9rem;line-height:1.6;margin-top:6px;"></div>
+            <button type="button" onclick="voltarParaVerificacao()" style="margin-top:8px;">
+                <i class="fas fa-arrow-left"></i> Voltar
+            </button>
+        </div>
+
+        <!-- Animação de login bem-sucedido -->
+        <div id="loginSucesso" class="pedido-sucesso">
+            <div class="pedido-conteudo">
+                <img src="../../Imgs/Logo_NH_simples.png" alt="Novo Horizonte" class="pedido-logo">
+                <div class="checkmark"></div>
+                <p>Bem-vindo(a)!<br><small>Acesso liberado com sucesso.</small></p>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════════════
+         HEADER DO APP (visível após login)
+    ═══════════════════════════════════════════════════════ -->
+    <header id="appHeader" style="display:none;" role="banner">
+        <div class="client-status">
+            <span class="client-name" id="clientName"></span>
+            <span class="client-doc" id="clientDoc"></span>
+        </div>
+        <div class="header-actions">
+            <button class="logout-btn" type="button" onclick="abrirAjuda()" aria-label="Como pedir uma peça">
+                <i class="fas fa-circle-question"></i>
+                <span>Como pedir</span>
+            </button>
+            <button class="logout-btn" type="button" onclick="abrirMeusOrcamentos()" aria-label="Meus orçamentos">
+                <i class="fas fa-file-alt"></i>
+                <span>Meus orçamentos</span>
+            </button>
+            <a class="logout-btn" href="documentos.html" aria-label="Meus documentos">
+                <i class="fas fa-folder-open"></i>
+                <span>Meus Documentos</span>
+            </a>
+            <button class="logout-btn" type="button" onclick="sairPortal()" aria-label="Sair do portal">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Sair</span>
+            </button>
+            <div class="cart-icon" id="cartIcon" role="button" tabindex="0" aria-label="Abrir carrinho">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cartCount" aria-live="polite">0</span>
+            </div>
+        </div>
+    </header>
+
+
+    <!-- ═══════════════════════════════════════════════════════
+         CONTROLES: BUSCA + FILTROS
+    ═══════════════════════════════════════════════════════ -->
+    <!-- ═══════════════════════════════════════════════════════
+         PÁGINA INICIAL: representante, máquinas e áreas de peças
+         (montado por js/inicio.js; some sozinho se o servidor não tiver os dados)
+    ═══════════════════════════════════════════════════════ -->
+    <div class="inicio-portal" id="inicioPortal" hidden>
+        <div class="inicio-topo" id="inicioTopo" hidden>
+            <div class="inicio-rep" id="repBox" hidden>
+                <label for="repSelect">Atendendo:</label>
+                <select id="repSelect" class="inicio-select" aria-label="Empresa que você está atendendo"></select>
+            </div>
+            <button type="button" class="inicio-link" id="btnMinhasMaq" hidden>
+                <i class="fas fa-tractor" aria-hidden="true"></i> Minhas máquinas
+            </button>
+        </div>
+
+        <div class="inicio-aviso" id="maqAviso" role="region" aria-label="Suas máquinas" hidden>
+            <div class="inicio-aviso-icone" aria-hidden="true"><i class="fas fa-tractor"></i></div>
+            <div class="inicio-aviso-texto">
+                <strong>Confirme as máquinas que você tem</strong>
+                <span id="maqAvisoQtd"></span>
+            </div>
+            <button type="button" class="inicio-btn inicio-btn-principal" id="btnConfirmarMaq">Confirmar agora</button>
+        </div>
+
+        <section class="inicio-secao" id="secPecas" aria-labelledby="secPecasTitulo" hidden>
+            <h2 class="inicio-secao-titulo" id="secPecasTitulo"><i class="fas fa-tractor" aria-hidden="true"></i> Peças das minhas máquinas</h2>
+            <div class="inicio-grid"></div>
+            <button type="button" class="inicio-vermais" aria-expanded="false" hidden>Ver mais</button>
+        </section>
+
+        <section class="inicio-secao" id="secCompradas" aria-labelledby="secCompradasTitulo" hidden>
+            <h2 class="inicio-secao-titulo" id="secCompradasTitulo"><i class="fas fa-clock-rotate-left" aria-hidden="true"></i> Compradas anteriormente</h2>
+            <div class="inicio-grid"></div>
+            <button type="button" class="inicio-vermais" aria-expanded="false" hidden>Ver mais</button>
+        </section>
+
+        <section class="inicio-secao" id="secMaisVendidos" aria-labelledby="secMaisVendidosTitulo" hidden>
+            <h2 class="inicio-secao-titulo" id="secMaisVendidosTitulo"><i class="fas fa-star" aria-hidden="true"></i> Mais vendidos</h2>
+            <div class="inicio-grid"></div>
+            <button type="button" class="inicio-vermais" aria-expanded="false" hidden>Ver mais</button>
+        </section>
+
+        <h2 class="inicio-catalogo-titulo" id="catalogoTitulo" hidden>Todas as peças</h2>
+    </div>
+
+    <!-- Painel das máquinas (Tenho / Não tenho mais) -->
+    <div class="maq-fundo" id="maqModal" hidden>
+        <div class="maq-painel" role="dialog" aria-modal="true" aria-labelledby="maqTitulo" tabindex="-1">
+            <div class="maq-cab">
+                <h2 id="maqTitulo">Minhas máquinas</h2>
+                <button type="button" class="maq-fechar" id="maqFechar" aria-label="Fechar">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="maq-corpo">
+                <div id="maqLista" aria-live="polite"></div>
+                <button type="button" class="inicio-link" id="maqVerTodas" hidden>Ver todas as minhas máquinas</button>
+            </div>
+            <div class="maq-rodape">
+                <button type="button" class="maq-nao-achou" id="maqNaoAchou" aria-expanded="false" aria-controls="maqBuscaArea">
+                    <i class="fas fa-magnifying-glass" aria-hidden="true"></i> Não achou sua máquina?
+                </button>
+                <div id="maqBuscaArea" hidden>
+                    <input type="search" class="maq-busca-campo" id="maqBusca" autocomplete="off"
+                        placeholder="Digite o nome da máquina" aria-label="Buscar o nome da sua máquina">
+                    <div id="maqModelos" aria-live="polite"></div>
                 </div>
             </div>
-
-            <!-- cards de status -->
-            <div class="status-grid">
-                <div class="status-card">
-                    <div class="status-card-icon"><i class="fas fa-check-circle"></i></div>
-                    <h4>Catálogo</h4>
-                    <p>Estrutura de peças concluída</p>
-                </div>
-                <div class="status-card">
-                    <div class="status-card-icon"><i class="fas fa-cog fa-spin" style="animation-duration:3s"></i></div>
-                    <h4>Segurança</h4>
-                    <p>Autenticação em validação</p>
-                </div>
-                <div class="status-card">
-                    <div class="status-card-icon"><i class="fas fa-clock"></i></div>
-                    <h4>Pedidos</h4>
-                    <p>Fluxo em testes finais</p>
-                </div>
-            </div>
-
-            <!-- banner de segurança -->
-            <div class="security-banner">
-                <i class="fas fa-lock"></i>
-                <p>
-                    <strong>Garantindo a sua segurança</strong>
-                    Estamos reforçando os protocolos de autenticação e criptografia para que seus pedidos e dados sejam
-                    sempre tratados com máxima proteção.
-                </p>
-            </div>
-
-            <!-- CTAs -->
-            <div class="cta-row">
-                <a href="../../index.html" class="btn-primary">
-                    <i class="fas fa-home"></i> Voltar ao Site
-                </a>
-                <a href="../../contatos.html" class="btn-secondary">
-                    <i class="fas fa-envelope"></i> Fale Conosco
-                </a>
-            </div>
-
-            <!-- rodapé mini -->
-            <div class="card-footer-mini">
-                &copy; <span id="ano"></span> Novo Horizonte — Limeira, SP
-            </div>
-
         </div>
     </div>
 
-    <script src="../../menu/sidebar.js"></script>
-    <script>
-        document.getElementById('ano').textContent = new Date().getFullYear();
-    </script>
+    <main class="main-container" id="conteudoPrincipal" style="display:none;" role="main">
+        <section class="filters-header" aria-label="Busca e filtros">
+
+            <div id="searchToggleArea">
+                <button id="btnBuscar" type="button">
+                    <i class="fas fa-search"></i> Buscar
+                </button>
+            </div>
+
+            <button id="btnFiltrar" type="button" aria-haspopup="true">
+                <i class="fas fa-sliders-h"></i> Filtros
+                <span class="filter-count" id="filterCount" aria-live="polite"></span>
+            </button>
+
+        </section>
+
+        <!-- Barra de busca (toggle) -->
+        <div id="searchBarContainer" style="display:none; width:100%; margin-bottom:12px;">
+            <div class="search-bar">
+                <i class="fas fa-search" style="color:var(--gray-500);flex-shrink:0;"></i>
+                <input type="text" id="searchInput" class="search-input" placeholder="Buscar código, descrição..."
+                    autocomplete="off" aria-label="Campo de busca">
+                <button id="btnCloseSearch" class="close-search" type="button" aria-label="Fechar busca">
+                    &times;
+                </button>
+            </div>
+        </div>
+    </main>
+
+
+    <!-- ═══════════════════════════════════════════════════════
+         GRID DE PRODUTOS
+    ═══════════════════════════════════════════════════════ -->
+    <section class="products-section" id="productsGrid" aria-label="Produtos" aria-live="polite">
+        <!-- Preenchido por produtos.js -->
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════════════
+         CARRINHO SIDEBAR
+    ═══════════════════════════════════════════════════════ -->
+    <aside class="cart-sidebar" role="complementary" aria-label="Carrinho">
+        <div class="cart-header">
+            <h2><i class="fas fa-shopping-cart"></i> Carrinho</h2>
+            <button class="btn-fechar-cart" type="button" aria-label="Fechar carrinho">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-items">
+            <!-- Preenchido por carrinho.js -->
+        </div>
+        <div class="cart-footer">
+            <label class="copy-email-field" for="emailCopiaPedido">
+                <span>Receber cópia no e-mail</span>
+                <input id="emailCopiaPedido" type="email" autocomplete="email" placeholder="seu@email.com">
+            </label>
+            <label class="copy-email-field" for="obsPedido">
+                <span>Observação (opcional)</span>
+                <textarea id="obsPedido" rows="2" maxlength="2000"
+                    placeholder="Ex.: máquina, urgência, forma de entrega..."></textarea>
+            </label>
+            <button id="enviar-pedido" type="button" disabled>
+                <i class="fas fa-paper-plane"></i> Pedir orçamento
+            </button>
+        </div>
+    </aside>
+
+
+    <!-- ═══════════════════════════════════════════════════════
+         FILTROS SIDEBAR
+    ═══════════════════════════════════════════════════════ -->
+    <aside class="filter-sidebar" role="complementary" aria-label="Filtros">
+        <div class="filter-header">
+            <h3>Filtros</h3>
+            <button class="apply-filter" type="button">Aplicar</button>
+        </div>
+        <div class="filter-options">
+            <!-- Preenchido por filtros.js -->
+        </div>
+    </aside>
+
+
+    <!-- Animação de pedido enviado -->
+    <div id="pedidoSucesso" class="pedido-sucesso" aria-live="assertive">
+        <div class="pedido-conteudo">
+            <img src="../../Imgs/Logo_NH_simples.png" alt="Novo Horizonte" class="pedido-logo" onerror="this.style.display='none'">
+            <div class="checkmark"></div>
+            <p id="pedidoSucessoTexto">Pedido de orçamento enviado!<br><small>Em breve entraremos em contato.</small></p>
+        </div>
+    </div>
+
+    <!-- Meus orçamentos -->
+    <aside class="cart-sidebar" id="orcamentosSidebar" role="complementary" aria-label="Meus orçamentos">
+        <div class="cart-header">
+            <h2><i class="fas fa-file-alt"></i> Meus orçamentos</h2>
+            <button class="btn-fechar-cart" type="button" aria-label="Fechar"
+                onclick="document.getElementById('orcamentosSidebar').classList.remove('active')">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="orcamentosLista"></div>
+    </aside>
+
+    <!-- Toasts -->
+    <div id="toastContainer" aria-live="polite" aria-atomic="false"></div>
+
+
+    <!-- ═══════════════════════════════════════════════════════
+         SCRIPTS — ordem obrigatória
+         1. config   → constantes (API_URL, CACHE_TTL)
+         2. ui       → helpers visuais (sem dependências)
+         3. filtros  → filtros sidebar
+         4. carrinho → gerenciamento do carrinho
+         5. produtos → grid de produtos + busca
+         6. inicio   → áreas da página inicial, máquinas, representante
+         7. auth     → login / verificação CNPJ
+         8. sidebar  → menu lateral do site
+    ═══════════════════════════════════════════════════════ -->
+    <script src="js/config.js?v=20261203-portal"></script>
+    <script src="js/ui.js?v=20260918-portal"></script>
+    <script src="js/filtros.js?v=20260918-portal"></script>
+    <script src="js/carrinho.js?v=20260918-portal"></script>
+    <script src="js/produtos.js?v=20261203-portal"></script>
+    <script src="js/inicio.js?v=20261203-portal"></script>
+    <script src="js/zoom.js?v=20260922-zoom"></script>
+    <script src="js/ajuda.js?v=20260918-ajuda3"></script>
+    <script src="js/auth.js?v=20261203-portal"></script>
+    <script src="../../menu/sidebar.js?v=20260918-portal"></script>
 
 </body>
 
