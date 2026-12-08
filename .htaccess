@@ -76,6 +76,15 @@ RewriteRule ^maq/pnh/pnh400-en\.html$ https://nh.ind.br/maq/pnh400/pnh400-en.htm
 RewriteRule ^maq/pnh/pnh400-es\.html$ https://nh.ind.br/maq/pnh400/pnh400-es.html [R=301,L,NE]
 RewriteRule ^maq/snh/smnh_(en|es)\.html$ https://nh.ind.br/maq/snh/smnh-$1.html [R=301,L,NE]
 RewriteRule ^maq/(bjnh|cknh|crnh|csnh|enfnh|mgnh|pnh400|ptnh|spnh|tcnh|ttnh)/\1_(en|es)\.html$ https://nh.ind.br/maq/$1/$1-$2.html [R=301,L,NE]
+# SEO (auditoria 404 Search Console, 2026-12): variantes que ainda retornavam 404
+RewriteRule ^maq/crnh/\.crnh\.html$ https://nh.ind.br/maq/crnh/crnh.html [R=301,L,NE]
+RewriteRule ^maq/emanh/ema(-(en|es))?\.html$ https://nh.ind.br/maq/emanh/emanh$1.html [R=301,L,NE]
+RewriteRule ^maq/ema/emanh-(en|es)\.html$ https://nh.ind.br/maq/emanh/emanh-$1.html [R=301,L,NE]
+RewriteRule ^maq/smnh/smnh-(en|es)\.html$ https://nh.ind.br/maq/snh/smnh-$1.html [R=301,L,NE]
+RewriteRule ^maq/pnh60/pnh60-(en|es)\.html$ https://nh.ind.br/maq/bsnh/pnh60-$1.html [R=301,L,NE]
+RewriteRule ^maq/bsnh/bsnh-(en|es)\.html$ https://nh.ind.br/maq/bsnh/pnh60-$1.html [R=301,L,NE]
+RewriteRule ^trabalhe_conosco-(en|es)\.html$ https://nh.ind.br/trabalhe_conosco.html [R=301,L,NE]
+RewriteRule ^produtos-(en|es)\.html$ https://nh.ind.br/beneficiamento-$1.html [R=301,L,NE]
 RewriteCond %{SERVER_PORT} 80
 RewriteCond %{REQUEST_URI} !^/\.well-known/acme-challenge/[0-9a-zA-Z_-]+$
 RewriteCond %{REQUEST_URI} !^/\.well-known/cpanel-dcv/[0-9a-zA-Z_-]+$
